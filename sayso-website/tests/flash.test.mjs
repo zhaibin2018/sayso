@@ -133,12 +133,15 @@ test("flash fallbacks match the bilingual step copy, actions and diagram labels"
   for (const [index, lang] of ["en", "zh"].entries()) {
     const t = flashCopy[lang];
     const html = await read(lang === "en" ? "index.html" : "zh.html");
-    const fields = [...html.matchAll(/data-copy="([^"]+)"[^>]*>([^<]*)</g)];
+    const fields = [...html.matchAll(/<([\w-]+)\b[^>]* data-copy="([^"]+)"[^>]*>([\s\S]*?)<\/\1>/g)];
     assert.ok(fields.length > 30);
-    for (const [, key, value] of fields) assert.equal(value.replaceAll("&amp;", "&"), t[key], key);
+    const text = markup => markup.replace(/<[^>]+>/g, "").replaceAll("&amp;", "&");
+    for (const [, , key, value] of fields) assert.equal(text(value), t[key], key);
     assert.ok(t.handoffBody.includes(t.copyLink));
     assert.ok(t.cable.endsWith(installHelp[lang].waitForInstallation));
-    assert.ok(dialogCopy[lang].confirmBody.endsWith(installHelp[lang].waitForInstallation));
+    assert.equal(dialogCopy[lang].confirmBody, t.confirmCaption);
+    assert.ok(dialogCopy[lang].confirmBody.endsWith(lang === "en" ? "Connect the accessory to your iPhone after it finishes." : "安装完成后，再把配件接到 iPhone。"));
+    assert.equal(dialogCopy[lang].ok, lang === "en" ? "OK" : "知道了");
     assert.ok(dialogCopy[lang].slow.endsWith(t.slow));
     assert.ok(dialogCopy[lang].connectionFailed.endsWith(t.helpBody));
     assert.equal(dialogCopy[lang].checkFailed, t.failed);
@@ -152,7 +155,8 @@ test("flash fallbacks match the bilingual step copy, actions and diagram labels"
     assert.match(html, /href="\.\.\/#\/start\?section=assistive-touch" data-copy="assistiveNext"/);
     assert.doesNotMatch(html + await read(`images/prepare-${lang}.svg`), /leave unplugged|先别插线|电脑或 iPhone|unplugged from both/i);
     assert.ok(html.includes(`alt="${diagramAlts.prepare[index]}"`));
-    assert.ok(html.indexOf(t.modeConnect) < html.indexOf(t.modeHold) && html.indexOf(t.modeHold) < html.indexOf(t.modeReady));
+    const content = text(html);
+    assert.ok(content.indexOf(t.modeConnect) < content.indexOf(t.modeHold) && content.indexOf(t.modeHold) < content.indexOf(t.modeReady));
     assert.equal(html.split("PCI Serial Port").length, 2);
     assert.doesNotMatch(html, /Accessor(y|ies) diagram, not a photo|Diagram based on|非照片|官方结构绘制/i);
     assert.match(html, /<dd id="version">0\.6\.1<\/dd>[\s\S]*?<code id="sha256">[a-f\d]{64}/);

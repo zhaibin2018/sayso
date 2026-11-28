@@ -1,12 +1,14 @@
-import { installHelp } from "./flash-copy.js";
+import { flashCopy, installHelp } from "./flash-copy.js";
+import { setProse } from "../prose.js";
 
 export const dialogCopy = {
   zh: {
     confirm: "确认安装",
-    confirmBody: "安装 SaySo 会清空此配件的所有数据。确认后开始安装。" + installHelp.zh.waitForInstallation,
+    confirmBody: flashCopy.zh.confirmCaption,
     install: "确认安装",
     back: "返回",
     close: "关闭",
+    ok: "知道了",
     finished: "安装好了！",
     finishedBody: "把配件接到 iPhone，再打开 SaySo 开始配对。",
     preparing: "正在准备…",
@@ -38,10 +40,11 @@ export const dialogCopy = {
   },
   en: {
     confirm: "Confirm installation",
-    confirmBody: "Installing SaySo erases all data on this accessory. Confirm to begin. " + installHelp.en.waitForInstallation,
+    confirmBody: flashCopy.en.confirmCaption,
     install: "Install SaySo",
     back: "Back",
     close: "Close",
+    ok: "OK",
     finished: "All installed!",
     finishedBody:
       "Connect the accessory to your iPhone and open SaySo to pair it.",
@@ -93,23 +96,27 @@ export function createFlashDialog({ language, onLanguage, onInstall }) {
       active = busy();
     dialog.dataset.phase = state.phase;
     dialog.lang = lang === "zh" ? "zh-CN" : "en";
-    el("h2").textContent = t[state.phase] || t.preparing;
+    setProse(el("h2"), t[state.phase] || t.preparing);
     const body = el("#flash-dialog-body");
     if (state.phase === "error" && state.error === "safetyFailed") {
       const [before, label, after] = t.safetyFailed;
       const link = document.createElement("a");
       link.href = "../#/buy";
-      link.textContent = label;
-      body.replaceChildren(before, link, after);
+      setProse(link, label.trim());
+      const start = document.createElement("span");
+      const end = document.createElement("span");
+      setProse(start, before);
+      setProse(end, after);
+      body.replaceChildren(start, link, end);
     } else {
-      body.textContent =
+      setProse(body,
         state.phase === "confirm"
           ? t.confirmBody
           : state.phase === "finished"
             ? t.finishedBody
             : state.phase === "error"
               ? t[state.error] || t.writeFailed
-              : t.keep;
+              : t.keep);
     }
     const progress = el("progress");
     progress.hidden = !active;
@@ -121,12 +128,12 @@ export function createFlashDialog({ language, onLanguage, onInstall }) {
         ? `${Math.floor(state.percent)}%`
         : "";
     el(".dialog-warning").hidden = !state.slow;
-    el(".dialog-warning").textContent = t.slow;
+    setProse(el(".dialog-warning"), t.slow);
     el('[data-action="install"]').hidden = state.phase !== "confirm";
     el('[data-action="install"]').textContent = t.install;
     el('[data-action="close"]').hidden = active;
     el('[data-action="close"]').textContent =
-      state.phase === "confirm" ? t.back : t.close;
+      state.phase === "confirm" ? t.back : state.phase === "error" ? t.ok : t.close;
     for (const button of dialog.querySelectorAll("[data-lang]"))
       button.setAttribute("aria-pressed", String(button.dataset.lang === lang));
   }

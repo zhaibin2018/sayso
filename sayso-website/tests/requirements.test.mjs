@@ -29,7 +29,8 @@ test("Home, Start, Requirements and accessory setup render the shared localized 
     const escape = (value) => value.replaceAll("'", "&#x27;").replaceAll("& ", "&amp; ");
     for (const lang of ["en", "zh"]) {
       const props = { t: copy[lang], lang, config: normalizeConfig() };
-      const render = (Component) => renderToStaticMarkup(React.createElement(Component, props));
+      const render = (Component) => renderToStaticMarkup(React.createElement(Component, props))
+        .replace(/<wbr\s*\/?>|<\/?span\b[^>]*>/g, "");
       const home = render(Home);
       const start = render(Start);
       const summary = escape(requirements[lang].hardwareSummary);

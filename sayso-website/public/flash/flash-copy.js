@@ -16,6 +16,7 @@ export const installHelp = {
 export const flashCopy = {
   en: {
     title: "Set up the accessory",
+    reload: "Reload the page",
     intro: "SaySo uses an M5Stack AtomS3 Lite accessory that you buy separately. Follow the three steps below to install SaySo on it. Installation usually takes 1–2 minutes.",
     phoneRequirement:
       "Tapping for you requires an iPhone with USB-C (iPhone 15 or later). ChatGPT can also see your screen on Lightning iPhones.",
@@ -43,7 +44,7 @@ export const flashCopy = {
     portHelp:
       "Do not choose PCI Serial Port. That’s a built-in port on your computer, not the accessory. Look for USB JTAG/serial debug unit. If it is missing, cancel, try another data cable or USB port, then repeat step 2 to make the accessory appear.",
     confirmCaption:
-      "Confirm installation to begin. Installing SaySo erases all data on this accessory.",
+      "Installing SaySo erases all data on this accessory. Installation starts when you confirm. Connect the accessory to your iPhone after it finishes.",
     progressCaption:
       "Installation and checking usually take 1–2 minutes. Keep the cable connected and the page open so installation can finish.",
     successCaption:
@@ -88,6 +89,7 @@ export const flashCopy = {
   },
   zh: {
     title: "准备配件",
+    reload: "重新加载页面",
     intro: "SaySo 用的配件是另外购买的 M5Stack AtomS3 Lite。按下面三步给配件装上 SaySo，通常需要 1–2 分钟。",
     phoneRequirement:
       "帮你点需要 USB-C 接口的 iPhone（iPhone 15 及以后机型）。只让 ChatGPT 看屏幕时，Lightning 接口的 iPhone 也可以。",
@@ -110,7 +112,7 @@ export const flashCopy = {
     pickerCaption: "串口选择示意图。名称和端口号因电脑而异。",
     portHelp:
       "不要选 PCI Serial Port，那是电脑内置的端口，不是配件。请找 USB JTAG/serial debug unit。如果没看到，先取消，换一根数据线或换一个 USB 口，再重做第 2 步，让电脑找到配件。",
-    confirmCaption: "确认后开始安装。安装 SaySo 会清空此配件的所有数据。",
+    confirmCaption: "安装 SaySo 会清空此配件的所有数据。确认后开始安装。安装完成后，再把配件接到 iPhone。",
     progressCaption:
       "安装和核对通常需要 1–2 分钟。保持数据线连接和网页打开，让安装能够完成。",
     successCaption: "显示“安装好了！”，表示配件可以配对了。",

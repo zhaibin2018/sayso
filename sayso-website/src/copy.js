@@ -274,9 +274,9 @@ export const copy = {
               "items": [
                 "**Stop tapping**: tap “Stop tapping” in SaySo. It takes effect immediately on the phone; screen sharing continues;",
                 "**End sharing**: tap “End sharing”. Screens stop uploading, and SaySo tries to clear this session’s screens; this does not delete all data;",
-                "**Clear phone diagnostics**: end sharing first, then go to Settings → Manage data → “Clear local diagnostic records”;",
-                "**Disconnect the service**: end sharing first, then go to Settings → “Disconnect SaySo service”. Connection information on the phone is deleted, and the service is asked to revoke this phone and clear some records and screenshots. If service cleanup fails, the phone still disconnects, with no option to retry afterward. You can delete your private SaySo service in ChatGPT. See section 6.",
-                "**Remove the accessory**: end sharing first, then go to Settings → SaySo accessory → “Remove accessory”. This iPhone will forget the accessory. If it’s plugged in, it forgets this iPhone too. Your SaySo service stays connected.",
+                "**Clear phone diagnostics**: end sharing first, then open Settings → Manage data and tap “Clear local diagnostic records”;",
+                "**Disconnect the service**: end sharing first, then go to Settings → “Disconnect SaySo service”. Connection information on the phone is deleted, and the service is asked to revoke this phone and clear some records and screenshots. If service cleanup fails, the phone still disconnects, with no option to retry afterward. You can delete your private SaySo service in ChatGPT. [See section 6](#section-6).",
+                "**Remove the accessory**: end sharing first, then open Settings → SaySo accessory and tap “Remove accessory”. This iPhone will forget the accessory. If it’s plugged in, it forgets this iPhone too. Your SaySo service stays connected.",
                 "Before deleting the SaySo app, use Settings in SaySo to disconnect your service and remove the accessory. Some data, such as items in secure storage, may remain after you delete the app."
               ]
             }
@@ -440,7 +440,11 @@ export const copy = {
           "blocks": [
             {
               "type": "p",
-              "text": `${serviceDefinition.en} Check your network first, then make sure you’re signed in to the ChatGPT account where the SaySo service is installed. Work or school accounts may need administrator approval. Before you disconnect and start over, email us the message on screen. It helps us find the cause.`
+              "text": "Check your network first, then make sure you’re signed in to the ChatGPT account where the SaySo service is installed. Work or school accounts may need administrator approval. Before you disconnect and start over, email us the message on screen. It helps us find the cause."
+            },
+            {
+              "type": "p",
+              "text": serviceDefinition.en
             }
           ]
         }
@@ -476,8 +480,14 @@ export const copy = {
         {
           "blocks": [
             {
-              "type": "p",
-              "text": "First tap “End sharing” in SaySo, then open Settings and choose what you need: Clear local diagnostic records, Disconnect SaySo service or Remove accessory. Delete ChatGPT content using ChatGPT’s data controls. Not all data can be deleted yet; see sections 5 and 6 of the privacy policy."
+              "type": "privacy-reference",
+              "parts": [
+                "First tap “End sharing” in SaySo, then open Settings and choose what you need: Clear local diagnostic records, Disconnect SaySo service or Remove accessory. Delete ChatGPT content using ChatGPT’s data controls. Not all data can be deleted yet; see ",
+                { "section": 5, "label": "section 5" },
+                " and ",
+                { "section": 6, "label": "section 6" },
+                " of the privacy policy."
+              ]
             }
           ]
         }
@@ -515,13 +525,11 @@ export const copy = {
       ],
       "food": [
         "Help me order from my usual place.",
-        "It opens the food app and helps you choose dishes.",
-        finalTapNote.en
+        "It opens the food app and helps you choose dishes."
       ],
       "subscription": [
         "Help me cancel this subscription.",
-        "It finds the subscription page.",
-        finalTapNote.en
+        "It finds the subscription page."
       ],
       "setting": [
         "What does this switch do?",
@@ -530,6 +538,7 @@ export const copy = {
       ]
     },
     "exampleLabel": "Illustrative conversation",
+    "sceneFinalTap": "You make the final tap",
     "guideExamples": {
       "bus": [
         "Getting around",
@@ -835,9 +844,9 @@ export const copy = {
               "items": [
                 "**停止帮你点**：在 SaySo 点“停止帮你点”，马上在手机上生效，屏幕还在共享；",
                 "**结束共享**：点“结束共享”，画面不再上传，并会尝试清掉这次的画面；这不等于删除所有数据；",
-                "**清除手机诊断**：先结束共享，再到设置 → 数据管理 → “清除本机诊断记录”；",
-                "**断开服务**：先结束共享，再到设置 →“断开 SaySo 服务”。手机上的连接信息会删掉，并请服务撤销这台手机、清理部分记录和截图。服务那边清理失败时，手机仍会断开，之后没有重试的入口。你可以在 ChatGPT 里删除你的私人 SaySo 服务，见第 6 节。",
-                "**移除配件**：先结束共享，再到设置 → SaySo 配件 →“移除配件”。这台 iPhone 会删除与配件的配对。配件插着时，配件也会删除和这台手机的配对。SaySo 服务仍然连接。",
+                "**清除手机诊断**：先结束共享，再到设置 → 数据管理，点“清除本机诊断记录”；",
+                "**断开服务**：先结束共享，再到设置 →“断开 SaySo 服务”。手机上的连接信息会删掉，并请服务撤销这台手机、清理部分记录和截图。服务那边清理失败时，手机仍会断开，之后没有重试的入口。你可以在 ChatGPT 里删除你的私人 SaySo 服务，[见第 6 节](#section-6)。",
+                "**移除配件**：先结束共享，再到设置 → SaySo 配件，点“移除配件”。这台 iPhone 会删除与配件的配对。配件插着时，配件也会删除和这台手机的配对。SaySo 服务仍然连接。",
                 "删除 SaySo App 前，先在 SaySo 设置里断开服务、移除配件。删除 App 后，安全存储里的条目等数据仍可能保留。"
               ]
             }
@@ -1001,7 +1010,11 @@ export const copy = {
           "blocks": [
             {
               "type": "p",
-              "text": `${serviceDefinition.zh}先检查网络，再确认登录的是安装了 SaySo 服务的 ChatGPT 账号。工作或学校账号可能需要管理员开通。断开重来之前，先把屏幕上的提示发邮件给我们，方便我们找原因。`
+              "text": "先检查网络，再确认登录的是安装了 SaySo 服务的 ChatGPT 账号。工作或学校账号可能需要管理员开通。断开重来之前，先把屏幕上的提示发邮件给我们，方便我们找原因。"
+            },
+            {
+              "type": "p",
+              "text": serviceDefinition.zh
             }
           ]
         }
@@ -1037,8 +1050,14 @@ export const copy = {
         {
           "blocks": [
             {
-              "type": "p",
-              "text": "先在 SaySo 点“结束共享”，再到设置里按需要选：清除本机诊断记录、断开 SaySo 服务、移除配件。ChatGPT 里的内容在 ChatGPT 的数据管理里删。现在还删不到全部数据，详见隐私政策第 5、6 节。"
+              "type": "privacy-reference",
+              "parts": [
+                "先在 SaySo 点“结束共享”，再到设置里按需要选：清除本机诊断记录、断开 SaySo 服务、移除配件。ChatGPT 里的内容在 ChatGPT 的数据管理里删。现在还删不到全部数据，详见隐私政策",
+                { "section": 5, "label": "第 5 节" },
+                "、",
+                { "section": 6, "label": "第 6 节" },
+                "。"
+              ]
             }
           ]
         }
@@ -1076,13 +1095,11 @@ export const copy = {
       ],
       "food": [
         "帮我点常吃的那家。",
-        "它打开外卖 App，帮你选好菜。",
-        finalTapNote.zh
+        "它打开外卖 App，帮你选好菜。"
       ],
       "subscription": [
         "帮我取消这个订阅。",
-        "它找到订阅页面。",
-        finalTapNote.zh
+        "它找到订阅页面。"
       ],
       "setting": [
         "这个开关是干什么的？",
@@ -1091,6 +1108,7 @@ export const copy = {
       ]
     },
     "exampleLabel": "对话示例",
+    "sceneFinalTap": "最后一步由你点",
     "guideExamples": {
       "bus": [
         "出行",

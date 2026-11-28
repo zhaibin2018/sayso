@@ -2,6 +2,7 @@ import { installDocument } from "./install-document.mjs";
 import { siteBase } from "./assemble-pages.mjs";
 import { flashCopy, diagramAlts } from "../public/flash/flash-copy.js";
 import { normalizeConfig } from "../src/config.mjs";
+import { proseHTML } from "../public/prose.js";
 // Readable policy/support HTML; one small module shares the site's language preference.
 import { createServer } from "vite";
 import react from "@vitejs/plugin-react";
@@ -24,7 +25,7 @@ const server = await createServer({
 });
 try {
   const { Privacy, Start, Support } = await server.ssrLoadModule("/src/App.jsx");
-  const { SiteHeader, NotFound } = await server.ssrLoadModule("/src/SiteChrome.jsx");
+  const { SiteHeader, SiteFooter, NotFound } = await server.ssrLoadModule("/src/SiteChrome.jsx");
   const { copy } = await server.ssrLoadModule("/src/copy.js");
   const rawConfig = JSON.parse(await readFile(path.join(root, "public/site-config.json"), "utf8"));
   const config = normalizeConfig(rawConfig);
@@ -40,6 +41,9 @@ try {
   const flashHeaders = ["en", "zh"].map((lang) => render(SiteHeader, {
     lang, route: "firmware", base: "../", languageLinks: { en: "./", zh: "./zh.html" },
   }));
+  const flashFooters = ["en", "zh"].map(lang => render(SiteFooter, {
+    lang, base: "../", repositoryUrl: config.repositoryUrl, staticDocument: true,
+  }));
   const flashRelease = JSON.parse(await readFile(path.join(root, "public/flash/firmware/release.json"), "utf8"));
   const escape = (value) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
   for (const [file, lang] of [["index.html", "en"], ["zh.html", "zh"]]) {
@@ -52,8 +56,10 @@ try {
       return [phase, { width: png.readUInt32BE(16), height: png.readUInt32BE(20) }];
     })));
     const updated = html.replace(marker, `<!-- site-header -->${flashHeaders.join("")}<!-- /site-header -->`)
-      .replace(/(<[^>]+ data-copy="([^"]+)"[^>]*>)[^<]*(<\/)/g,
-        (_, open, key, close) => open + escape(flashCopy[lang][key]) + close)
+      .replace(/<!-- site-footer -->[\s\S]*?<!-- \/site-footer -->/,
+        `<!-- site-footer -->${flashFooters.join("")}<!-- /site-footer -->`)
+      .replace(/(<([\w-]+)\b[^>]* data-copy="([^"]+)"[^>]*>)[\s\S]*?(<\/\2>)/g,
+        (_, open, _tag, key, close) => open + proseHTML(flashCopy[lang][key]) + close)
       .replace(/(<img data-(?:static-)?image="([^"]+)"[^>]* alt=")[^"]*/g,
         (_, open, key) => open + escape(diagramAlts[key][lang === "zh" ? 1 : 0]))
       .replace(/(<img data-static-image="([^"]+)"[^>]*?) width="\d+" height="\d+"/g,
@@ -67,7 +73,7 @@ try {
       const prefix = lang === "en" ? "../../" : "../";
       const languageLink = lang === "en" ? "../" : "./en/";
       const t = copy[lang];
-      const documentPrefix = route === "start" ? prefix : undefined;
+      const documentPrefix = prefix;
       let body = render(Component, { t, lang, config, staticDocument: true, documentPrefix });
       body = body.replaceAll('href="#/', `href="${prefix}#/`);
       const home = lang === "zh" ? `${prefix}#zh` : prefix;

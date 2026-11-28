@@ -121,11 +121,13 @@ test("beta gate checks invitation placement and consistency on Home and Get star
   const invite = "https://testflight.apple.com/join/Ab12cD34";
   const link = (slot, href = invite) => `<a href="${href}" data-beta-link="${slot}">Invitation</a>`;
   for (const [route, slot] of [["home", "hero"], ["start", "start"]]) {
+    const banner = route === "home" ? "" : link("banner");
     assert.doesNotThrow(() => assertBetaAnchors(route, "<span>Beta sign-up opens soon</span>", null));
     assert.doesNotThrow(() => assertBetaAnchors(route, "<p>Pending</p>", invite + "?invalid=1"));
-    assert.doesNotThrow(() => assertBetaAnchors(route, link("banner") + link(slot), invite));
+    assert.doesNotThrow(() => assertBetaAnchors(route, banner + link(slot), invite));
     assert.throws(() => assertBetaAnchors(route, link("banner") + link("banner"), invite), /inconsistent/);
     assert.throws(() => assertBetaAnchors(route, link("banner") + link(slot, invite + "Bad"), invite), /inconsistent/);
     assert.throws(() => assertBetaAnchors(route, link("banner"), null), /inconsistent/);
   }
+  assert.throws(() => assertBetaAnchors("home", link("banner") + link("hero"), invite), /inconsistent/);
 });

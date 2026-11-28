@@ -17,7 +17,7 @@ const read = (file) => readFile(new URL(`../${file}`, import.meta.url), "utf8");
 const normalizeLines = (value) => value.replace(/\r\n/g, "\n");
 const plain = (html) => normalizeLines(html).replace(/<[^>]*>/g, "").replaceAll("&amp;", "&").replaceAll("&#x27;", "'").replaceAll("&quot;", '"').replaceAll("&lt;", "<").replaceAll("&gt;", ">");
 function strings(value) {
-  if (typeof value === "string") return [value.replaceAll("**", "")];
+  if (typeof value === "string") return [value.replaceAll("**", "").replace(/\[([^\]]+)\]\(#section-\d+\)/g, "$1")];
   if (Array.isArray(value)) return value.flatMap(strings);
   if (value?.blocks) return value.blocks.flatMap((b) => strings(b.text || b.items || b.link));
   if (value?.route) return [value.before + value.label + value.after];
@@ -39,10 +39,12 @@ test("both readable policy/support locales retain all approved paragraphs and FA
       assert.ok(html.includes(`href="${lang === "en" ? "../../" : "../"}#/${route}"`));
       if (route === "support") {
         for (let i = 0; i < t.supportItems.length; i++) assert.match(html, new RegExp(`<details[^>]*id="faq-${i}"[^>]*open`));
-        assert.match(html, /id="faq-2"[\s\S]*?<p>[^<]*<a href="(?:\.\.\/)+#\/start"[^>]*>[^<]+<\/a>[^<]*<\/p><ol>/);
+        assert.match(html.replace(/<wbr\s*\/?>|<\/?span\b[^>]*>/g, ""), /id="faq-2"[\s\S]*?<p>[^<]*<a href="(?:\.\.\/)+#\/start"[^>]*>[^<]+<\/a>[^<]*<\/p><ol>/);
         assertBetaAnchors("support-static", html, config.testFlightUrl);
         if (!config.testFlightUrl) assert.ok(content.includes(t.supportBetaPending));
       } else {
+        assert.match(html, /<a[^>]+href="#section-6"[^>]*>/);
+        assert.match(html, /<section id="section-6">/);
         assert.ok(content.includes(lang === "en" ? "diagnostic data" : "诊断数据"));
         assert.doesNotMatch(content, /diagnostic numbers|诊断数字/);
       }
@@ -59,9 +61,9 @@ test("short link keeps a single immutable release pointer and shares only the la
   if (!config.servicePackage) {
     assert.equal(commits.length,0);
     assert.match(html,/The compatible SaySo service package isn’t available yet/);
-    assert.match(html,/适用的 SaySo 服务安装包还未开放/);
+    assert.match(plain(html),/适用的 SaySo 服务安装包还未开放/);
     assert.match(html,/<p>[^<]*<a href=['"]\.\.\/#\/start['"]>Get started<\/a>/);
-    assert.match(html,/<p>[^<]*<a href=['"]\.\.\/#\/start['"]>开始使用<\/a>/);
+    assert.match(html.replace(/<wbr\s*\/?>|<\/?span\b[^>]*>/g, ""),/<p>[^<]*<a href=['"]\.\.\/#\/start['"]>开始使用<\/a>/);
     assert.doesNotMatch(html,/data-copy-message/);
   } else { assert.deepEqual([...new Set(commits)],[config.servicePackage.commit]); }
   assert.equal(installationMessage.zh, `请帮我安装 SaySo：${installationUrl}`);
@@ -138,7 +140,7 @@ test("both installation languages retain the raw message and localized technical
   const html=renderInstallDocument(fields);
   assert.equal((html.match(/data-copy-message/g)||[]).length,2);
   for(const lang of ["zh","en"]) assert.ok(plain(html).includes(installationMessage[lang]));
-  for(const name of ["公开提交","Public commit","清单 SHA-256","Manifest SHA-256","0.13.293","1.2.62"]) assert.ok(html.includes(name));
+  for(const name of ["公开提交","Public commit","清单 SHA-256","Manifest SHA-256","0.13.293","1.2.62"]) assert.ok(plain(html).includes(name));
   assert.match(html,/<wbr>/);
   const outsideDetails = plain(html.replace(/<details>[\s\S]*?<\/details>/g, ""));
   assert.match(outsideDetails, /Start in the SaySo app by tapping “Connect ChatGPT”\./);
@@ -198,14 +200,16 @@ test("interactive documents and setup use the reviewed bilingual links and butto
       const staticStart = await read(`public/start/${lang === "en" ? "en/" : ""}index.html`);
       for (const [html, prefix] of [[start, ""], [staticStart, lang === "en" ? "../../" : "../"]]) {
         assert.ok(plain(html).includes(labels.title + labels.before + props.t.startPrerequisite + props.t.beforeSub + labels.phone));
-        assert.ok(html.includes(`<h2 id="control-title">${labels.optional}</h2>`));
-        assert.ok(html.includes(`<a href="${prefix}#/buy">${props.t.buy}</a></p>`));
+        const withoutBreaks = html.replace(/<wbr\s*\/?>|<\/?span\b[^>]*>/g, "");
+        assert.ok(withoutBreaks.includes(`<h2 id="control-title">${labels.optional}</h2>`));
+        assert.ok(withoutBreaks.includes(`<div class="link-row accessory-step-links"><a href="${prefix}#/buy">${lang === "en" ? "Where to buy" : props.t.buy}</a><a href="`));
+        assert.equal((html.match(/<ol class="setup-actions" type="a">/g) ?? []).length, 3);
         const help = html.match(/<div class="details-content start-help">(.*?)<\/div>/s)[1];
-        assert.ok(help.startsWith(`<h3>${props.t.approve}</h3>`));
+        assert.ok(plain(help).startsWith(props.t.approve));
         assert.ok(!plain(help).includes(props.t.requirementGroups.screen[1][1]));
       }
       assert.doesNotMatch(support + render(Privacy), /Read without scripts|无需脚本阅读|href="[^"]*(?:support|privacy)\/(?:en\/)?"/);
-      assert.match(support, /id="faq-2"[\s\S]*?<p>[^<]*<a href="#\/start"[^>]*>[^<]+<\/a>[^<]*<\/p><ol>/);
+      assert.match(support.replace(/<wbr\s*\/?>|<\/?span\b[^>]*>/g, ""), /id="faq-2"[\s\S]*?<p>[^<]*<a href="#\/start"[^>]*>[^<]+<\/a>[^<]*<\/p><ol>/);
       for (const html of [start, support, guides]) {
         assert.ok(plain(html).includes(sharing.steps.join("") + sharing.accessoryPrompt));
       }
@@ -219,8 +223,8 @@ test("interactive documents and setup use the reviewed bilingual links and butto
       assert.ok(connection.indexOf(serviceDefinition[lang]) < connection.indexOf(labels.workChat));
       for (const [action, outcome] of labels.connection.steps)
         assert.ok(connection.includes(action + (outcome ?? "")));
-      assert.ok(start.includes(`</p><p class="setup-step-detail">${labels.connection.steps[0][1]}`));
-      assert.ok(start.includes(`<p class="small-note">${labels.sharingResult}</p>`));
+      assert.ok(plain(start.match(/<p class="setup-step-detail">.*?<\/p>/s)[0]).includes(labels.connection.steps[0][1]));
+      assert.ok(plain(start).includes(labels.sharingResult));
       assert.ok(!connection.includes(labels.install.expected));
       assert.ok(start.includes("id=\"assistive-touch\""));
       assert.ok(connection.includes(labels.assistiveTouch.steps.join("")));
@@ -235,8 +239,9 @@ test("interactive documents and setup use the reviewed bilingual links and butto
       assert.ok(plain(start).includes(copy[lang].approve));
       assert.doesNotMatch(copy[lang].approve, /[.。]$/);
       assert.ok(plain(support).includes(copy[lang].supportBetaPending));
-      assert.equal(copy[lang].sceneExamples.food[2], copy[lang].finalTapNote);
-      assert.equal(copy[lang].sceneExamples.subscription[2], copy[lang].finalTapNote);
+      assert.equal(plain(home).split(copy[lang].finalTapNote).length - 1, 1);
+      assert.equal(plain(start).split(copy[lang].finalTapNote).length - 1, 1);
+      assert.ok(plain(home).includes(copy[lang].sceneFinalTap));
       assert.ok(plain(guides).includes(copy[lang].finalTapNote));
       if (lang === "zh") {
         assert.ok(!plain(home).includes(copy.zh.appNameNote));
@@ -299,13 +304,22 @@ test("the no-script entry contains distinct localized headings, beta status and 
     for (const [, lang, entry] of entries) {
       const suffix = lang === "en" ? "en/" : "";
       const other = lang === "en" ? "zh" : "en";
-      assert.equal(entry.includes(copy[lang].betaPending), candidate !== invite);
-      assert.equal(entry.includes(copy[lang].betaJoin), candidate === invite);
-      assert.ok(!entry.includes(copy[other].betaPending) && !entry.includes(copy[other].betaJoin));
-      assert.ok(entry.includes(copy[lang].subtitle));
+      const content = plain(entry);
+      assert.equal(content.includes(copy[lang].betaPending), candidate !== invite);
+      assert.equal(content.includes(copy[lang].betaJoin), candidate === invite);
+      assert.ok(!content.includes(copy[other].betaPending) && !content.includes(copy[other].betaJoin));
+      assert.ok(content.includes(copy[lang].subtitle));
+      assert.ok(plain(entry.match(/<h1>.*?<\/h1>/s)[0]) === copy[lang].headline);
+      assert.ok(plain(entry.match(/<p class="hero-subtitle">.*?<\/p>/s)[0]) === copy[lang].subtitle);
       assert.ok(entry.includes(`href="./start/${suffix}">${copy[lang].start}</a>`));
       assert.ok(entry.includes(`href="./support/${suffix}"`));
       assert.ok(entry.includes(`href="./privacy/${suffix}"`));
+      for (const route of ["start", "support", "privacy"]) {
+        const id = `${lang === "zh" ? "zh" : ""}/${route}`;
+        const reader = html.split(`<main id="${id}"`)[1].split("</main>")[0];
+        assert.ok(plain(reader).includes(lang === "zh" ? "这是无需脚本的阅读版。" : "You can read this version without JavaScript."));
+        assert.ok(reader.includes(`class="reader-link" href="./${route}/${suffix}"`));
+      }
     }
     assert.doesNotMatch(html, /Like having someone beside you|isn’t available to download yet|暂时不能下载使用/);
   }
@@ -314,7 +328,7 @@ test("the no-script entry contains distinct localized headings, beta status and 
     assert.ok(start.includes(installation[lang].connection.action));
     assert.ok(start.includes(sharingInstructions[lang].steps.join("")));
   }
-  assert.match(css, /\.no-script-entry:not\(:has\(#zh:target\)\) #zh,\s*\.no-script-entry:has\(#zh:target\) #en \{ display: none; \}/);
+  assert.match(css, /\.no-script-entry:not\(:has\(main:target\)\) > #en,\s*\.no-script-entry > main:target \{ display: block; \}/);
 });
 
 test("website button references use curly double quotes in both languages", async () => {

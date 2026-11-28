@@ -4,6 +4,7 @@ import { loadTool, flashDevice } from "./flash-device.js";
 import { createFlashDialog } from "./flash-dialog.js";
 import { initSiteChrome } from "../site-chrome.js";
 import { flashCopy, diagramAlts } from "./flash-copy.js";
+import { setProse } from "../prose.js";
 
 let lang = "en",
   verificationState = "checking",
@@ -21,19 +22,20 @@ function render() {
   const localeIndex = lang === "zh" ? 1 : 0;
   document.title = t.title + " · SaySo";
   document.querySelectorAll("[data-copy]").forEach((el) => {
-    el.textContent = t[el.dataset.copy] ?? el.textContent;
+    setProse(el, t[el.dataset.copy] ?? el.textContent);
   });
   const status = document.getElementById("verification");
-  status.hidden = installerFailed;
+  status.hidden = installerFailed || (!supported && verificationState !== "error");
   status.dataset.state = verificationState;
-  status.textContent =
+  setProse(status,
     t[
       verificationState === "verified"
         ? "verified"
         : verificationState === "error"
           ? "failed"
           : "checking"
-    ];
+    ]);
+  document.getElementById("reload-page").hidden = verificationState !== "error";
   const button = document.querySelector("#install-area button");
   const ready = Boolean(bundle && tool && verificationState === "verified");
   document.getElementById("desktop-install").hidden = !supported;
@@ -47,7 +49,7 @@ function render() {
   button.textContent = verificationState === "verified" ? t.install : t.locked;
   const browserStatus = document.getElementById("browser-status");
   browserStatus.hidden = !installerFailed;
-  browserStatus.textContent = installerFailed ? t.cdnFailed : "";
+  setProse(browserStatus, installerFailed ? t.cdnFailed : "");
   document.querySelectorAll("[data-image]").forEach((img) => {
     img.src = new URL(
       `images/${img.dataset.image}-${lang}.svg`,
@@ -66,16 +68,13 @@ function render() {
   });
   document.getElementById("official-link").href =
     `https://docs.m5stack.com/${lang === "zh" ? "zh_CN" : "en"}/core/AtomS3-Lite`;
-  document.getElementById("flash-support").href =
-    lang === "zh" ? "../support/" : "../support/en/";
-  document.getElementById("flash-privacy").href =
-    lang === "zh" ? "../privacy/" : "../privacy/en/";
   if (modal && currentState) modal.render(currentState, lang);
 }
 const chrome = initSiteChrome((locale) => {
   lang = locale;
   render();
 });
+document.getElementById("reload-page").addEventListener("click", () => location.reload());
 window.addEventListener("beforeunload", (event) => {
   if (flashing) {
     event.preventDefault();
@@ -216,12 +215,12 @@ render();
 function renderClipboard(t) {
   const status = document.getElementById("copy-feedback");
   const address = document.getElementById("copy-address");
-  status.textContent =
+  setProse(status,
     clipboardResult === "copied"
       ? t.copySuccess
       : clipboardResult === "denied"
         ? t.copyFallback
-        : "";
+        : "");
   address.hidden = clipboardResult !== "denied";
   address.textContent =
     clipboardResult === "denied" ? new URL("./", location.href).href : "";

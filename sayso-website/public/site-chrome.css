@@ -1,6 +1,11 @@
 :root {
   --site-body-size: 17px;
   --site-reading-width: 720px;
+  --site-page-title-size: clamp(34px, 4.5vw, 54px);
+  --site-page-title-leading: 1.15;
+  --site-page-subtitle-size: 23px;
+  --site-section-label-size: 22px;
+  --site-disclosure-size: 25px;
   --site-mono-font: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
   --cjk-font: "PingFang SC", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
   --chrome-font: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -22,6 +27,9 @@
   --gradient: linear-gradient(105deg, #98adfa, #c1a4f1);
   color-scheme: dark;
 }
+@media (min-width: 1101px) { :root { --site-page-subtitle-size: 29px; } }
+@media (max-width: 820px) { :root { --site-page-subtitle-size: 20px; } }
+@media (max-width: 600px) { :root { --site-page-subtitle-size: 18px; } }
 :root[data-theme="light"] {
   color-scheme: light;
   --bg: #f5f7fc;
@@ -325,13 +333,16 @@
 }
 html:not([data-site-ready]) .static-site .theme-button,
 html:not([data-site-ready]) .static-site .menu-button,
-html:not([data-site-ready]) .error-page .mobile-nav,
+html:not([data-site-ready]) .static-site :is(.mobile-nav, .desktop-nav, .header-divider),
+html:not([data-site-ready]) .error-page .not-found nav,
 [data-theme="light"] .theme-button [data-icon="dark"],
 [data-theme="dark"] .theme-button [data-icon="light"],
 .menu-button[aria-expanded="false"] [data-icon="close"],
 .menu-button[aria-expanded="true"] [data-icon="open"] {
   display: none;
 }
+.static-links { display: flex; flex-wrap: wrap; gap: 4px 20px; padding-block: 0 12px; }
+.static-links a { color: var(--accent); padding-block: 6px; text-underline-offset: 3px; }
 
 .button-primary,
 .button-primary.text-link {
@@ -417,6 +428,8 @@ html:not([data-site-ready]) .error-page .mobile-nav,
 }
 .flash-chrome:lang(en) [data-header-locale="zh"],
 .flash-chrome:lang(zh) [data-header-locale="en"],
+.flash-chrome:lang(en) [data-footer-locale="zh"],
+.flash-chrome:lang(zh) [data-footer-locale="en"],
 html:not([data-error-language]) .error-page:not(:has(#zh:target, #error-zh:target)) #zh,
 html:not([data-error-language]) .error-page:has(#zh:target, #error-zh:target) #en,
 html[data-error-language="en"] .error-page #zh,
@@ -426,11 +439,47 @@ html[data-error-language="zh"] .error-page #en {
 :lang(zh) {
   --chrome-font: var(--cjk-font);
   --site-font: var(--cjk-font);
-}
-:is(.screen-sharing-comparison h2, #assistive-touch h3, .route-guides .page-heading > p:last-child):lang(zh) {
   word-break: keep-all;
+  line-break: strict;
+}
+:lang(en) {
+  word-break: normal;
+  line-break: auto;
+}
+:is(h1, h2, h3, h4, summary, blockquote, .page-heading > p:last-child, .hero-subtitle) {
   text-wrap: balance;
-  overflow-wrap: anywhere;
+}
+:is(p, li, figcaption):lang(zh) { text-wrap: pretty; }
+.unbroken, .closing-punctuation { white-space: nowrap; }
+.punctuation-mark { display: inline-block; inline-size: 0.42em; text-align: start; }
+.punctuation-mark.question-mark { inline-size: 0.52em; }
+.opening-double { margin-inline-start: -0.55em; }
+.opening-single { margin-inline-start: -0.75em; }
+.opening-parenthesis { margin-inline-start: -0.65em; }
+.document-link { text-decoration: underline; text-underline-offset: 3px; }
+.document-sections > section[id^="section-"] { scroll-margin-block-start: 16px; }
+.page-heading > p:last-child { font-size: var(--site-page-subtitle-size); }
+.start-details summary { font-size: var(--site-disclosure-size); }
+.start-details .details-content > h3 { font-size: var(--site-section-label-size); }
+.compatibility-version { white-space: nowrap; }
+.contact-email { text-decoration: underline; text-underline-offset: 3px; }
+.site-footer { padding: 22px 0 28px; border-top: 1px solid var(--line); }
+.footer-row { display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+.site-footer nav { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 20px; }
+.site-footer nav a { color: inherit; text-decoration: none; font-size: 14px; min-height: 44px; display: inline-flex; align-items: center; }
+.site-footer nav a:hover { text-decoration: underline; }
+.footer-row > p { font-size: 12px; color: var(--muted); max-width: 520px; margin: 0; }
+.link-row.accessory-step-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-block: 8px; }
+.accessory-step-links a { white-space: nowrap; }
+@media (max-width: 360px) {
+  .link-row.accessory-step-links { font-size: 16px; column-gap: 12px; }
+}
+@media (max-width: 330px) {
+  .link-row.accessory-step-links:lang(en) { font-size: 14px; }
+}
+@media (max-width: 820px) {
+  .footer-row { flex-direction: column; gap: 12px; }
+  .footer-row > p { text-align: center; }
 }
 .preview-banner {
   display: flex;
@@ -440,18 +489,19 @@ html[data-error-language="zh"] .error-page #en {
   color: var(--muted);
   font-size: 16px;
 }
-.no-script-entry:not(:has(#zh:target)) #zh,
-.no-script-entry:has(#zh:target) #en { display: none; }
+.no-script-entry > main { display: none; }
+.no-script-entry:not(:has(main:target)) > #en,
+.no-script-entry > main:target { display: block; }
 .no-script-home {
   max-width: var(--site-reading-width);
   padding-block: 32px 14px;
   font: var(--site-body-size)/1.55 var(--site-font);
   color: var(--ink);
 }
-.no-script-home h1 { font-size: clamp(34px, 4.5vw, 54px); line-height: 1.15; text-wrap: balance; }
-.no-script-home h1:lang(zh) { word-break: keep-all; }
+.no-script-home h1 { font-size: var(--site-page-title-size); line-height: var(--site-page-title-leading); }
 .no-script-home p { margin-top: 16px; }
+.no-script-home .hero-subtitle { font-size: 22px; color: var(--muted); }
 .no-script-home nav { display: flex; flex-wrap: wrap; gap: 20px; }
-.no-script-home a { color: var(--accent); padding-block: 12px; text-decoration: underline; }
-.no-script-home .preview-banner a { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding-block: 0; }
+.no-script-home nav a { color: var(--accent); padding-block: 12px; text-decoration: underline; }
+.no-script-home > .button-primary { width: fit-content; margin: 20px auto 8px; }
 body:has(.no-script-entry) { margin: 0; background: var(--bg); }

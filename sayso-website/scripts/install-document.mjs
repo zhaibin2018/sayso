@@ -1,13 +1,14 @@
 import { installationMessage, installationUrl, serviceDefinition } from "../src/installation.js";
 import { writeFile } from "node:fs/promises";
 import { verifiedPackage } from "./service-package.mjs";
+import { proseHTML } from "../public/prose.js";
 
 const started = "../#/start";
 const copy = {
   en: {
     title: "Install SaySo",
     start: "Start in the SaySo app by tapping “Connect ChatGPT”.",
-    pending: `The compatible SaySo service package isn’t available yet. See <a href="${started}">Get started</a> for the setup steps.`,
+    pending: ["The compatible SaySo service package isn’t available yet. See ", "Get started", " for the setup steps."],
     technical: "For ChatGPT (technical)",
     guide: "Use the fixed installation guide for this release in the user’s own ChatGPT account.",
     copyMessage: "Copy installation message",
@@ -23,7 +24,7 @@ const copy = {
   zh: {
     title: "安装 SaySo",
     start: "请从 SaySo App 点“连接 ChatGPT”开始。",
-    pending: `适用的 SaySo 服务安装包还未开放。查看“<a href="${started}">开始使用</a>”，了解设置步骤。`,
+    pending: ["适用的 SaySo 服务安装包还未开放。查看“", "开始使用", "”，了解设置步骤。"],
     technical: "给 ChatGPT 的技术说明",
     guide: "请在用户自己的 ChatGPT 账号里，按本版固定的安装手册执行。",
     copyMessage: "复制安装消息",
@@ -45,17 +46,19 @@ export function renderInstallDocument(pkg) {
     const zh = lang === "zh";
     const navPaths = [started, zh ? "../support/" : "../support/en/", zh ? "../privacy/" : "../privacy/en/", "../flash/"];
     const nav = c.nav.map((name, i) => `<a href="${navPaths[i]}">${name}</a>`).join("");
-    let body = `<p>${serviceDefinition[lang]}</p><p>${c.pending}</p>`;
+    const [before, label, after] = c.pending;
+    const definition = proseHTML(serviceDefinition[lang]);
+    let body = `<p>${definition}</p><p>${proseHTML(before)}<a href="${started}">${label}</a>${proseHTML(after)}</p>`;
     if (pkg) {
       const urls = [pkg.guideURL, pkg.manifestURL, pkg.archiveURL];
       const links = c.links.map((label, i) => `<a href="${escape(urls[i])}">${label}</a>`).join(" · ");
       const visibleURL = installationUrl.match(/https?:\/\/|[^/]+\/?/g)
         .map(part => `<span class="url-part">${escape(part)}</span>`).join("<wbr>");
-      const message = escape(installationMessage[lang]).replace(installationUrl, visibleURL);
+      const message = installationMessage[lang].split(installationUrl).map(proseHTML).join(visibleURL);
       const commit = pkg.commit ? `<p>${c.commit}<code>${escape(pkg.commit)}</code></p>` : "";
-      body = `<details><summary>${c.technical}</summary><p>${serviceDefinition[lang]}</p><p class="message">${message}</p><button type="button" class="button-primary" data-copy-message>${c.copyMessage}</button><p role="status"></p><p>${c.guide}</p><p>${c.release}${escape(pkg.label)}</p><p>${escape(c.versions(pkg.version, pkg.pluginVersion))}</p>${commit}<p>${links}</p><p>${c.manifestDigest}<code>${escape(pkg.manifestSha256)}</code></p><p>${c.zipDigest}<code>${escape(pkg.zipSha256)}</code></p><p>${c.verify}</p></details>`;
+      body = `<details><summary>${proseHTML(c.technical)}</summary><p>${definition}</p><p class="message">${message}</p><button type="button" class="button-primary" data-copy-message>${c.copyMessage}</button><p role="status"></p><p>${c.release}${escape(pkg.label)}</p><p>${escape(c.versions(pkg.version, pkg.pluginVersion))}</p>${commit}<p>${links}</p><p>${proseHTML(c.manifestDigest)}<code>${escape(pkg.manifestSha256)}</code></p><p>${proseHTML(c.zipDigest)}<code>${escape(pkg.zipSha256)}</code></p><p>${proseHTML(c.verify)}</p></details>`;
     }
-    return `<section id="${lang}" data-locale="${lang}" lang="${zh ? "zh-CN" : "en"}"><h1>${c.title}</h1><p>${c.start}</p>${body}<footer>${nav}</footer></section>`;
+    return `<section id="${lang}" data-locale="${lang}" lang="${zh ? "zh-CN" : "en"}"><h1>${proseHTML(c.title)}</h1><p>${proseHTML(c.start)}</p>${body}<footer>${nav}</footer></section>`;
   };
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Install SaySo</title><link rel="stylesheet" href="../site-chrome.css"><link rel="stylesheet" href="../document.css"><script type="module" src="../document-language.js"></script></head><body class="install-document"><header><a href="../">SaySo</a><nav><a href="#en" data-install-language="en" lang="en">English</a><a href="#zh" data-install-language="zh" lang="zh-CN">中文</a></nav></header><main>${section("en")}${section("zh")}</main></body></html>\n`;
 }

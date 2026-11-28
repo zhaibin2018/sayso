@@ -1,5 +1,6 @@
 import { ArrowRight, List, Moon, Sun, X } from "@phosphor-icons/react";
 import { copy } from "./copy.js";
+import { prose } from "./Prose.jsx";
 
 const routes = ["start", "guides", "buy", "firmware", "support"];
 const labels = {
@@ -133,7 +134,31 @@ export function SiteHeader({
       >
         {nav}
       </nav>
+      {isStatic && <noscript><nav className="static-links shell" aria-label={names.main}>
+        {["start", "support", "privacy"].map(key => (
+          <a key={key} href={`${base}${key}/${lang === "en" ? "en/" : ""}`}>{prose(t[key])}</a>
+        ))}
+      </nav></noscript>}
     </div>
+  );
+}
+
+export function SiteFooter({ lang, base = "", repositoryUrl, staticDocument = false }) {
+  const t = copy[lang];
+  return (
+    <footer className="site-footer shell" data-footer-locale={staticDocument ? lang : undefined}>
+      <div className="footer-row">
+        <nav aria-label={lang === "en" ? "Footer navigation" : "页脚导航"}>
+          {["requirements", "buy", "privacy", "support", "licenses"].map(key => (
+            <a key={key} href={`${base}#/${key}`}>{t[key]}</a>
+          ))}
+          <a href={repositoryUrl || `${base}#/guides`}
+            target={repositoryUrl ? "_blank" : undefined}
+            rel={repositoryUrl ? "noopener noreferrer" : undefined}>GitHub</a>
+        </nav>
+        <p>{prose(t.disclaimer)}</p>
+      </div>
+    </footer>
   );
 }
 
@@ -154,8 +179,8 @@ export function NotFound({ lang, base = "", staticDocument = false }) {
   ];
   return (
     <div className="not-found">
-      <h1>{t.notFound}</h1>
-      <p>{t.notFoundDetail}</p>
+      <h1>{prose(t.notFound)}</h1>
+      <p>{prose(t.notFoundDetail)}</p>
       <nav aria-label={names.main}>
         {links.map(([name, href, interactiveHref]) => (
           <a key={name} href={href} data-interactive-href={interactiveHref}>

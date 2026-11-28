@@ -75,7 +75,7 @@ export const installation = {
     sharingResult: "ChatGPT answers about the screen you’re on.",
     permissions: {
       title: "In ChatGPT: app permissions (optional)",
-      body: "In ChatGPT, open Settings, go to Apps (or Plugins if that’s what your menu shows), select SaySo, and open Permissions. If available, choose “Allow all actions”. Some accounts show “Allow all tools” or “Allow all”. This lets ChatGPT use SaySo for tapping with fewer approval prompts. For payments, orders, sending and deleting, ChatGPT is told to leave the final tap to you. You can tap “Stop tapping” in the SaySo app at any time while tapping is allowed.",
+      body: "In ChatGPT, open Settings, go to Apps (or Plugins if that’s what your menu shows), select SaySo, and open Permissions. If available, choose “Allow all actions”. Some accounts show “Allow all tools” or “Allow all”. This lets ChatGPT use SaySo for tapping with fewer approval prompts. You can tap “Stop tapping” in the SaySo app at any time while tapping is allowed.",
     },
     assistiveTouch: {
       title: ["The accessory needs AssistiveTouch", " to tap the screen"],
@@ -104,7 +104,7 @@ export const installation = {
       askBody:
         "After you start sharing, tap “Allow tapping” in SaySo when you want help.",
       safety:
-        "For payments, orders, sending and deleting, ChatGPT is told to leave the final tap to you. Tap “Stop tapping” in SaySo whenever tapping is on.",
+        "Tap “Stop tapping” in SaySo whenever tapping is on.",
     },
     controlSteps: [
       [
@@ -151,7 +151,7 @@ export const installation = {
     sharingResult: "ChatGPT 会回答关于你当前屏幕的问题。",
     permissions: {
       title: "在 ChatGPT 里：应用权限（可选）",
-      body: "在 ChatGPT 打开“设置”，进入“应用”（如果菜单显示“插件”，就进入“插件”），选择 SaySo，再打开“权限”。如果有“全部允许所有操作”这类选项，选它。不同账号的叫法可能是“允许所有工具”或“全部允许”。这样 ChatGPT 用 SaySo 帮你点时可以减少反复确认。遇到付款、下单、发送和删除，ChatGPT 会按要求把最后一下留给你。允许帮你点期间，随时可以在 SaySo App 点“停止帮你点”。",
+      body: "在 ChatGPT 打开“设置”，进入“应用”（如果菜单显示“插件”，就进入“插件”），选择 SaySo，再打开“权限”。如果有“全部允许所有操作”这类选项，选它。不同账号的叫法可能是“允许所有工具”或“全部允许”。这样 ChatGPT 用 SaySo 帮你点时可以减少反复确认。允许帮你点期间，随时可以在 SaySo App 点“停止帮你点”。",
     },
     assistiveTouch: {
       title: ["配件需要辅助触控", "才能点按屏幕"],
@@ -178,7 +178,7 @@ export const installation = {
       ask: "每次先问我",
       askBody: "每次开始共享后，需要帮你点时，在 SaySo 点“允许帮你点”。",
       safety:
-        "遇到付款、下单、发送和删除，ChatGPT 会按要求把最后一下留给你。开启帮你点后，随时可以在 SaySo 点“停止帮你点”。",
+        "开启帮你点后，随时可以在 SaySo 点“停止帮你点”。",
     },
     controlSteps: [
       [

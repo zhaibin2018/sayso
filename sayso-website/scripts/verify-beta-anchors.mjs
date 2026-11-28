@@ -17,7 +17,8 @@ export function assertBetaAnchors(route, html, candidate) {
     : html.replace(noScript, "");
   const slots = route === "entry" ? ["entry", "entry"]
     : route === "support-static" ? ["support"]
-    : ["banner", route === "home" ? "hero" : route];
+    : route === "home" ? ["hero"]
+    : ["banner", route];
   const expected = invite ? slots.map(slot => [slot, invite]) : [];
   const anchors = [...content.matchAll(/<a\b[^>]*>/g)].flatMap(([tag]) => {
     const href = tag.match(/\bhref="([^"]+)"/)?.[1];

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import QRCode from "qrcode";
 import {
   ArrowRight,
@@ -19,7 +19,8 @@ import {
   DownloadSimple,
 } from "@phosphor-icons/react";
 import { copy } from "./copy";
-import { SiteHeader, NotFound } from "./SiteChrome.jsx";
+import { SiteHeader, SiteFooter, NotFound } from "./SiteChrome.jsx";
+import { prose } from "./Prose.jsx";
 import { getLanguage, rememberLanguage } from "../public/language.js";
 import { getTheme, toggleTheme, watchTheme } from "../public/site-preferences.js";
 import { installation, serviceDefinition, sharingInstructions, switchingGuide } from "./installation.js";
@@ -36,6 +37,7 @@ const entryLanguage = () => {
 };
 const currentRoute = () =>
   entryLanguage() ? "home" : location.hash.replace(/^#\/?/, "").split("?")[0] || "home";
+const privacySectionFromHash = () => location.hash.match(/^#\/privacy\?section=(section-\d+)$/)?.[1] ?? null;
 const asset = (path) =>
   path?.startsWith("https://") ? path : `${import.meta.env.BASE_URL}${path}`;
 const external = { target: "_blank", rel: "noopener noreferrer" };
@@ -57,7 +59,7 @@ function Link({
       {...(outside ? external : {})}
       {...props}
     >
-      {children}
+      <span className="link-label">{prose(typeof children === "string" ? children.trim() : children)}</span>
       {arrow &&
         (outside ? <ArrowUpRight aria-hidden /> : <ArrowRight aria-hidden />)}
     </a>
@@ -67,6 +69,7 @@ export function App() {
   const [lang, setLang] = useState(() => entryLanguage() ?? getLanguage());
   const [theme, setTheme] = useState(getTheme);
   const [route, setRoute] = useState(currentRoute);
+  const [privacySection, setPrivacySection] = useState(privacySectionFromHash);
   const [menu, setMenu] = useState(false);
   const [config, setConfig] = useState(() => normalizeConfig());
   const [configError, setConfigError] = useState(false);
@@ -100,15 +103,23 @@ export function App() {
   useEffect(() => {
     const change = () => {
       setRoute(currentRoute());
+      const section = privacySectionFromHash();
+      setPrivacySection(section);
       const locale = entryLanguage();
       if (locale) setLang(locale);
       setMenu(false);
-      window.scrollTo(0, 0);
-      main.current?.focus({ preventScroll: true });
+      if (!section) {
+        window.scrollTo(0, 0);
+        main.current?.focus({ preventScroll: true });
+      }
     };
     window.addEventListener("hashchange", change);
     return () => window.removeEventListener("hashchange", change);
   }, []);
+  useEffect(() => {
+    if (!privacySection) return;
+    document.getElementById(privacySection)?.scrollIntoView();
+  }, [privacySection]);
   useEffect(() => {
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
   }, [lang]);
@@ -162,7 +173,7 @@ export function App() {
           main.current?.focus();
         }}
       >
-        {t.skip}
+        {prose(t.skip)}
       </a>
       <SiteHeader lang={lang} route={route} theme={theme} menu={menu} setMenu={setMenu}
         setLanguage={(locale) => {
@@ -180,37 +191,19 @@ export function App() {
         {!notFound && configError && (
           <p className="notice" role="status">
             <Info />
-            {t.configError}
+            <span>{prose(t.configError)}</span>
           </p>
         )}
-        {!notFound && <div className="preview-banner">
+        {!notFound && !(route === "home" && config.testFlightUrl) && <div className="preview-banner">
           {config.testFlightUrl ? (
             <Link to={config.testFlightUrl} data-beta-link="banner">{t.betaJoin}</Link>
           ) : (
-            <span>{t.betaPending}</span>
+            <span>{prose(t.betaPending)}</span>
           )}
         </div>}
         {page}
       </main>
-      {!notFound && <footer className="site-footer shell">
-        <div className="footer-row">
-          <nav aria-label={lang === "en" ? "Footer navigation" : "页脚导航"}>
-            {["requirements", "buy", "privacy", "support", "licenses"].map((key) => (
-              <a key={key} href={`#/${key}`}>
-                {t[key]}
-              </a>
-            ))}
-            <a
-              href={config.repositoryUrl || "#/guides"}
-              {...(config.repositoryUrl ? external : {})}
-            >
-              GitHub
-            </a>
-          </nav>
-          <p>{t.disclaimer}</p>
-        </div>
-
-      </footer>}
+      {!notFound && <SiteFooter lang={lang} repositoryUrl={config.repositoryUrl} />}
     </>
   );
 }
@@ -245,7 +238,7 @@ function Download({ t, config }) {
           ) : (
             <>
               <DownloadSimple />
-              {t.download}
+              {prose(t.download)}
             </>
           )}
         </a>
@@ -263,13 +256,13 @@ export function Home({ t, lang, config }) {
   return (
     <>
       <section className="hero" aria-labelledby="home-title">
-        <h1 id="home-title">{t.headline}</h1>
-        <p className="hero-subtitle">{t.subtitle}</p>
-        <p className="hero-safety-note">{t.finalTapNote}</p>
+        <h1 id="home-title">{prose(t.headline)}</h1>
+        <p className="hero-subtitle">{prose(t.subtitle)}</p>
+        <p className="hero-safety-note">{prose(t.finalTapNote)}</p>
         {config.appStoreUrl && <Download t={t} config={config} />}
         <Link className="button-primary" to={config.testFlightUrl || "start"} data-beta-link={config.testFlightUrl ? "hero" : undefined}>{config.testFlightUrl ? t.betaJoin : lang === "zh" ? "查看开始步骤" : "See how to get started"}</Link>
         <div className="hero-requirements">
-          <p>{t.hardware}</p>
+          <p>{prose(t.hardware)}</p>
           <Link to="requirements">{t.checkAll}</Link>
         </div>
       </section>
@@ -283,10 +276,10 @@ export function Home({ t, lang, config }) {
         />
         <div className="demo-copy">
           <h2 id="demo-title">
-            <span>{t.everyday[0]}</span>{" "}
-            <span>{t.everyday[1]}</span>
+            <span>{prose(t.everyday[0])}</span>{" "}
+            <span>{prose(t.everyday[1])}</span>
           </h2>
-          <p>{t.chooseScene}</p>
+          <p>{prose(t.chooseScene)}</p>
           <div className="scene-list" role="group" aria-label={t.chooseScene}>
             {sceneIds.map((id, i) => (
               <button
@@ -295,19 +288,19 @@ export function Home({ t, lang, config }) {
                 aria-pressed={scene === id}
                 onClick={() => setScene(id)}
               >
-                <span>{t.scenes[i][0]}</span>
-                <small>{t.scenes[i][1]}</small>
+                <span>{prose(t.scenes[i][0])}</span>
+                <small>{prose(t.scenes[i][1])}</small>
                 <ArrowRight aria-hidden />
               </button>
             ))}
           </div>
-          {config.videos[scene] && <p className="playback-note">{t.playback}</p>}
+          {config.videos[scene] && <p className="playback-note">{prose(t.playback)}</p>}
         </div>
       </section>
       <section className="document-sections home-sharing">
-        <h2>{sharingInstructions[lang].title}</h2>
-        <p>{sharingInstructions[lang].short}</p>
-        <p>{sharingInstructions[lang].example}</p>
+        <h2>{prose(sharingInstructions[lang].title)}</h2>
+        <p>{prose(sharingInstructions[lang].short)}</p>
+        <p>{prose(sharingInstructions[lang].example)}</p>
         <Link to="start">{t.start}</Link>
       </section>
       <ScreenSharingComparison t={t} />
@@ -315,7 +308,7 @@ export function Home({ t, lang, config }) {
       <section className="privacy-strip">
         <Info aria-hidden />
         <div>
-          <p>{t.privacyShort}</p>
+          <p>{prose(t.privacyShort)}</p>
           <Link to="privacy">{t.privacyLink}</Link>
         </div>
       </section>
@@ -325,9 +318,9 @@ export function Home({ t, lang, config }) {
 function ScreenSharingComparison({ t }) {
   return (
     <section className="document-sections screen-sharing-comparison">
-      <h2>{t.comparisonTitle}</h2>
-      <p>{t.comparisonBody}</p>
-      <p>{t.comparisonDisclaimer}</p>
+      <h2>{prose(t.comparisonTitle)}</h2>
+      <p>{prose(t.comparisonBody)}</p>
+      <p>{prose(t.comparisonDisclaimer)}</p>
       <Link to="https://help.openai.com/en/articles/20001274-chatgpt-voice">{t.officialDocs}</Link>
     </section>
   );
@@ -335,8 +328,8 @@ function ScreenSharingComparison({ t }) {
 function Allowance({ t, paragraphs = [t.free] }) {
   return (
     <section className="pricing-band" aria-label={t.feesTitle}>
-      <h2>{t.feesTitle}</h2>
-      {paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+      <h2>{prose(t.feesTitle)}</h2>
+      {paragraphs.map(paragraph => <p key={paragraph}>{prose(paragraph)}</p>)}
     </section>
   );
 }
@@ -422,7 +415,7 @@ function PortraitVideo({ scene, video, t, lang }) {
             {error ? (
               <>
                 <Info size={42} />
-                <h3>{t.mediaError}</h3>
+                <h3>{prose(t.mediaError)}</h3>
                 <button
                   className="button-secondary"
                   onClick={() => {
@@ -431,16 +424,16 @@ function PortraitVideo({ scene, video, t, lang }) {
                   }}
                 >
                   <ArrowCounterClockwise />
-                  {t.retry}
+                  {prose(t.retry)}
                 </button>
               </>
             ) : (
               <>
-                <h3>{t.exampleLabel}</h3>
-                <blockquote>“{t.sceneExamples[scene][0]}”</blockquote>
-                <p>{t.sceneExamples[scene][1]}</p>
-                <p>{t.sceneExamples[scene][2]}</p>
-                <small>{t.scenePending}</small>
+                <h3>{prose(t.exampleLabel)}</h3>
+                <blockquote>{prose(`“${t.sceneExamples[scene][0]}”`)}</blockquote>
+                {t.sceneExamples[scene].slice(1).map(line => <p key={line}>{prose(line)}</p>)}
+                <small>{prose(t.scenePending)}</small>
+                {["food", "subscription"].includes(scene) && <small className="scene-final-tap">{prose(t.sceneFinalTap)}</small>}
               </>
             )}
           </div>
@@ -498,7 +491,7 @@ export function Start({ t, lang, config, documentPrefix }) {
   const { connection, permissions, assistiveTouch, tapping } = labels;
   const supportDirectory = lang === "zh" ? "support/" : "support/en/";
   const resource = path => documentPrefix ? documentPrefix + path : asset(path);
-  const support = faq => <a href={resource(`${supportDirectory}#faq-${faq}`)}>{labels.help}</a>;
+  const support = faq => <a href={resource(`${supportDirectory}#faq-${faq}`)}>{prose(labels.help)}</a>;
   useEffect(() => {
     const focusAssistiveTouch = () => {
       if (location.hash !== "#/start?section=assistive-touch") return;
@@ -513,108 +506,111 @@ export function Start({ t, lang, config, documentPrefix }) {
   return (
     <div className="start-flow">
       <section className="start-intro" aria-labelledby="start-title">
-        <h1 id="start-title">{labels.title}</h1>
+        <h1 id="start-title">{prose(labels.title)}</h1>
         <div className="start-before">
-          <h2>{labels.before}</h2>
-          <p>{t.startPrerequisite}</p>
-          <p>{t.beforeSub}</p>
+          <h2>{prose(labels.before)}</h2>
+          <p>{prose(t.startPrerequisite)}</p>
+          <p>{prose(t.beforeSub)}</p>
         </div>
-        <h2>{labels.phone}</h2>
+        <h2>{prose(labels.phone)}</h2>
         <ol className="installation-steps">
           <li>
-            <h3>{labels.install.title}</h3>
+            <h3>{prose(labels.install.title)}</h3>
             {config.testFlightUrl
-              ? <><a href={config.testFlightUrl} data-beta-link="start">{t.betaJoin}</a>
-                <p className="small-note">{labels.install.expected}</p></>
-              : <p>{t.supportBetaPending}</p>}
+              ? <><a href={config.testFlightUrl} data-beta-link="start">{prose(t.betaJoin)}</a>
+                <p className="small-note">{prose(labels.install.expected)}</p></>
+              : <p>{prose(t.supportBetaPending)}</p>}
           </li>
           <li>
-            <h3>{connection.title}</h3>
-            <p>{connection.action}</p>
-            <ol className="setup-actions">{connection.steps.map(([action, detail]) => <li key={action}>
-              <p>{action}</p>
-              <p className="setup-step-detail">{detail}</p>
+            <h3>{prose(connection.title)}</h3>
+            <p>{prose(connection.action)}</p>
+            <ol className="setup-actions" type="a">{connection.steps.map(([action, detail]) => <li key={action}>
+              <p>{prose(action)}</p>
+              <p className="setup-step-detail">{prose(detail)}</p>
             </li>)}</ol>
             <div className="work-chat">
-              <p>{serviceDefinition[lang]}</p>
-              <p>{labels.workChat} <Link to={switchingGuide} arrow={false}>{labels.switchLabel}</Link></p>
+              <p>{prose(serviceDefinition[lang])}</p>
+              <p>{prose(labels.workChat)} <Link to={switchingGuide} arrow={false}>{labels.switchLabel}</Link></p>
             </div>
             {support(5)}
           </li>
           <li>
-            <h3>{sharing.title}</h3>
-            <ol className="setup-actions">{sharing.steps.map(step => <li key={step}>{step}</li>)}</ol>
-            <p>{sharingInstructions[lang].accessoryPrompt}</p>
-            <p className="small-note">{labels.sharingResult}</p>
+            <h3>{prose(sharing.title)}</h3>
+            <ol className="setup-actions" type="a">{sharing.steps.map(step => <li key={step}>{prose(step)}</li>)}</ol>
+            <p>{prose(sharingInstructions[lang].accessoryPrompt)}</p>
+            <p className="small-note">{prose(labels.sharingResult)}</p>
             {support(6)}
           </li>
         </ol>
         {config.appStoreUrl && <a className="button-primary" href={config.appStoreUrl} {...external}>{t.download}</a>}
       </section>
       <section className="optional-control" aria-labelledby="control-title">
-        <h2 id="control-title">{installation[lang].optional}</h2>
-        <p>{t.usbRequirement}</p>
+        <h2 id="control-title">{prose(installation[lang].optional)}</h2>
+        <p>{prose(t.usbRequirement)}</p>
         <ol className="installation-steps">
           {labels.controlSteps.map(([title, body, expected, faq], i) => <li key={title}>
-            <h3>{title}</h3>
-            <p>{body}{i === 0 && <> <a href="#/buy">{t.buy}</a></>}</p>
-            {i === 0 && <a href={resource(lang === "zh" && documentPrefix ? "flash/zh.html" : "flash/")}>{t.firmware}</a>}
-            <p className="small-note">{expected}</p>
+            <h3>{prose(title)}</h3>
+            <p>{prose(body)}</p>
+            {i === 0 && <div className="link-row accessory-step-links">
+              <a href="#/buy"><span>{prose(lang === "en" ? "Where to buy" : t.buy)}</span></a>
+              <a href={resource(lang === "zh" && documentPrefix ? "flash/zh.html" : "flash/")}><span>{prose(t.firmware)}</span></a>
+            </div>}
+            <p className="small-note">{prose(expected)}</p>
             {support(faq)}
           </li>)}
           <li id="assistive-touch" tabIndex={-1}>
-            <h3>{assistiveTouch.title[0]}<wbr />{assistiveTouch.title[1]}</h3>
-            <p>{assistiveTouch.summary}</p>
+            <h3>{prose(assistiveTouch.title[0])}<wbr />{prose(assistiveTouch.title[1])}</h3>
+            <p>{prose(assistiveTouch.summary)}</p>
             <details className="setup-detail">
-              <summary>{assistiveTouch.details}</summary>
-              <p>{assistiveTouch.open}</p>
-              <ol className="setup-actions">{assistiveTouch.steps.map(step => <li key={step}>{step}</li>)}</ol>
-              <p>{assistiveTouch.confirm}</p>
+              <summary>{prose(assistiveTouch.details)}</summary>
+              <p>{prose(assistiveTouch.open)}</p>
+              <ol className="setup-actions" type="a">{assistiveTouch.steps.map(step => <li key={step}>{prose(step)}</li>)}</ol>
+              <p>{prose(assistiveTouch.confirm)}</p>
             </details>
             {support(7)}
           </li>
         </ol>
         <details className="setup-detail tapping-permissions">
-          <summary>{permissions.title}</summary>
-          <p>{permissions.body}</p>
+          <summary>{prose(permissions.title)}</summary>
+          <p>{prose(permissions.body)}</p>
+          <p className="small-note">{prose(t.finalTapNote)}</p>
         </details>
         <section className="tapping-options" aria-labelledby="tapping-options-title">
-          <h3 id="tapping-options-title">{tapping.title}</h3>
-          <p>{tapping.subtitle}</p>
+          <h3 id="tapping-options-title">{prose(tapping.title)}</h3>
+          <p>{prose(tapping.subtitle)}</p>
           <dl>
-            <dt>{tapping.automatic}</dt><dd>{tapping.automaticBody}</dd>
-            <dt>{tapping.ask}</dt><dd>{tapping.askBody}</dd>
+            <dt>{prose(tapping.automatic)}</dt><dd>{prose(tapping.automaticBody)}</dd>
+            <dt>{prose(tapping.ask)}</dt><dd>{prose(tapping.askBody)}</dd>
           </dl>
-          <p>{tapping.safety}</p>
-          <p className="small-note">{t.finalTapNote}</p>
+          <p>{prose(tapping.safety)}</p>
         </section>
         {!documentPrefix && <div className="link-row"><Link to="buy">{t.buy}</Link><Link to="firmware">{t.firmware}</Link></div>}
-        <p className="small-note">{t.controlCompatibility}</p>
+        <p className="small-note">{prose(t.controlCompatibility)}</p>
       </section>
       <Allowance t={t} />
       <section className="start-details" aria-labelledby="details-title">
-        <h2 id="details-title">{t.detailsTitle}</h2>
+        <h2 id="details-title">{prose(t.detailsTitle)}</h2>
         <details>
-          <summary>{t.need}</summary>
+          <summary>{prose(t.need)}</summary>
           <div className="details-content">
-            <h3 className="group-label">{t.screenGroup}</h3>
+            <h3 className="group-label">{prose(t.screenGroup)}</h3>
             <RequirementList rows={t.requirementGroups.screen} group="screen" />
-            <h3 className="group-label">{t.controlGroup}</h3>
+            <h3 className="group-label">{prose(t.controlGroup)}</h3>
             <RequirementList rows={t.requirementGroups.tapping} group="tapping" />
           </div>
         </details>
         <details>
-          <summary>{t.compatTitle}</summary>
+          <summary>{prose(t.compatTitle)}</summary>
           <div className="details-content"><Compatibility t={t} config={config} heading={false} supportUrl={documentPrefix && resource(supportDirectory)} /></div>
         </details>
         <details>
-          <summary>{t.support}</summary>
+          <summary>{prose(t.support)}</summary>
           <div className="details-content start-help">
-            <h3>{t.approve}</h3><p><DocumentText text={t.approveSub} /></p>
-            <p>{t.connectedNote}</p>
-            {t.appNameNote && <p>{t.appNameNote}</p>}
-            <p>{t.keyboardNote}</p>
-            {documentPrefix ? <a href={resource(supportDirectory)}>{t.resume}</a> : <Link to="support">{t.resume}</Link>}
+            <h3>{prose(t.approve)}</h3><p><DocumentText text={t.approveSub} /></p>
+            <p>{prose(t.connectedNote)}</p>
+            {t.appNameNote && <p>{prose(t.appNameNote)}</p>}
+            <p>{prose(t.keyboardNote)}</p>
+            {documentPrefix ? <a href={resource(supportDirectory)}>{prose(t.resume)}</a> : <Link to="support">{t.resume}</Link>}
           </div>
         </details>
       </section>
@@ -630,8 +626,8 @@ function Requirement({ row, Icon, children }) {
     <div className="requirement">
       <Icon aria-hidden />
       <div>
-        <h4>{row[0]}</h4>
-        <p>{row[1]}</p>
+        <h4>{prose(row[0])}</h4>
+        <p>{prose(row[1])}</p>
         {children}
       </div>
     </div>
@@ -640,9 +636,9 @@ function Requirement({ row, Icon, children }) {
 function PageHeading({ eyebrow, title, subtitle }) {
   return (
     <div className="page-heading">
-      {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <h1>{title}</h1>
-      <p>{subtitle}</p>
+      {eyebrow && <p className="eyebrow">{prose(eyebrow)}</p>}
+      <h1>{prose(title)}</h1>
+      <p>{prose(subtitle)}</p>
     </div>
   );
 }
@@ -651,11 +647,11 @@ export function Requirements({ t, config }) {
     <div className="document">
       <PageHeading title={t.requirements} subtitle={t.hardware} />
       <section className="document-sections requirements-detail">
-        <h2>{t.screenGroup}</h2>
+        <h2>{prose(t.screenGroup)}</h2>
         <RequirementList rows={t.requirementGroups.screen} group="screen" />
-        <h2>{t.controlGroup}</h2>
+        <h2>{prose(t.controlGroup)}</h2>
         <RequirementList rows={t.requirementGroups.tapping} group="tapping" />
-        <p className="requirements-keyboard">{t.requirementsKeyboard}</p>
+        <p className="requirements-keyboard">{prose(t.requirementsKeyboard)}</p>
       </section>
       <Compatibility t={t} config={config} />
       <div className="link-row">
@@ -665,38 +661,53 @@ export function Requirements({ t, config }) {
     </div>
   );
 }
-function DocumentText({ text }) {
-  return text.split(/(\*\*.*?\*\*|saysoapp\.help@gmail\.com)/g).map((part, i) =>
-    part.startsWith("**") ? <strong key={i}>{part.slice(2, -2)}</strong> :
-    part === "saysoapp.help@gmail.com" ? <a key={i} href={`mailto:${part}`}>{part}</a> : part
-  );
+function DocumentText({ text, sectionHref }) {
+  return text.split(/(\*\*.*?\*\*|saysoapp\.help@gmail\.com|\[[^\]]+\]\(#section-\d+\))/g).map((part, i) => {
+    if (part.startsWith("**")) return <strong key={i}>{prose(part.slice(2, -2))}</strong>;
+    if (part === "saysoapp.help@gmail.com") {
+      return <a className="contact-email" key={i} href={`mailto:${part}`}>{part}</a>;
+    }
+    const sectionLink = sectionHref && part.match(/^\[([^\]]+)\]\(#(section-\d+)\)$/);
+    if (sectionLink) {
+      const [, label, section] = sectionLink;
+      return <a className="document-link unbroken" key={i} href={sectionHref(section)}>{prose(label)}</a>;
+    }
+    return prose(part);
+  });
 }
-function DocumentBody({ body }) {
+function DocumentBody({ body, privacyUrl, sectionHref }) {
   if (body?.blocks) return body.blocks.map((block, i) => {
+    if (block.type === "privacy-reference") return (
+      <p key={i}>{block.parts.map((part, index) => typeof part === "string"
+        ? <Fragment key={index}>{prose(part)}</Fragment>
+        : <a className="document-link" key={part.section} href={`${privacyUrl}#section-${part.section}`}>
+          {prose(part.label)}
+        </a>)}</p>
+    );
     if (block.type === "p") return <p key={i}>{block.link
-      ? <>{block.link.before}<Link to={block.link.route} arrow={false}>{block.link.label}</Link>{block.link.after}</>
+      ? <>{prose(block.link.before)}<Link to={block.link.route} arrow={false}>{block.link.label}</Link>{prose(block.link.after)}</>
       : <DocumentText text={block.text} />}</p>;
     const Tag = block.type === "ol" ? "ol" : "ul";
-    return <Tag key={i}>{block.items.map(item => <li key={item}><DocumentText text={item} /></li>)}</Tag>;
+    return <Tag key={i}>{block.items.map(item => <li key={item}><DocumentText text={item} sectionHref={sectionHref} /></li>)}</Tag>;
   });
   if (!Array.isArray(body)) return <p><DocumentText text={body} /></p>;
   const [lead, ...details] = body;
   return (
     <>
-      <p>{lead}</p>
+      <p>{prose(lead)}</p>
       {details.length > 0 && (
-        <ul>{details.map((item) => <li key={item}>{item}</li>)}</ul>
+        <ul>{details.map((item) => <li key={item}>{prose(item)}</li>)}</ul>
       )}
     </>
   );
 }
-function DocumentSections({ sections }) {
+function DocumentSections({ sections, sectionHref }) {
   return (
     <div className="document-sections">
-      {sections.map(([title, body]) => (
-        <section key={title}>
-          <h2>{title}</h2>
-          <DocumentBody body={body} />
+      {sections.map(([title, body], index) => (
+        <section key={title} id={sectionHref ? `section-${index + 1}` : undefined}>
+          <h2>{prose(title)}</h2>
+          <DocumentBody body={body} sectionHref={sectionHref} />
         </section>
       ))}
     </div>
@@ -708,7 +719,7 @@ function Repository({ config, t }) {
   ) : (
     <p className="notice">
       <Info aria-hidden />
-      {t.repoPending}
+      <span>{prose(t.repoPending)}</span>
     </p>
   );
 }
@@ -722,23 +733,23 @@ export function Guides({ t, config, lang }) {
       />
       <DocumentSections sections={t.guideSections} />
       <section className="document-sections guide-examples">
-        <h2>{t.trySaying}</h2>
+        <h2>{prose(t.trySaying)}</h2>
         {sceneIds.map((scene, index) => {
           const [title, ...examples] = t.guideExamples[scene];
           return (
             <section key={scene}>
-              <h3>{title} <small>{t.scenes[index][1]}</small></h3>
+              <h3>{prose(title)} <small>{prose(t.scenes[index][1])}</small></h3>
               <ul>
-                {examples.map((example) => <li key={example}>“{example}”</li>)}
+                {examples.map((example) => <li key={example}>{prose(`“${example}”`)}</li>)}
               </ul>
             </section>
           );
         })}
       </section>
       <ScreenSharingComparison t={t} />
-      <p>{t.needHelp} <Link to="support">{t.viewSupport}</Link></p>
+      <p>{prose(t.needHelp)} <Link to="support">{t.viewSupport}</Link></p>
       <Link className="button-primary" to="start">
-        {t.start}
+        {prose(t.start)}
       </Link>
     </div>
   );
@@ -746,7 +757,7 @@ export function Guides({ t, config, lang }) {
 function Compatibility({t,config,heading = true,supportUrl}) {
   const rows=config.compatibility;
   return (      <section className="document-sections" id="compatibility">
-        {heading && <h2>{t.compatTitle}</h2>}
+        {heading && <h2>{prose(t.compatTitle)}</h2>}
         {rows.length ? (
           <div className="table-scroll" tabIndex={0}>
             <table>
@@ -761,17 +772,17 @@ function Compatibility({t,config,heading = true,supportUrl}) {
                 {rows.map((r, i) => (
                   <tr key={i}>
                     <td>
-                      {r.mode === "screen" ? t.screenMode : t.controlMode}
+                      {prose(r.mode === "screen" ? t.screenMode : t.controlMode)}
                     </td>
                     <td className="compatibility-model">{r.model}</td>
-                    <td>{r.ios}</td>
+                    <td className="compatibility-version">{r.ios}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
         ) : null}
-        <p>{supportUrl ? <a href={supportUrl}>{t.compatUnverified}</a> : <Link to="support">{t.compatUnverified}</Link>}</p>
+        <p>{supportUrl ? <a href={supportUrl}>{prose(t.compatUnverified)}</a> : <Link to="support">{t.compatUnverified}</Link>}</p>
       </section>);
 }
 export function Firmware({ t, config }) {
@@ -782,21 +793,21 @@ export function Firmware({ t, config }) {
         title={t.firmwareTitle}
         subtitle={t.firmwareSub}
       />
-      <p className="lead">{t.firmwareBody}</p>
+      <p className="lead">{prose(t.firmwareBody)}</p>
       <section className="accessory-requirements" aria-labelledby="accessory-requirements">
-        <h2 id="accessory-requirements">{t.need}</h2>
+        <h2 id="accessory-requirements">{prose(t.need)}</h2>
         <ul>
-          <li>{t.usbRequirement}</li>
-          {t.requirementGroups.tapping.slice(1).map(row => <li key={row[0]}>{row.join(" — ")}</li>)}
+          <li>{prose(t.usbRequirement)}</li>
+          {t.requirementGroups.tapping.slice(1).map(row => <li key={row[0]}>{prose(row.join(" — "))}</li>)}
         </ul>
       </section>
+      <Compatibility t={t} config={config} />
       {config.installerPath || config.installerUrl ? (
         <Link className="button-primary" to={config.installerPath || config.installerUrl}
           kind={config.installerPath ? "app" : "route"}>{t.installer}</Link>
       ) : (
         <a className="button-primary" href={asset("flash/")}>{t.installer}</a>
       )}
-      <Compatibility t={t} config={config} />
       <div className="link-row">
         <Link to="requirements">{t.checkAll}</Link>
         <Link to="buy">{t.buy}</Link>
@@ -808,7 +819,7 @@ function Buy({ t }) {
   return (
     <div className="document buy-document">
       <PageHeading eyebrow={t.buy} title={t.buyTitle} subtitle={t.buyIntro} />
-      <p>{t.buySub}</p>
+      <p>{prose(t.buySub)}</p>
       <div className="vendor-list">
         {[
           [
@@ -826,13 +837,13 @@ function Buy({ t }) {
               <small>AtomS3 Lite · C124</small>
             </span>
             <span>
-              {t.vendor}
+              <span>{prose(t.vendor)}</span>
               <ArrowUpRight />
             </span>
           </a>
         ))}
       </div>
-      <p>{t.buyNote}</p>
+      <p>{prose(t.buyNote)}</p>
       <div className="link-row">
         <Link to="requirements">{t.viewCompat}</Link>
         <Link className="button-primary" to="firmware">{t.firmware}</Link>
@@ -840,7 +851,8 @@ function Buy({ t }) {
     </div>
   );
 }
-export function Privacy({ t, config }) {
+export function Privacy({ t, config, staticDocument = false }) {
+  const sectionHref = section => staticDocument ? `#${section}` : `#/privacy?section=${section}`;
   return (
     <div className="document">
       <PageHeading
@@ -851,14 +863,20 @@ export function Privacy({ t, config }) {
       {!config.privacyApproved && (
         <p className="notice">
           <Info aria-hidden />
-          {t.draft}
+          <span>{prose(t.draft)}</span>
         </p>
       )}
-      <p className="publisher-info">{t.publisherLabel}{t.publisherType}{config.publisherName || t.publisherPending}{t.publisherContact}<a href={`mailto:${config.supportEmail}`}>{config.supportEmail}</a></p>
-      <p className="lead">{t.privacyIntro}</p>
-      <DocumentSections sections={t.privacySections} />
+      <p className="publisher-info">
+        {prose(t.publisherLabel + t.publisherType + (config.publisherName || t.publisherPending))}
+        {config.supportEmail && <>
+          {prose(t.publisherContact)}<wbr />
+          <a className="contact-email" href={`mailto:${config.supportEmail}`}>{config.supportEmail}</a>
+        </>}
+      </p>
+      <p className="lead">{prose(t.privacyIntro)}</p>
+      <DocumentSections sections={t.privacySections} sectionHref={sectionHref} />
       <section className="document-sections">
-        <h2>{t.privacyResources}</h2>
+        <h2>{prose(t.privacyResources)}</h2>
         <ul>
           <li><Link arrow={false} to="https://openai.com/policies/privacy-policy/">{t.openaiPrivacy}</Link></li>
           <li><Link arrow={false} to="https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt">{t.openaiDataControls}</Link></li>
@@ -869,7 +887,9 @@ export function Privacy({ t, config }) {
     </div>
   );
 }
-export function Support({ t, config, staticDocument = false }) {
+export function Support({ t, lang, config, staticDocument = false, documentPrefix }) {
+  const privacyPath = lang === "zh" ? "privacy/" : "privacy/en/";
+  const privacyUrl = documentPrefix ? documentPrefix + privacyPath : asset(privacyPath);
   return (
     <div className="document">
       <PageHeading
@@ -880,15 +900,15 @@ export function Support({ t, config, staticDocument = false }) {
       <div className="faq-list">
         {t.supportItems.map(([q, a], i) => (
           <details key={q} id={`faq-${i}`} open={staticDocument || undefined}>
-            <summary>{q}</summary>
-            {a ? <DocumentBody body={a} /> : config.testFlightUrl
+            <summary>{prose(q)}</summary>
+            {a ? <DocumentBody body={a} privacyUrl={privacyUrl} /> : config.testFlightUrl
               ? <p><Link to={config.testFlightUrl} data-beta-link="support">{t.betaJoin}</Link></p>
-              : <p>{t.supportBetaPending}</p>}
+              : <p>{prose(t.supportBetaPending)}</p>}
           </details>
         ))}
       </div>
       <section className="document-sections">
-        <h2>{t.supportContactTitle}</h2>
+        <h2>{prose(t.supportContactTitle)}</h2>
         <DocumentBody body={t.supportContactBody} />
         <div className="link-row">
           <ul className="support-links"><li><Link to="start">{t.start}</Link></li><li><Link to="requirements">{t.requirements}</Link></li><li><Link to="firmware">{t.firmware}</Link></li></ul>
@@ -906,27 +926,27 @@ export function Licenses({ t, config }) {
         title={t.licensesTitle}
         subtitle={t.licensesIntro}
       />
-      <p>{t.licensesSub}</p>
-      <p className="lead">{t.licensesBody}</p>
-      <p>{t.publisherLabel}{config.publisherName}</p>
+      <p>{prose(t.licensesSub)}</p>
+      <p className="lead">{prose(t.licensesBody)}</p>
+      <p>{prose(t.publisherLabel)}{config.publisherName}</p>
       <p>
         <a
           href="https://github.com/zhaibin2018/sayso/blob/main/LICENSE.md"
           {...external}
         >
-          FSL-1.1-ALv2
+          {prose("FSL-1.1-ALv2")}
         </a>{" "}
         ·{" "}
         <a
           href="https://github.com/zhaibin2018/sayso/blob/main/TRADEMARK.md"
           {...external}
         >
-          {t.trademarkNotice}
+          {prose(t.trademarkNotice)}
         </a>
       </p>
       <Repository t={t} config={config} />
       <section className="document-sections">
-        <h2>{t.licenseFrontend}</h2>
+        <h2>{prose(t.licenseFrontend)}</h2>
         <ul>
           <li>React / React DOM — MIT</li>
           <li>Phosphor Icons — MIT</li>
@@ -938,7 +958,7 @@ export function Licenses({ t, config }) {
           className="text-link"
           {...external}
         >
-          {t.thirdPartyNotices} <ArrowUpRight />
+          <span className="link-label">{prose(t.thirdPartyNotices)}</span><ArrowUpRight aria-hidden />
         </a>
       </section>
     </div>

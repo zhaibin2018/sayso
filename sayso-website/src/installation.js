@@ -60,17 +60,11 @@ export const installation = {
     },
     connection: {
       title: "Connect ChatGPT",
-      action: "Tap “Connect ChatGPT” in the SaySo app.",
       steps: [
-        [
-          "In ChatGPT, tap the model name, choose Work, and send the prefilled connection message. You’ll see a connection link.",
-          "If ChatGPT installs the SaySo service first instead, wait for it to finish, return to the SaySo app, tap “Connect ChatGPT” again, and send the new message in a new Work conversation.",
-        ],
-        [
-          "Open the link ChatGPT gives you. Tap “Generate connection”, then “Return to SaySo to connect”.",
-          "The SaySo app shows “Service connected”.",
-        ],
+        "On this iPhone, tap “Connect ChatGPT” in SaySo. In ChatGPT, tap the model name, choose “Work”, and send the prefilled message. If this is your first connection, wait for ChatGPT to install your private service.",
+        "Open the link in the reply on this iPhone. If prompted, sign in with the account that installed the service. In the browser, tap “Confirm connection on this iPhone”. For an existing installation, tap “Generate connection”. Then tap “Return to SaySo to connect”. You’re finished when SaySo shows “Service connected”.",
       ],
+      recovery: "If the reply asks you to use a new “Work” conversation, return to SaySo, tap “Continue current request”, and send it in that conversation. If the request has expired, tap “Start again”.",
     },
     sharingResult: "ChatGPT answers about the screen you’re on.",
     permissions: {
@@ -80,10 +74,9 @@ export const installation = {
     assistiveTouch: {
       title: ["The accessory needs AssistiveTouch", " to tap the screen"],
       summary:
-        "In Settings, search for “AssistiveTouch”. Turn on AssistiveTouch. To drag, also turn on “Perform Touch Gestures” on the same screen.",
-      open: "In SaySo, tap “Open Settings”.",
+        "Open the iPhone Settings app from your Home Screen. Tap the search field (at the bottom of the screen on newer iOS versions, at the top on earlier ones) and type “AssistiveTouch”. Turn it on. To drag, also turn on “Perform Touch Gestures” on the same screen.",
       steps: [
-        "If Settings is on the SaySo page, go back to the main Settings screen first.",
+        "Open the iPhone Settings app from your Home Screen.",
         "Tap “Accessibility”.",
         "Tap “Touch” to find the touch and pointer controls.",
         "Tap “AssistiveTouch” to open its settings.",
@@ -136,17 +129,11 @@ export const installation = {
     },
     connection: {
       title: "连接 ChatGPT",
-      action: "在 SaySo App 点“连接 ChatGPT”。",
       steps: [
-        [
-          "在 ChatGPT 点模型名称，选“工作”，发送用于连接的预填消息，你会看到连接链接。",
-          "如果 ChatGPT 先帮你安装了 SaySo 服务，请等它装好，回到 SaySo App 再点一次“连接 ChatGPT”，在新的“工作”对话里发送新的消息。",
-        ],
-        [
-          "打开 ChatGPT 给你的链接，点“生成连接”，再点“回到 SaySo 完成连接”。",
-          "SaySo App 会显示“服务已连接”。",
-        ],
+        "在这台 iPhone 的 SaySo App 点“连接 ChatGPT”。在 ChatGPT 点模型名称，选“工作”，发送预填消息。首次使用时，等 ChatGPT 装好私人服务。",
+        "在这台 iPhone 上打开回复里的链接。如需登录，请用安装服务的账号登录。在浏览器点“确认连接这台 iPhone”；如果服务以前已经装好，点“生成连接”。再点“回到 SaySo 完成连接”。看到“服务已连接”就完成了。",
       ],
+      recovery: "如果回复提示需要新的“工作”对话，请回 SaySo 点“继续当前请求”，按提示在新对话里发送。请求已过期时，点“重新开始”。",
     },
     sharingResult: "ChatGPT 会回答关于你当前屏幕的问题。",
     permissions: {
@@ -156,11 +143,10 @@ export const installation = {
     assistiveTouch: {
       title: ["配件需要辅助触控", "才能点按屏幕"],
       summary:
-        "在“设置”里搜索“辅助触控”。打开“辅助触控”。如果要拖动，也要在同一页打开“执行触控手势”。",
-      open: "在 SaySo 点“打开设置”。",
+        "从主屏幕打开 iPhone 的“设置”App，点搜索栏（新版 iOS 在屏幕底部，较早版本在顶部），输入“辅助触控”并打开。要拖动，还要在同一页打开“执行触控手势”。",
       steps: [
-        "如果设置停在 SaySo 页面，先返回设置首页。",
-        "点“辅助功能”。",
+        "从主屏幕打开 iPhone 的“设置”App。",
+        "点“无障碍”。有的 iPhone 显示为“辅助功能”。",
         "点“触控”，查找触控和指针设置。",
         "点“辅助触控”，打开该功能的设置。",
         "打开“辅助触控”，配件就可以点按屏幕。",

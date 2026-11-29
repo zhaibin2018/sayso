@@ -523,11 +523,8 @@ export function Start({ t, lang, config, documentPrefix }) {
           </li>
           <li>
             <h3>{prose(connection.title)}</h3>
-            <p>{prose(connection.action)}</p>
-            <ol className="setup-actions" type="a">{connection.steps.map(([action, detail]) => <li key={action}>
-              <p>{prose(action)}</p>
-              <p className="setup-step-detail">{prose(detail)}</p>
-            </li>)}</ol>
+            <ol className="setup-actions" type="a">{connection.steps.map(step => <li key={step}><p>{prose(step)}</p></li>)}</ol>
+            <p className="small-note">{prose(connection.recovery)}</p>
             <div className="work-chat">
               <p>{prose(serviceDefinition[lang])}</p>
               <p>{prose(labels.workChat)} <Link to={switchingGuide} arrow={false}>{labels.switchLabel}</Link></p>
@@ -563,7 +560,6 @@ export function Start({ t, lang, config, documentPrefix }) {
             <p>{prose(assistiveTouch.summary)}</p>
             <details className="setup-detail">
               <summary>{prose(assistiveTouch.details)}</summary>
-              <p>{prose(assistiveTouch.open)}</p>
               <ol className="setup-actions" type="a">{assistiveTouch.steps.map(step => <li key={step}>{prose(step)}</li>)}</ol>
               <p>{prose(assistiveTouch.confirm)}</p>
             </details>

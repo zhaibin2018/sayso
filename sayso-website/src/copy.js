@@ -176,7 +176,7 @@ export const copy = {
     "vendor": "Visit product page",
     "buyNote": "Prices and stock can change. Before ordering, check the total including shipping and taxes.",
     "privacyTitle": "Privacy policy",
-    "privacySub": "Updated November 27, 2026",
+    "privacySub": "Effective date: November 29, 2026",
     "draft": "This is a draft and has not been officially published. Items marked “Planned” have not been implemented yet.",
     "publisherLabel": "Publisher: ",
     "publisherPending": "BIN ZHAI",
@@ -192,7 +192,7 @@ export const copy = {
             {
               "type": "ul",
               "items": [
-                "**Your own private SaySo service**: set up under your ChatGPT account, hosted by OpenAI and accessible only through your account;",
+                "**Your own private SaySo service**: set up under your ChatGPT account and hosted by OpenAI. Access follows the Site’s sharing settings. In an organization’s ChatGPT workspace, administrators may be able to access members’ private Sites under the platform’s permissions.",
                 "**ChatGPT**: to understand the screen and decide what to do next;",
                 "**The developer**: does not handle it or receive it automatically. SaySo is an independent tool, not an OpenAI product."
               ]
@@ -211,12 +211,17 @@ export const copy = {
                 "Text recognized from the screen;",
                 "Text you ask it to type;",
                 "Records needed to run the service: device names, phone and accessory connection information, each action and its result, errors and timing;",
-                "Your ChatGPT account identifier when connecting, and possibly the name or email in your account."
+                "Your ChatGPT account identifier when connecting, and possibly the name or email in your account.",
+                "During your first connection, when ChatGPT sets up a new private SaySo service, it stores three public fields from your iPhone’s connection request (the request ID, public key and creation time) in your private Site’s server configuration. The request expires 15 minutes after it was created on your iPhone and can be used only once. Keep the Site private while the request is active. If you give someone else access during that time, they may be able to confirm first and bind the service to their account."
               ]
             },
             {
               "type": "p",
               "text": "SaySo does not record your voice; when you speak in ChatGPT, OpenAI’s rules apply."
+            },
+            {
+              "type": "p",
+              "text": "**SaySo Pro subscriptions.** Apple handles payments, renewals and refunds through the App Store. SaySo checks your subscription and which features it unlocks on your iPhone using StoreKit. SaySo does not send your transactions, receipts or subscription status to the SaySo service or the developer."
             }
           ]
         }
@@ -229,12 +234,17 @@ export const copy = {
               "type": "ul",
               "items": [
                 "**In your private SaySo service**: recent screens and service records;",
-                "**On your iPhone**: connection keys (in the iPhone’s secure storage), settings, your consent records and diagnostic data."
+                "**On your iPhone**: connection keys (in the iPhone’s secure storage), settings, your consent records, diagnostic data and a free allowance ledger in Keychain.",
+                "**In your iCloud key-value storage**: a random allowance ledger identifier for each installation, and the year, month and number of tapping sessions used. Devices on the same iCloud account combine those counts. If iCloud is unavailable, SaySo keeps the counts on your iPhone."
               ]
             },
             {
               "type": "p",
               "text": "The developer cannot automatically access your private SaySo service; we only see information you choose to send us. As the hosting provider, OpenAI processes this data under its own policies."
+            },
+            {
+              "type": "p",
+              "text": "The on-device ledger tracks usage, recent task and sharing identifiers, task timing and any input still awaiting confirmation. SaySo uses time from your authenticated SaySo service and your iPhone’s time zone to establish the allowance month. While the iPhone stays on, opening a new month also requires the service time to agree with elapsed time on the phone within ten minutes. After a restart, SaySo keeps using the previous month’s remaining allowance until a newer, verified Apple-signed time can confirm a new month."
             }
           ]
         }
@@ -272,12 +282,13 @@ export const copy = {
             {
               "type": "ul",
               "items": [
-                "**Stop tapping**: tap “Stop tapping” in SaySo. It takes effect immediately on the phone; screen sharing continues;",
+                "**Stop tapping**: tap “Stop tapping” in SaySo. It takes effect immediately on the phone. Screen sharing continues, and tapping stays off for this share unless you allow it again.",
                 "**End sharing**: tap “End sharing”. Screens stop uploading, and SaySo tries to clear this session’s screens; this does not delete all data;",
+                "**End sharing when idle**: by default, SaySo automatically ends screen sharing after 15 minutes without SaySo activity in ChatGPT. You can change the idle setting in the SaySo app.",
                 "**Clear phone diagnostics**: end sharing first, then open Settings → Manage data and tap “Clear local diagnostic records”;",
                 "**Disconnect the service**: end sharing first, then go to Settings → “Disconnect SaySo service”. Connection information on the phone is deleted, and the service is asked to revoke this phone and clear some records and screenshots. If service cleanup fails, the phone still disconnects, with no option to retry afterward. You can delete your private SaySo service in ChatGPT. [See section 6](#section-6).",
                 "**Remove the accessory**: end sharing first, then open Settings → SaySo accessory and tap “Remove accessory”. This iPhone will forget the accessory. If it’s plugged in, it forgets this iPhone too. Your SaySo service stays connected.",
-                "Before deleting the SaySo app, use Settings in SaySo to disconnect your service and remove the accessory. Some data, such as items in secure storage, may remain after you delete the app."
+                "Before deleting the SaySo app, use Settings in SaySo to disconnect your service and remove the accessory. Some data, such as items in secure storage, may remain after you delete the app. The Keychain allowance ledger and the iCloud usage copy are stored separately and may remain after you delete the app or disconnect the service."
               ]
             }
           ]
@@ -326,6 +337,7 @@ export const copy = {
               "items": [
                 "Before sharing starts, you will see who receives the screen; if the recipients change, you will be asked again;",
                 "You can review or withdraw consent in Settings; withdrawing it ends sharing first;",
+                "You choose separately whether to allow tapping. Tapping permission applies to the current share and ends with it. If you choose “Allow automatically”, SaySo can restore permission during the same share after a recoverable interruption once it checks the accessory again.",
                 "Close anything you do not want it to see, or end sharing first;",
                 "Enter card numbers, passwords and verification codes yourself. Some apps automatically hide sensitive screens, but not all do;",
                 "If we add new uses of data, we will update this policy."
@@ -572,7 +584,7 @@ export const copy = {
     "licensesIntro": "You can read SaySo’s source code.",
     "publisherType": "Individual developer ",
     "publisherContact": ". Contact: ",
-    "privacyIntro": `${serviceDefinition.en} When you share your iPhone screen, images go to your SaySo service and ChatGPT. The developer has no servers of their own and cannot see your screen.`,
+    "privacyIntro": `${serviceDefinition.en} This policy covers SaySo in the United States and Singapore. When you share your iPhone screen, images go to your SaySo service and ChatGPT. The developer has no servers of their own and cannot see your screen.`,
     "supportContactTitle": "Contact us",
     "supportContactBody": {
       "blocks": [
@@ -746,7 +758,7 @@ export const copy = {
     "vendor": "查看商品",
     "buyNote": "价格和库存会变，下单前看清含运费和税的总价。",
     "privacyTitle": "隐私政策",
-    "privacySub": "更新于 2026 年 11 月 27 日",
+    "privacySub": "生效日期：2026 年 11 月 29 日",
     "draft": "这是草稿，还没正式发布。标着“计划中”的内容还没做到。",
     "publisherLabel": "发布者：",
     "publisherPending": "BIN ZHAI",
@@ -762,7 +774,7 @@ export const copy = {
             {
               "type": "ul",
               "items": [
-                "**你自己的私人 SaySo 服务**：建在你的 ChatGPT 账号下，由 OpenAI 托管，只有你的账号能用；",
+                "**你自己的私人 SaySo 服务**：建在你的 ChatGPT 账号下，由 OpenAI 托管。谁能访问取决于站点的共享设置。如果你使用组织的 ChatGPT 工作区，管理员可能按平台权限访问成员的私人站。",
                 "**ChatGPT**：用来看屏幕、决定下一步；",
                 "**开发者**：不经手，也不会自动收到。SaySo 是独立工具，不是 OpenAI 的产品。"
               ]
@@ -781,12 +793,17 @@ export const copy = {
                 "从画面里识别出的文字；",
                 "你让它输入的文字；",
                 "让服务运转需要的记录：设备名称、手机和配件的连接信息、每一步操作和结果、错误和耗时；",
-                "连接时你 ChatGPT 账号的标识，可能还有账号里的名字或邮箱。"
+                "连接时你 ChatGPT 账号的标识，可能还有账号里的名字或邮箱。",
+                "首次连接时，ChatGPT 安装新的私人 SaySo 服务，会把这台 iPhone 连接请求的三个公开字段（请求号、公钥和创建时间）写进你私人站的服务端配置。请求从这台 iPhone 创建时起 15 分钟后失效，只能使用一次。请求有效期间，请保持站点私密。如果你在这段时间内允许他人访问，对方可能先确认，把服务绑定到自己的账号。"
               ]
             },
             {
               "type": "p",
               "text": "SaySo 不录你的声音；你在 ChatGPT 里说话，按 OpenAI 的规则处理。"
+            },
+            {
+              "type": "p",
+              "text": "**SaySo Pro 订阅。** Apple 通过 App Store 处理付款、续订和退款。SaySo 在 iPhone 上通过 StoreKit 核对订阅和可用的付费功能。SaySo 不会把交易、收据或订阅状态发给 SaySo 服务或开发者。"
             }
           ]
         }
@@ -799,12 +816,17 @@ export const copy = {
               "type": "ul",
               "items": [
                 "**私人 SaySo 服务里**：近期的画面和服务记录；",
-                "**你的 iPhone 上**：连接用的密钥（存在 iPhone 的安全存储里）、设置、你的同意记录、诊断数据。"
+                "**你的 iPhone 上**：连接用的密钥（存在 iPhone 的安全存储里）、设置、你的同意记录、诊断数据，以及存在钥匙串里的免费额度账本。",
+                "**你的 iCloud 键值存储里**：每份安装的随机额度账本标识，以及按年月记录的帮你点已用次数。同一 iCloud 账号下的设备会合并这些次数。iCloud 不可用时，SaySo 把次数留在 iPhone 上。"
               ]
             },
             {
               "type": "p",
               "text": "开发者不能自动进入你的私人 SaySo 服务；只有你主动发给我们的信息，我们才会看到。OpenAI 作为托管方，按它自己的政策处理这些数据。"
+            },
+            {
+              "type": "p",
+              "text": "本机账本记录已用次数、近期任务与共享的标识、任务用时和待确认的输入。SaySo 使用已验证连接的 SaySo 服务时间和 iPhone 的时区确定额度月份。iPhone 在同一次开机期间要进入新月份，服务时间与本机连续计时推算出的时间相差须在 10 分钟以内。重启后继续使用原月份剩余的次数，直到更新的、经验证的 Apple 签名时间能确认新的月份。"
             }
           ]
         }
@@ -842,12 +864,13 @@ export const copy = {
             {
               "type": "ul",
               "items": [
-                "**停止帮你点**：在 SaySo 点“停止帮你点”，马上在手机上生效，屏幕还在共享；",
+                "**停止帮你点**：在 SaySo 点“停止帮你点”，马上在手机上生效。屏幕会继续共享，你可以在本次共享中再次允许帮你点。",
                 "**结束共享**：点“结束共享”，画面不再上传，并会尝试清掉这次的画面；这不等于删除所有数据；",
+                "**空闲后自动结束共享**：默认在 ChatGPT 里连续 15 分钟没用 SaySo 时，SaySo 会自动结束屏幕共享。你可以在 SaySo App 更改空闲设置。",
                 "**清除手机诊断**：先结束共享，再到设置 → 数据管理，点“清除本机诊断记录”；",
                 "**断开服务**：先结束共享，再到设置 →“断开 SaySo 服务”。手机上的连接信息会删掉，并请服务撤销这台手机、清理部分记录和截图。服务那边清理失败时，手机仍会断开，之后没有重试的入口。你可以在 ChatGPT 里删除你的私人 SaySo 服务，[见第 6 节](#section-6)。",
                 "**移除配件**：先结束共享，再到设置 → SaySo 配件，点“移除配件”。这台 iPhone 会删除与配件的配对。配件插着时，配件也会删除和这台手机的配对。SaySo 服务仍然连接。",
-                "删除 SaySo App 前，先在 SaySo 设置里断开服务、移除配件。删除 App 后，安全存储里的条目等数据仍可能保留。"
+                "删除 SaySo App 前，先在 SaySo 设置里断开服务、移除配件。删除 App 后，安全存储里的条目等数据仍可能保留。钥匙串里的额度账本和 iCloud 里的用量各自保存，删除 App 或断开服务后都可能保留。"
               ]
             }
           ]
@@ -896,6 +919,7 @@ export const copy = {
               "items": [
                 "开始共享前，你会看到画面发给谁；接收方变了，会重新问你；",
                 "在设置里可以查看或撤回同意，撤回会先结束共享；",
+                "是否允许帮你点由你另行选择。许可只在本次共享中有效，共享结束时收回。如果你选择“自动允许”，共享遇到可恢复的中断时，SaySo 会重新检查配件，再恢复许可。",
                 "不想让它看到的内容，先关掉，或先结束共享；",
                 "卡号、密码、验证码请自己输入。有些 App 会自动隐藏敏感画面，但不是所有 App 都会；",
                 "如果增加新的数据用途，我们会更新这份政策。"
@@ -1142,7 +1166,7 @@ export const copy = {
     "licensesIntro": "你可以阅读 SaySo 的源代码。",
     "publisherType": "个人开发者 ",
     "publisherContact": "。联系：",
-    "privacyIntro": `${serviceDefinition.zh}共享 iPhone 屏幕时，画面会发到你的 SaySo 服务和 ChatGPT。开发者没有自己的服务器，看不到你的画面。`,
+    "privacyIntro": `${serviceDefinition.zh}本政策适用于在美国和新加坡使用的 SaySo。共享 iPhone 屏幕时，画面会发到你的 SaySo 服务和 ChatGPT。开发者没有自己的服务器，看不到你的画面。`,
     "supportContactTitle": "联系我们",
     "supportContactBody": {
       "blocks": [

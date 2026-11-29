@@ -65,7 +65,12 @@ test("short link keeps a single immutable release pointer and shares only the la
     assert.match(html,/<p>[^<]*<a href=['"]\.\.\/#\/start['"]>Get started<\/a>/);
     assert.match(html.replace(/<wbr\s*\/?>|<\/?span\b[^>]*>/g, ""),/<p>[^<]*<a href=['"]\.\.\/#\/start['"]>开始使用<\/a>/);
     assert.doesNotMatch(html,/data-copy-message/);
-  } else { assert.deepEqual([...new Set(commits)],[config.servicePackage.commit]); }
+  } else {
+    assert.deepEqual([...new Set(commits)], [config.servicePackage.commit]);
+    for (const field of [config.servicePackage.archivePath, config.servicePackage.manifestSha256, config.servicePackage.zipSha256]) {
+      assert.equal(html.split(field).length - 1, 2);
+    }
+  }
   assert.equal(installationMessage.zh, `请帮我安装 SaySo：${installationUrl}`);
   assert.equal(installationMessage.en, `Please install SaySo for me: ${installationUrl}`);
   for (const [lang, locale] of Object.entries(installation)) {
@@ -121,15 +126,20 @@ test("compatible package requires both pinned digests and every ordered migratio
   await assert.rejects(verifiedPackage({...pin(),zipSha256:"0".repeat(64)},load),/digest/);
   archive=makeArchive("changed");
   await assert.rejects(verifiedPackage(pin(),load),/Archive contents/);
-  const latestLabel = "v0.13.293-test";
+  const latestLabel = "v0.13.297-test";
   const latest = { ...pin(), label: latestLabel, archivePath: `release/service/${latestLabel}.zip` };
-  Object.assign(manifest, { release_label: latestLabel, version: "0.13.293", skill_version: "1.2.62" });
+  Object.assign(manifest, { release_label: latestLabel, version: "0.13.297", skill_version: "1.2.63" });
   archive = makeArchive("fixture");
   const latestPin = () => ({ ...latest, manifestSha256: hash(JSON.stringify(manifest)), zipSha256: hash(archive) });
-  assert.equal((await verifiedPackage(latestPin(), load)).pluginVersion, "1.2.62");
+  await assert.rejects(verifiedPackage(latestPin(), load), /Incompatible/);
+  migrations.push({path:"mcp/drizzle/0039_test.sql",sha256:hash("fixture")});
+  files.push({...migrations.at(-1),bytes:7});
+  archive = makeArchive("fixture");
+  assert.equal((await verifiedPackage(latestPin(), load)).pluginVersion, "1.2.63");
   manifest.skill_version = "1.2.61";
   await assert.rejects(verifiedPackage(latestPin(), load), /Incompatible/);
   Object.assign(manifest, { release_label: label, version: "0.13.292", skill_version: "1.2.61" });
+  manifest.migrations.pop();
   manifest.migrations.pop();
   await assert.rejects(verifiedPackage(pin(),load),/Incompatible/);
 });
@@ -207,6 +217,11 @@ test("interactive documents and setup use the reviewed bilingual links and butto
         const help = html.match(/<div class="details-content start-help">(.*?)<\/div>/s)[1];
         assert.ok(plain(help).startsWith(props.t.approve));
         assert.ok(!plain(help).includes(props.t.requirementGroups.screen[1][1]));
+        const assistive = plain(html.slice(html.indexOf('id="assistive-touch"'), html.indexOf('class="setup-detail tapping-permissions"')));
+        assert.ok(assistive.includes(labels.assistiveTouch.summary));
+        assert.ok(assistive.includes(labels.assistiveTouch.steps.join("")));
+        assert.ok(assistive.includes(labels.assistiveTouch.confirm));
+        assert.doesNotMatch(assistive, /In SaySo, tap “Open Settings”|在 SaySo 点“打开设置”/);
       }
       assert.doesNotMatch(support + render(Privacy), /Read without scripts|无需脚本阅读|href="[^"]*(?:support|privacy)\/(?:en\/)?"/);
       assert.match(support.replace(/<wbr\s*\/?>|<\/?span\b[^>]*>/g, ""), /id="faq-2"[\s\S]*?<p>[^<]*<a href="#\/start"[^>]*>[^<]+<\/a>[^<]*<\/p><ol>/);
@@ -221,16 +236,11 @@ test("interactive documents and setup use the reviewed bilingual links and butto
       assert.ok(start.includes(switchingGuide));
       const connection = plain(start);
       assert.ok(connection.indexOf(serviceDefinition[lang]) < connection.indexOf(labels.workChat));
-      for (const [action, outcome] of labels.connection.steps)
-        assert.ok(connection.includes(action + (outcome ?? "")));
-      assert.ok(plain(start.match(/<p class="setup-step-detail">.*?<\/p>/s)[0]).includes(labels.connection.steps[0][1]));
+      assert.ok(connection.includes(labels.connection.steps.join("") + labels.connection.recovery));
       assert.ok(plain(start).includes(labels.sharingResult));
       assert.ok(!connection.includes(labels.install.expected));
       assert.ok(start.includes("id=\"assistive-touch\""));
-      assert.ok(connection.includes(labels.assistiveTouch.steps.join("")));
       assert.equal(labels.assistiveTouch.steps.length, 7);
-      assert.ok(connection.includes(labels.assistiveTouch.open));
-      assert.ok(connection.includes(labels.assistiveTouch.confirm));
       assert.doesNotMatch(connection, /Settings did not open|记住你的确认|没能打开设置/);
       assert.ok(connection.includes(labels.permissions.title + labels.permissions.body));
       assert.ok(connection.indexOf(labels.permissions.title) < connection.indexOf(labels.tapping.title));
@@ -282,13 +292,14 @@ test("both support renderers use the validated invitation, including the closed 
 });
 
 
-test("returning to SaySo and sending a new Work message are conditional on first installing the service", () => {
-  const [en, enCondition] = installation.en.connection.steps[0];
-  const [zh, zhCondition] = installation.zh.connection.steps[0];
-  assert.match(en, /You’ll see a connection link\.$/);
-  assert.match(zh, /你会看到连接链接。$/);
-  assert.match(enCondition, /^If ChatGPT installs the SaySo service first instead, wait for it to finish, return to the SaySo app, tap “Connect ChatGPT” again, and send the new message in a new Work conversation\.$/);
-  assert.match(zhCondition, /^如果 ChatGPT 先帮你安装了 SaySo 服务，请等它装好，回到 SaySo App 再点一次“连接 ChatGPT”，在新的“工作”对话里发送新的消息。$/);
+test("new connections use iPhone confirmation and a new Work message is only a recovery step", () => {
+  const { en, zh } = installation;
+  assert.match(en.connection.steps.join(" "), /“Confirm connection on this iPhone”\. For an existing installation, tap “Generate connection”\./);
+  assert.match(zh.connection.steps.join(" "), /“确认连接这台 iPhone”；如果服务以前已经装好，点“生成连接”。/);
+  assert.doesNotMatch(en.connection.steps.join(" "), /new .?Work|“Continue current request”/);
+  assert.doesNotMatch(zh.connection.steps.join(" "), /新.{0,2}工作|“继续当前请求”/);
+  assert.match(en.connection.recovery, /^If the reply asks you to use a new “Work” conversation,.*“Continue current request”.*If the request has expired, tap “Start again”\./);
+  assert.match(zh.connection.recovery, /^如果回复提示需要新的“工作”对话，.*“继续当前请求”。?.*请求已过期时，点“重新开始”。/);
 });
 
 test("the no-script entry contains distinct localized headings, beta status and matching document links", async () => {
@@ -325,7 +336,8 @@ test("the no-script entry contains distinct localized headings, beta status and 
   }
   for (const [lang, suffix] of [["en", "en/"], ["zh", ""]]) {
     const start = plain(await read(`public/start/${suffix}index.html`));
-    assert.ok(start.includes(installation[lang].connection.action));
+    const { steps, recovery } = installation[lang].connection;
+    assert.ok(start.includes(steps.join("") + recovery));
     assert.ok(start.includes(sharingInstructions[lang].steps.join("")));
   }
   assert.match(css, /\.no-script-entry:not\(:has\(main:target\)\) > #en,\s*\.no-script-entry > main:target \{ display: block; \}/);

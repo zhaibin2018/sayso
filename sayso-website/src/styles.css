@@ -1422,7 +1422,6 @@ small {
 .setup-actions { padding-inline-start: 1.5rem; margin-block: 14px; }
 .setup-actions > li + li { margin-top: 12px; }
 .setup-actions p { margin-bottom: 0; }
-.setup-actions p + .setup-step-detail { margin-top: 8px; color: var(--muted); }
 .setup-detail { margin: 12px 0; }
 .setup-detail summary { cursor: pointer; font-weight: 650; width: fit-content; }
 .setup-detail[open] summary { margin-bottom: 10px; }

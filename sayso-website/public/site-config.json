@@ -46,10 +46,10 @@
     "setting": null
   },
   "servicePackage": {
-    "commit": "d1c1278a2a36cbf0c80421b29b92e74dc40562bf",
-    "label": "v0.13.299-20261130-plugin1.2.63",
-    "archivePath": "release/service/v0.13.299-20261130-plugin1.2.63.zip",
-    "manifestSha256": "f1d06b7529ea8890a174521c49d956e03b0f2a898893ca2abc077f6b69d5ee04",
-    "zipSha256": "fcbdff98b9aaedc7a50fd1d1625ae9f2b4f58b4ff98f274d700828e3582fe161"
+    "commit": "3b39dcb6ae7cbf101fc511270bcd2c9267a93092",
+    "label": "v0.13.300-20261130-plugin1.2.63",
+    "archivePath": "release/service/v0.13.300-20261130-plugin1.2.63.zip",
+    "manifestSha256": "60d9f68666837cf4bee5557b62256ff9579a02713269d9971d39e29152bfdd81",
+    "zipSha256": "7ed6605fed81ae0c48cd950bcdf699c432dbd924b145a481b35a78e7c28ebfe5"
   }
 }

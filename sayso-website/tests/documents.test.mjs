@@ -9,13 +9,14 @@ import react from "@vitejs/plugin-react";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { copy } from "../src/copy.js";
-import { installation, installationMessage, installationUrl, serviceDefinition, sharingInstructions, switchingGuide } from "../src/installation.js";
+import { accessorySetup, accessorySetupUrl, installation, installationMessage, installationUrl, serviceDefinition, sharingInstructions, switchingGuide } from "../src/installation.js";
 import { normalizeConfig } from "../src/config.mjs";
 import { renderEntryBeta } from "../scripts/entry-beta.mjs";
 import { assertBetaAnchors } from "../scripts/verify-beta-anchors.mjs";
 const read = (file) => readFile(new URL(`../${file}`, import.meta.url), "utf8");
 const normalizeLines = (value) => value.replace(/\r\n/g, "\n");
 const plain = (html) => normalizeLines(html).replace(/<[^>]*>/g, "").replaceAll("&amp;", "&").replaceAll("&#x27;", "'").replaceAll("&quot;", '"').replaceAll("&lt;", "<").replaceAll("&gt;", ">");
+const unmark = (value) => value.replaceAll("**", "");
 function strings(value) {
   if (typeof value === "string") return [value.replaceAll("**", "").replace(/\[([^\]]+)\]\(#section-\d+\)/g, "$1")];
   if (Array.isArray(value)) return value.flatMap(strings);
@@ -200,7 +201,7 @@ test("interactive documents and setup use the reviewed bilingual links and butto
   const server = await createServer({ configFile: false, plugins: [react()], server: { middlewareMode: true, watch: null, ws: false },
     optimizeDeps: { noDiscovery: true, include: [] }, appType: "custom" });
   try {
-    const { Home, Start, Support, Privacy, Guides, Licenses } = await server.ssrLoadModule("/src/App.jsx");
+    const { Home, Start, Support, Privacy, Guides, Licenses, Requirements } = await server.ssrLoadModule("/src/App.jsx");
     for (const lang of ["en", "zh"]) {
       const props = { t: copy[lang], lang, config: normalizeConfig() };
       const render = (Component) => renderToStaticMarkup(createElement(Component, props));
@@ -210,12 +211,22 @@ test("interactive documents and setup use the reviewed bilingual links and butto
       const guides = render(Guides);
       const labels = installation[lang];
       const sharing = sharingInstructions[lang];
+      const setup = accessorySetup[lang];
+      const work = lang === "en" ? "Work" : "工作";
+      const chat = lang === "en" ? "Chat" : "聊天";
       const staticStart = await read(`public/start/${lang === "en" ? "en/" : ""}index.html`);
       for (const [html, prefix] of [[start, ""], [staticStart, lang === "en" ? "../../" : "../"]]) {
         assert.ok(plain(html).includes(labels.title + labels.before + props.t.startPrerequisite + props.t.beforeSub + labels.phone));
         const withoutBreaks = html.replace(/<wbr\s*\/?>|<\/?span\b[^>]*>/g, "");
         assert.ok(withoutBreaks.includes(`<h2 id="control-title">${labels.optional}</h2>`));
-        assert.ok(withoutBreaks.includes(`<div class="link-row accessory-step-links"><a href="${prefix}#/buy">${lang === "en" ? "Where to buy" : props.t.buy}</a><a href="`));
+        const setupPath = (prefix || "/") + setup.path;
+        assert.ok(plain(html).includes(labels.controlSteps[0][1]));
+        assert.ok(withoutBreaks.includes(`<a class="document-link" href="${setupPath}">${setup.page}</a>`));
+        assert.ok(withoutBreaks.includes(`<div class="link-row accessory-step-links"><a class="button-primary text-link" href="${setupPath}">${setup.open}</a><a href="${prefix}#/buy">${lang === "en" ? "Where to buy" : props.t.buy}</a>`));
+        assert.ok(withoutBreaks.includes(`<p class="install-prompt">${setup.url}</p>`));
+        assert.match(withoutBreaks, new RegExp(`<button[^>]+data-copy-accessory-link[^>]*>${setup.copy}</button>`));
+        assert.match(withoutBreaks, new RegExp(`<strong>“${work}”</strong>`));
+        assert.match(withoutBreaks, new RegExp(`<strong>“${chat}”</strong>`));
         assert.equal((html.match(/<ol class="setup-actions" type="a">/g) ?? []).length, 3);
         const help = html.match(/<div class="details-content start-help">(.*?)<\/div>/s)[1];
         assert.ok(plain(help).startsWith(props.t.approve));
@@ -229,17 +240,22 @@ test("interactive documents and setup use the reviewed bilingual links and butto
       assert.doesNotMatch(support + render(Privacy), /Read without scripts|无需脚本阅读|href="[^"]*(?:support|privacy)\/(?:en\/)?"/);
       assert.match(support.replace(/<wbr\s*\/?>|<\/?span\b[^>]*>/g, ""), /id="faq-2"[\s\S]*?<p>[^<]*<a href="#\/start"[^>]*>[^<]+<\/a>[^<]*<\/p><ol>/);
       for (const html of [start, support, guides]) {
-        assert.ok(plain(html).includes(sharing.steps.join("") + sharing.accessoryPrompt));
+        assert.ok(plain(html).includes(unmark(sharing.steps.join("")) + sharing.accessoryPrompt));
       }
       assert.equal(sharing.steps.length, 5);
-      assert.ok(plain(home).includes(sharing.short));
+      assert.ok(plain(home).includes(unmark(sharing.short)));
+      for (const html of [home, render(Requirements)]) {
+        assert.ok(html.includes(`href="/${setup.path}"`));
+        assert.ok(plain(html).includes(setup.open));
+      }
       assert.ok(plain(home).includes(sharing.example));
       assert.ok(plain(start).includes(labels.sharingResult));
       assert.doesNotMatch(start, /View installation message|查看安装消息|desktop-install-title/);
       assert.ok(start.includes(switchingGuide));
       const connection = plain(start);
-      assert.ok(connection.indexOf(serviceDefinition[lang]) < connection.indexOf(labels.workChat));
-      assert.ok(connection.includes(labels.connection.steps.join("") + labels.connection.recovery));
+      assert.ok(connection.includes(unmark(labels.workChat)));
+      assert.ok(connection.indexOf(serviceDefinition[lang]) < connection.indexOf(unmark(labels.workChat)));
+      assert.ok(connection.includes(unmark(labels.connection.steps.join("") + labels.connection.recovery)));
       assert.ok(plain(start).includes(labels.sharingResult));
       assert.ok(!connection.includes(labels.install.expected));
       assert.ok(start.includes("id=\"assistive-touch\""));
@@ -301,8 +317,8 @@ test("new connections use iPhone confirmation and a new Work message is only a r
   assert.match(zh.connection.steps.join(" "), /“确认连接这台 iPhone”；如果服务以前已经装好，点“生成连接”。/);
   assert.doesNotMatch(en.connection.steps.join(" "), /new .?Work|“Continue current request”/);
   assert.doesNotMatch(zh.connection.steps.join(" "), /新.{0,2}工作|“继续当前请求”/);
-  assert.match(en.connection.recovery, /^If the reply asks you to use a new “Work” conversation,.*“Continue current request”.*If the request has expired, tap “Start again”\./);
-  assert.match(zh.connection.recovery, /^如果回复提示需要新的“工作”对话，.*“继续当前请求”。?.*请求已过期时，点“重新开始”。/);
+  assert.match(unmark(en.connection.recovery), /^If the reply asks you to use a new “Work” conversation,.*“Continue current request”.*If the request has expired, tap “Start again”\./);
+  assert.match(unmark(zh.connection.recovery), /^如果回复提示需要新的“工作”对话，.*“继续当前请求”。?.*请求已过期时，点“重新开始”。/);
 });
 
 test("the no-script entry contains distinct localized headings, beta status and matching document links", async () => {
@@ -340,8 +356,8 @@ test("the no-script entry contains distinct localized headings, beta status and 
   for (const [lang, suffix] of [["en", "en/"], ["zh", ""]]) {
     const start = plain(await read(`public/start/${suffix}index.html`));
     const { steps, recovery } = installation[lang].connection;
-    assert.ok(start.includes(steps.join("") + recovery));
-    assert.ok(start.includes(sharingInstructions[lang].steps.join("")));
+    assert.ok(start.includes(unmark(steps.join("") + recovery)));
+    assert.ok(start.includes(unmark(sharingInstructions[lang].steps.join(""))));
   }
   assert.match(css, /\.no-script-entry:not\(:has\(main:target\)\) > #en,\s*\.no-script-entry > main:target \{ display: block; \}/);
 });

@@ -1432,7 +1432,6 @@ small {
 .tapping-options dd { margin: 4px 0 12px; }
 .home-sharing p + p,
 .document-sections section > p + p { margin-top: 14px; }
-.install-prompt { overflow-wrap: anywhere; padding: 20px; border: 1px solid var(--line); border-radius: 12px; user-select: all; }
 
 .portrait-player.empty { aspect-ratio: auto; height: auto; min-height: 0; }
 .portrait-player.empty .media-placeholder { height: auto; }

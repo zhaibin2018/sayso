@@ -450,6 +450,10 @@ html[data-error-language="zh"] .error-page #en {
   text-wrap: balance;
 }
 :is(p, li, figcaption):lang(zh) { text-wrap: pretty; }
+/* WebKit can paint a repeated word at a pretty line break in segmented Chinese instructions. */
+:is(.start-flow, .home-sharing, .route-guides, #faq-2) :is(p, li):lang(zh) {
+  text-wrap-style: auto;
+}
 .unbroken, .closing-punctuation { white-space: nowrap; }
 .punctuation-mark { display: inline-block; inline-size: 0.42em; text-align: start; }
 .punctuation-mark.question-mark { inline-size: 0.52em; }
@@ -469,8 +473,12 @@ html[data-error-language="zh"] .error-page #en {
 .site-footer nav a { color: inherit; text-decoration: none; font-size: 14px; min-height: 44px; display: inline-flex; align-items: center; }
 .site-footer nav a:hover { text-decoration: underline; }
 .footer-row > p { font-size: 12px; color: var(--muted); max-width: 520px; margin: 0; }
-.link-row.accessory-step-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-block: 8px; }
-.accessory-step-links a { white-space: nowrap; }
+.link-row.accessory-step-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-block: 8px; }
+.accessory-step-links a:not(.button-primary) { white-space: nowrap; }
+.install-prompt { overflow-wrap: anywhere; padding: 20px; border: 1px solid var(--line); border-radius: 12px; user-select: all; }
+.accessory-setup-copy { margin-block: 16px; }
+.accessory-setup-copy .install-prompt { margin-block: 8px; }
+.accessory-setup-copy [role="status"]:empty { margin: 0; }
 @media (max-width: 360px) {
   .link-row.accessory-step-links { font-size: 16px; column-gap: 12px; }
 }

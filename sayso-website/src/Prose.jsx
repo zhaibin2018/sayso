@@ -9,9 +9,19 @@ function renderPart(part, index) {
   </span>;
 }
 
-export function prose(value) {
-  if (typeof value !== "string") return value;
+function renderText(value) {
   const parts = proseParts(value);
   if (parts.length === 1 && typeof parts[0] === "string") return parts[0];
   return parts.map(renderPart);
+}
+
+export function prose(value) {
+  if (typeof value !== "string") return value;
+  const parts = value.split(/\*\*([^*]+)\*\*/g);
+  if (parts.length === 1) return renderText(value);
+  return parts.map((part, index) =>
+    index % 2
+      ? <strong key={index}>{renderText(part)}</strong>
+      : <Fragment key={index}>{renderText(part)}</Fragment>
+  );
 }

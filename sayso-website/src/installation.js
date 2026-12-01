@@ -6,17 +6,43 @@ export const installationMessage = {
 
 export const switchingGuide =
   "https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex";
+
+export const accessorySetup = {
+  en: {
+    path: "flash/",
+    page: "accessory setup page",
+    open: "Open the accessory setup page",
+    copy: "Copy link",
+    copied: "Link copied",
+    copyFailed: "Couldn’t copy. Select and copy the link above.",
+    url: "https://zhaibin2018.github.io/sayso/flash/",
+    note: "Use Chrome or Edge on your computer to install SaySo on the accessory. If you’re on your phone, copy the link and send it to your computer to open it there.",
+  },
+  zh: {
+    path: "flash/zh.html",
+    page: "配件设置页",
+    open: "打开配件设置页",
+    copy: "复制链接",
+    copied: "链接已复制",
+    copyFailed: "复制失败。请选中上方网址并复制。",
+    url: "https://zhaibin2018.github.io/sayso/flash/zh.html",
+    note: "给配件装 SaySo 要用电脑上的 Chrome 或 Edge。在手机上看的话，复制链接发到电脑上打开。",
+  },
+};
+
+export const accessorySetupUrl = "https://zhaibin2018.github.io/sayso/flash/";
+
 export const sharingInstructions = {
   en: {
     title: "Start sharing and ask",
     short:
-      "Tap “Start sharing” in SaySo and confirm with “Start Broadcast” in iOS, then tap “Open ChatGPT”, send the prefilled message in Chat, start Voice, and switch to the app you want help with and ask your question.",
+      "Tap “Start sharing” in SaySo and confirm with “Start Broadcast” in iOS, then tap “Open ChatGPT”. In ChatGPT, tap the model name, choose **“Chat”**, then choose Instant, and send the prefilled message. Start Voice, then switch to the app you want help with and ask your question.",
     example: "For example, ask: “What does this switch do?”",
     accessoryPrompt: "Using the accessory? If SaySo shows “Allow tapping”, tap it before you ask ChatGPT to tap.",
     steps: [
       "In the SaySo app, tap “Start sharing”. If SaySo asks for consent, review where your screen goes, then tap “Agree and start sharing” if you agree.",
       "In the iOS window, check that it shows SaySo, tap “Start Broadcast”, and wait for the countdown. If the window doesn’t open, tap “Open broadcast window” in SaySo first.",
-      "When sharing starts, tap “Open ChatGPT” in SaySo. In ChatGPT, tap the model name and choose Chat if needed. Send the prefilled message.",
+      "When sharing starts, tap “Open ChatGPT” in SaySo. In ChatGPT, tap the model name, choose **“Chat”**, then choose Instant, and send the prefilled message.",
       "In that conversation, start Voice.",
       "Switch to the app you want help with and ask your question.",
     ],
@@ -25,13 +51,13 @@ export const sharingInstructions = {
   zh: {
     title: "开始共享并提问",
     short:
-      "在 SaySo 点“开始共享”，在 iOS 窗口点“开始直播”确认，再点“打开 ChatGPT”，在“聊天”里发送预填消息，开启语音，然后切到你想请 ChatGPT 帮忙的 App 并提问。",
+      "在 SaySo 点“开始共享”，在 iOS 窗口点“开始直播”确认，再点“打开 ChatGPT”。在 ChatGPT 点模型名称，选**“聊天”**，模型选 Instant，再发送预填消息。开启语音，然后切到你想请 ChatGPT 帮忙的 App 并提问。",
     example: "比如问：“这个开关是干什么的？”",
     accessoryPrompt: "用配件时：如果 SaySo 显示“允许帮你点”，先点它，再让 ChatGPT 帮你点。",
     steps: [
       "在 SaySo App 点“开始共享”。如果 SaySo 询问是否同意，请先阅读画面会发到哪里。同意后点“同意并开始共享”。",
       "在 iOS 窗口确认显示的是 SaySo，点“开始直播”并等倒数完成。如果窗口没打开，先在 SaySo 点“打开系统广播窗口”。",
-      "共享开始后，在 SaySo 点“打开 ChatGPT”。如有需要，在 ChatGPT 点模型名称并选择“聊天”。发送预填消息。",
+      "共享开始后，在 SaySo 点“打开 ChatGPT”。在 ChatGPT 点模型名称，选**“聊天”**，模型选 Instant，再发送预填消息。",
       "在这段对话里开启语音。",
       "切到你想请 ChatGPT 帮忙的 App，然后提问。",
     ],
@@ -52,7 +78,7 @@ export const installation = {
     optional: "Want ChatGPT to tap for you? (optional)",
     help: "Need help?",
     workChat:
-      "Use Work’s tools to install and connect your private SaySo service. For everyday help, switch to Chat and start Voice in the conversation where you send the prefilled sharing message in step 3. To switch, tap the model name in ChatGPT and choose Work or Chat.",
+      "Use **Work**’s tools to install and connect your private SaySo service. For everyday help, switch to **Chat**, choose Instant, and start Voice in the conversation where you send the prefilled sharing message in step 3. Instant responds faster, which suits talking while you look at the screen. To switch, tap the model name in ChatGPT and choose **Work** or **Chat**.",
     switchLabel: "How to switch",
     install: {
       title: "Install the SaySo app on your iPhone",
@@ -61,10 +87,10 @@ export const installation = {
     connection: {
       title: "Connect ChatGPT",
       steps: [
-        "On this iPhone, tap “Connect ChatGPT” in SaySo. In ChatGPT, tap the model name, choose “Work”, and send the prefilled message. If this is your first connection, wait for ChatGPT to install your private service.",
+        "On this iPhone, tap “Connect ChatGPT” in SaySo. In ChatGPT, tap the model name, choose **“Work”**, and send the prefilled message. If this is your first connection, wait for ChatGPT to install your private service.",
         "Open the link in the reply on this iPhone. If prompted, sign in with the account that installed the service. In the browser, tap “Confirm connection on this iPhone”. For an existing installation, tap “Generate connection”. Then tap “Return to SaySo to connect”. You’re finished when SaySo shows “Service connected”.",
       ],
-      recovery: "If the reply asks you to use a new “Work” conversation, return to SaySo, tap “Continue current request”, and send it in that conversation. If the request has expired, tap “Start again”.",
+      recovery: "If the reply asks you to use a new **“Work”** conversation, return to SaySo, tap “Continue current request”, and send it in that conversation. If the request has expired, tap “Start again”.",
     },
     sharingResult: "ChatGPT answers about the screen you’re on.",
     permissions: {
@@ -121,7 +147,7 @@ export const installation = {
     optional: "想让 ChatGPT 帮你点（可选）",
     help: "遇到问题？",
     workChat:
-      "用“工作”里的工具安装并连接你的私人 SaySo 服务。平时需要帮忙时，切到“聊天”，在第 3 步发送共享消息的对话里开启语音。切换时，在 ChatGPT 点模型名称，选“工作”或“聊天”。",
+      "用**“工作”**里的工具安装并连接你的私人 SaySo 服务。平时需要帮忙时，切到**“聊天”**并选 Instant，在第 3 步发送共享消息的对话里开启语音。Instant 回应更快，适合边看屏幕边语音对话。切换时，在 ChatGPT 点模型名称，选**“工作”**或**“聊天”**。",
     switchLabel: "怎么切换",
     install: {
       title: "在 iPhone 上安装 SaySo App",
@@ -130,10 +156,10 @@ export const installation = {
     connection: {
       title: "连接 ChatGPT",
       steps: [
-        "在这台 iPhone 的 SaySo App 点“连接 ChatGPT”。在 ChatGPT 点模型名称，选“工作”，发送预填消息。首次使用时，等 ChatGPT 装好私人服务。",
+        "在这台 iPhone 的 SaySo App 点“连接 ChatGPT”。在 ChatGPT 点模型名称，选**“工作”**，发送预填消息。首次使用时，等 ChatGPT 装好私人服务。",
         "在这台 iPhone 上打开回复里的链接。如需登录，请用安装服务的账号登录。在浏览器点“确认连接这台 iPhone”；如果服务以前已经装好，点“生成连接”。再点“回到 SaySo 完成连接”。看到“服务已连接”就完成了。",
       ],
-      recovery: "如果回复提示需要新的“工作”对话，请回 SaySo 点“继续当前请求”，按提示在新对话里发送。请求已过期时，点“重新开始”。",
+      recovery: "如果回复提示需要新的**“工作”**对话，请回 SaySo 点“继续当前请求”，按提示在新对话里发送。请求已过期时，点“重新开始”。",
     },
     sharingResult: "ChatGPT 会回答关于你当前屏幕的问题。",
     permissions: {

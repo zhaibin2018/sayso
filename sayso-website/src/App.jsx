@@ -23,7 +23,8 @@ import { SiteHeader, SiteFooter, NotFound } from "./SiteChrome.jsx";
 import { prose } from "./Prose.jsx";
 import { getLanguage, rememberLanguage } from "../public/language.js";
 import { getTheme, toggleTheme, watchTheme } from "../public/site-preferences.js";
-import { installation, serviceDefinition, sharingInstructions, switchingGuide } from "./installation.js";
+import { copyAccessoryLink } from "../public/accessory-setup-copy.js";
+import { accessorySetup, installation, serviceDefinition, sharingInstructions, switchingGuide } from "./installation.js";
 import {
   normalizeConfig,
   sceneIds,
@@ -251,6 +252,34 @@ function Download({ t, config }) {
     </div>
   );
 }
+function AccessorySetupLink({ lang, prefix, className = "document-link", children }) {
+  const setup = accessorySetup[lang];
+  const href = prefix ? prefix + setup.path : asset(setup.path);
+  return <a className={className} href={href}><span>{prose(children ?? setup.open)}</span></a>;
+}
+
+function AccessorySetupCopy({ setup, staticDocument }) {
+  const url = new URL(setup.url);
+  return (
+    <div className="accessory-setup-copy">
+      <p>{prose(setup.note)}</p>
+      <p className="install-prompt">{url.origin}<wbr />{url.pathname}</p>
+      <button
+        type="button"
+        className="button-primary"
+        data-copy-accessory-link=""
+        data-copied={setup.copied}
+        data-copy-failed={setup.copyFailed}
+        hidden={staticDocument}
+        onClick={staticDocument ? undefined : copyAccessoryLink}
+      >
+        <span>{prose(setup.copy)}</span>
+      </button>
+      <p role="status" />
+    </div>
+  );
+}
+
 export function Home({ t, lang, config }) {
   const [scene, setScene] = useState("food");
   return (
@@ -264,6 +293,7 @@ export function Home({ t, lang, config }) {
         <div className="hero-requirements">
           <p>{prose(t.hardware)}</p>
           <Link to="requirements">{t.checkAll}</Link>
+          <p><AccessorySetupLink lang={lang} className="text-link" /></p>
         </div>
       </section>
       <section className="demo-section" aria-labelledby="demo-title">
@@ -488,6 +518,7 @@ const requirementIcons = {
 export function Start({ t, lang, config, documentPrefix }) {
   const labels = installation[lang];
   const sharing = sharingInstructions[lang];
+  const setup = accessorySetup[lang];
   const { connection, permissions, assistiveTouch, tapping } = labels;
   const supportDirectory = lang === "zh" ? "support/" : "support/en/";
   const resource = path => documentPrefix ? documentPrefix + path : asset(path);
@@ -545,16 +576,22 @@ export function Start({ t, lang, config, documentPrefix }) {
         <h2 id="control-title">{prose(installation[lang].optional)}</h2>
         <p>{prose(t.usbRequirement)}</p>
         <ol className="installation-steps">
-          {labels.controlSteps.map(([title, body, expected, faq], i) => <li key={title}>
-            <h3>{prose(title)}</h3>
-            <p>{prose(body)}</p>
-            {i === 0 && <div className="link-row accessory-step-links">
-              <a href="#/buy"><span>{prose(lang === "en" ? "Where to buy" : t.buy)}</span></a>
-              <a href={resource(lang === "zh" && documentPrefix ? "flash/zh.html" : "flash/")}><span>{prose(t.firmware)}</span></a>
-            </div>}
-            <p className="small-note">{prose(expected)}</p>
-            {support(faq)}
-          </li>)}
+          {labels.controlSteps.map(([title, body, expected, faq], i) => {
+            const [before, after] = i === 0 ? body.split(setup.page) : [body];
+            return <li key={title}>
+              <h3>{prose(title)}</h3>
+              <p>{prose(before)}{i === 0 && <><AccessorySetupLink lang={lang} prefix={documentPrefix}>{setup.page}</AccessorySetupLink>{prose(after)}</>}</p>
+              {i === 0 && <>
+                <div className="link-row accessory-step-links">
+                  <AccessorySetupLink lang={lang} prefix={documentPrefix} className="button-primary text-link" />
+                  <a href="#/buy"><span>{prose(lang === "en" ? "Where to buy" : t.buy)}</span></a>
+                </div>
+                <AccessorySetupCopy setup={setup} staticDocument={Boolean(documentPrefix)} />
+              </>}
+              <p className="small-note">{prose(expected)}</p>
+              {support(faq)}
+            </li>;
+          })}
           <li id="assistive-touch" tabIndex={-1}>
             <h3>{prose(assistiveTouch.title[0])}<wbr />{prose(assistiveTouch.title[1])}</h3>
             <p>{prose(assistiveTouch.summary)}</p>
@@ -592,7 +629,7 @@ export function Start({ t, lang, config, documentPrefix }) {
             <h3 className="group-label">{prose(t.screenGroup)}</h3>
             <RequirementList rows={t.requirementGroups.screen} group="screen" />
             <h3 className="group-label">{prose(t.controlGroup)}</h3>
-            <RequirementList rows={t.requirementGroups.tapping} group="tapping" />
+            <RequirementList rows={t.requirementGroups.tapping} group="tapping" lang={lang} documentPrefix={documentPrefix} />
           </div>
         </details>
         <details>
@@ -614,8 +651,13 @@ export function Start({ t, lang, config, documentPrefix }) {
     </div>
   );
 }
-function RequirementList({ rows, group }) {
-  return rows.map((row, i) => <Requirement key={row[0]} row={row} Icon={requirementIcons[group][i]} />);
+function RequirementList({ rows, group, lang, documentPrefix }) {
+  return rows.map((row, i) => {
+    const Icon = requirementIcons[group][i];
+    return <Requirement key={row[0]} row={row} Icon={Icon}>
+      {Icon === Laptop && <AccessorySetupLink lang={lang} prefix={documentPrefix} />}
+    </Requirement>;
+  });
 }
 function Requirement({ row, Icon, children }) {
   return (
@@ -638,7 +680,7 @@ function PageHeading({ eyebrow, title, subtitle }) {
     </div>
   );
 }
-export function Requirements({ t, config }) {
+export function Requirements({ t, config, lang }) {
   return (
     <div className="document">
       <PageHeading title={t.requirements} subtitle={t.hardware} />
@@ -646,7 +688,7 @@ export function Requirements({ t, config }) {
         <h2>{prose(t.screenGroup)}</h2>
         <RequirementList rows={t.requirementGroups.screen} group="screen" />
         <h2>{prose(t.controlGroup)}</h2>
-        <RequirementList rows={t.requirementGroups.tapping} group="tapping" />
+        <RequirementList rows={t.requirementGroups.tapping} group="tapping" lang={lang} />
         <p className="requirements-keyboard">{prose(t.requirementsKeyboard)}</p>
       </section>
       <Compatibility t={t} config={config} />

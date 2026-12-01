@@ -126,9 +126,9 @@ test("compatible package requires both pinned digests and every ordered migratio
   await assert.rejects(verifiedPackage({...pin(),zipSha256:"0".repeat(64)},load),/digest/);
   archive=makeArchive("changed");
   await assert.rejects(verifiedPackage(pin(),load),/Archive contents/);
-  const latestLabel = "v0.13.300-test";
+  const latestLabel = "v0.13.302-test";
   const latest = { ...pin(), label: latestLabel, archivePath: `release/service/${latestLabel}.zip` };
-  Object.assign(manifest, { release_label: latestLabel, version: "0.13.300", skill_version: "1.2.63" });
+  Object.assign(manifest, { release_label: latestLabel, version: "0.13.302", skill_version: "1.2.64" });
   archive = makeArchive("fixture");
   const latestPin = () => ({ ...latest, manifestSha256: hash(JSON.stringify(manifest)), zipSha256: hash(archive) });
   await assert.rejects(verifiedPackage(latestPin(), load), /Incompatible/);
@@ -139,7 +139,7 @@ test("compatible package requires both pinned digests and every ordered migratio
   migrations.push({path:"mcp/drizzle/0040_test.sql",sha256:hash("fixture")});
   files.push({...migrations.at(-1),bytes:7});
   archive = makeArchive("fixture");
-  assert.equal((await verifiedPackage(latestPin(), load)).pluginVersion, "1.2.63");
+  assert.equal((await verifiedPackage(latestPin(), load)).pluginVersion, "1.2.64");
   manifest.skill_version = "1.2.61";
   await assert.rejects(verifiedPackage(latestPin(), load), /Incompatible/);
   Object.assign(manifest, { release_label: label, version: "0.13.292", skill_version: "1.2.61" });

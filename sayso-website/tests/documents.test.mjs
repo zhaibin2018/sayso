@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFile, mkdtemp, mkdir, rm } from "node:fs/promises";
+import { readFile, mkdtemp, mkdir, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -17,6 +17,7 @@ const read = (file) => readFile(new URL(`../${file}`, import.meta.url), "utf8");
 const normalizeLines = (value) => value.replace(/\r\n/g, "\n");
 const plain = (html) => normalizeLines(html).replace(/<[^>]*>/g, "").replaceAll("&amp;", "&").replaceAll("&#x27;", "'").replaceAll("&quot;", '"').replaceAll("&lt;", "<").replaceAll("&gt;", ">");
 const unmark = (value) => value.replaceAll("**", "");
+const legacySharingLabels = /Start\s+Broadcast|开始直播|broadcast\s+window|打开系统广播窗口/i;
 function strings(value) {
   if (typeof value === "string") return [value.replaceAll("**", "").replace(/\[([^\]]+)\]\(#section-\d+\)/g, "$1")];
   if (Array.isArray(value)) return value.flatMap(strings);
@@ -242,6 +243,9 @@ test("interactive documents and setup use the reviewed bilingual links and butto
       for (const html of [start, support, guides]) {
         assert.ok(plain(html).includes(unmark(sharing.steps.join("")) + sharing.accessoryPrompt));
       }
+      for (const html of [home, start, support, guides]) {
+        assert.doesNotMatch(plain(html), legacySharingLabels);
+      }
       assert.equal(sharing.steps.length, 5);
       assert.ok(plain(home).includes(unmark(sharing.short)));
       for (const html of [home, render(Requirements)]) {
@@ -360,6 +364,16 @@ test("the no-script entry contains distinct localized headings, beta status and 
     assert.ok(start.includes(unmark(sharingInstructions[lang].steps.join(""))));
   }
   assert.match(css, /\.no-script-entry:not\(:has\(main:target\)\) > #en,\s*\.no-script-entry > main:target \{ display: block; \}/);
+});
+
+test("generated website pages omit legacy iOS sharing labels", async () => {
+  const files = await readdir(new URL("../public/", import.meta.url), { recursive: true, withFileTypes: true });
+  for (const file of files.filter((file) => file.isFile() && file.name.endsWith(".html"))) {
+    const path = join(file.parentPath, file.name);
+    const html = await readFile(path, "utf8");
+    assert.doesNotMatch(html, legacySharingLabels, path);
+    assert.doesNotMatch(plain(html).replace(/&nbsp;|&#0*160;|&#x0*a0;/gi, " "), legacySharingLabels, path);
+  }
 });
 
 test("website button references use curly double quotes in both languages", async () => {

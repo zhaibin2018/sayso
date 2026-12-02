@@ -36,12 +36,12 @@ export const sharingInstructions = {
   en: {
     title: "Start sharing and ask",
     short:
-      "Tap “Start sharing” in SaySo and confirm with “Start Broadcast” in iOS, then tap “Open ChatGPT”. In ChatGPT, tap the model name, choose **“Chat”**, then choose Instant, and send the prefilled message. Start Voice, then switch to the app you want help with and ask your question.",
+      "Tap “Start sharing” in SaySo and confirm in the iOS window, then tap “Open ChatGPT”. In ChatGPT, tap the model name, choose **“Chat”**, then choose Instant, and send the prefilled message. Start Voice, then switch to the app you want help with and ask your question.",
     example: "For example, ask: “What does this switch do?”",
     accessoryPrompt: "Using the accessory? If SaySo shows “Allow tapping”, tap it before you ask ChatGPT to tap.",
     steps: [
       "In the SaySo app, tap “Start sharing”. If SaySo asks for consent, review where your screen goes, then tap “Agree and start sharing” if you agree.",
-      "In the iOS window, check that it shows SaySo, tap “Start Broadcast”, and wait for the countdown. If the window doesn’t open, tap “Open broadcast window” in SaySo first.",
+      "In the iOS window, check that it shows SaySo, tap the start button, and wait for the countdown. If the window doesn’t open, tap “Open sharing window” in SaySo first.",
       "When sharing starts, tap “Open ChatGPT” in SaySo. In ChatGPT, tap the model name, choose **“Chat”**, then choose Instant, and send the prefilled message.",
       "In that conversation, start Voice.",
       "Switch to the app you want help with and ask your question.",
@@ -51,12 +51,12 @@ export const sharingInstructions = {
   zh: {
     title: "开始共享并提问",
     short:
-      "在 SaySo 点“开始共享”，在 iOS 窗口点“开始直播”确认，再点“打开 ChatGPT”。在 ChatGPT 点模型名称，选**“聊天”**，模型选 Instant，再发送预填消息。开启语音，然后切到你想请 ChatGPT 帮忙的 App 并提问。",
+      "在 SaySo 点“开始共享”，在 iOS 窗口里确认，再点“打开 ChatGPT”。在 ChatGPT 点模型名称，选**“聊天”**，模型选 Instant，再发送预填消息。开启语音，然后切到你想请 ChatGPT 帮忙的 App 并提问。",
     example: "比如问：“这个开关是干什么的？”",
     accessoryPrompt: "用配件时：如果 SaySo 显示“允许帮你点”，先点它，再让 ChatGPT 帮你点。",
     steps: [
       "在 SaySo App 点“开始共享”。如果 SaySo 询问是否同意，请先阅读画面会发到哪里。同意后点“同意并开始共享”。",
-      "在 iOS 窗口确认显示的是 SaySo，点“开始直播”并等倒数完成。如果窗口没打开，先在 SaySo 点“打开系统广播窗口”。",
+      "在 iOS 窗口确认显示的是 SaySo，点开始按钮并等倒数完成。如果窗口没打开，先在 SaySo 点“打开系统共享窗口”。",
       "共享开始后，在 SaySo 点“打开 ChatGPT”。在 ChatGPT 点模型名称，选**“聊天”**，模型选 Instant，再发送预填消息。",
       "在这段对话里开启语音。",
       "切到你想请 ChatGPT 帮忙的 App，然后提问。",

@@ -170,7 +170,7 @@ export const copy = {
     "controlMode": "Tapping",
     "buyTitle": "Get the right accessory",
     "buyIntro": "For tapping, you’ll need a USB-C iPhone (iPhone 15 or later), the SaySo accessory and a USB-C data cable.",
-    "buySub": "Look for AtomS3 Lite (model C124). Atom Lite, AtomS3 and AtomS3R have similar names, but they’re different products.",
+    "buySub": "Look for AtomS3 Lite, model C124, with an ESP32-S3 chip. The older ATOM Lite (ESP32, listed as “240MHz dual core, 4MB Flash”) looks almost the same, but iPhone can’t connect to it. AtomS3 and AtomS3R are also different products.",
     "officialShop": "M5Stack official store",
     "digikey": "DigiKey · C124",
     "vendor": "Visit product page",
@@ -467,7 +467,7 @@ export const copy = {
           "blocks": [
             {
               "type": "p",
-              "text": "Check whether SaySo shows “Sharing”. Connecting to ChatGPT does not automatically share your screen; you need to tap “Start sharing”."
+              "text": "Check that SaySo’s home screen shows Screen sharing: On. Connecting to ChatGPT doesn’t share your screen automatically; you need to tap “Start sharing”. If sharing is on and ChatGPT still says it can’t see your screen, ask it to look again."
             }
           ]
         }
@@ -752,7 +752,7 @@ export const copy = {
     "controlMode": "帮你点",
     "buyTitle": "买对配件",
     "buyIntro": "想让 ChatGPT 帮你点，需要 USB-C 接口的 iPhone（iPhone 15 及以后机型）、SaySo 配件和一根 USB-C 数据线。",
-    "buySub": "认准 AtomS3 Lite（型号 C124）。名字很像的 Atom Lite、AtomS3、AtomS3R 都不是它。",
+    "buySub": "认准 AtomS3 Lite，型号 C124，芯片 ESP32-S3。老款 ATOM Lite（ESP32，页面写着“240MHz dual core, 4MB Flash”）外形几乎一样，但 iPhone 连不上。AtomS3、AtomS3R 也不是它。",
     "officialShop": "M5Stack 官方商城",
     "digikey": "DigiKey · C124",
     "vendor": "查看商品",
@@ -1049,7 +1049,7 @@ export const copy = {
           "blocks": [
             {
               "type": "p",
-              "text": "看看 SaySo 里是不是“共享中”。连上 ChatGPT 不会自动共享，要你点一下“开始共享”。"
+              "text": "看看 SaySo 首页的“屏幕共享”是不是显示“共享中”。连上 ChatGPT 不会自动共享，要你点一下“开始共享”。如果已经在共享，ChatGPT 仍说看不到，请让它再看一次。"
             }
           ]
         }

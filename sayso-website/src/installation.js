@@ -32,15 +32,20 @@ export const accessorySetup = {
 
 export const accessorySetupUrl = "https://zhaibin2018.github.io/sayso/flash/";
 
+const sharingConsent = {
+  en: "In the SaySo app, tap “Start sharing”. The first time, the button reads “Review screen sharing consent”: read where your screen goes, then tap “Agree and start sharing” if you agree.",
+  zh: "在 SaySo App 点“开始共享”。第一次这个按钮显示为“查看屏幕共享的同意”：先读一下画面会发到哪里，同意的话点“同意并开始共享”。",
+};
+
 export const sharingInstructions = {
   en: {
     title: "Start sharing and ask",
     short:
-      "Tap “Start sharing” in SaySo and confirm in the iOS window, then tap “Open ChatGPT”. In ChatGPT, tap the model name, choose **“Chat”**, then choose Instant, and send the prefilled message. Start Voice, then switch to the app you want help with and ask your question.",
+      `${sharingConsent.en} Confirm in the iOS window, then tap “Open ChatGPT”. In ChatGPT, tap the model name, choose **“Chat”**, then choose Instant, and send the prefilled message. Start Voice, then switch to the app you want help with and ask your question.`,
     example: "For example, ask: “What does this switch do?”",
     accessoryPrompt: "Using the accessory? If SaySo shows “Allow tapping”, tap it before you ask ChatGPT to tap.",
     steps: [
-      "In the SaySo app, tap “Start sharing”. If SaySo asks for consent, review where your screen goes, then tap “Agree and start sharing” if you agree.",
+      sharingConsent.en,
       "In the iOS window, check that it shows SaySo, tap the start button, and wait for the countdown. If the window doesn’t open, tap “Open sharing window” in SaySo first.",
       "When sharing starts, tap “Open ChatGPT” in SaySo. In ChatGPT, tap the model name, choose **“Chat”**, then choose Instant, and send the prefilled message.",
       "In that conversation, start Voice.",
@@ -51,11 +56,11 @@ export const sharingInstructions = {
   zh: {
     title: "开始共享并提问",
     short:
-      "在 SaySo 点“开始共享”，在 iOS 窗口里确认，再点“打开 ChatGPT”。在 ChatGPT 点模型名称，选**“聊天”**，模型选 Instant，再发送预填消息。开启语音，然后切到你想请 ChatGPT 帮忙的 App 并提问。",
+      `${sharingConsent.zh}在 iOS 窗口里确认，再点“打开 ChatGPT”。在 ChatGPT 点模型名称，选**“聊天”**，模型选 Instant，再发送预填消息。开启语音，然后切到你想请 ChatGPT 帮忙的 App 并提问。`,
     example: "比如问：“这个开关是干什么的？”",
     accessoryPrompt: "用配件时：如果 SaySo 显示“允许帮你点”，先点它，再让 ChatGPT 帮你点。",
     steps: [
-      "在 SaySo App 点“开始共享”。如果 SaySo 询问是否同意，请先阅读画面会发到哪里。同意后点“同意并开始共享”。",
+      sharingConsent.zh,
       "在 iOS 窗口确认显示的是 SaySo，点开始按钮并等倒数完成。如果窗口没打开，先在 SaySo 点“打开系统共享窗口”。",
       "共享开始后，在 SaySo 点“打开 ChatGPT”。在 ChatGPT 点模型名称，选**“聊天”**，模型选 Instant，再发送预填消息。",
       "在这段对话里开启语音。",
@@ -128,13 +133,13 @@ export const installation = {
     controlSteps: [
       [
         "Set up the accessory on a computer",
-        "Get an M5Stack AtomS3 Lite (C124) and a USB-C data cable. Open the accessory setup page in Chrome or Edge on your computer and install SaySo on the accessory so it can pair with your iPhone.",
+        "Get an M5Stack AtomS3 Lite (C124, not the older ATOM Lite) and a USB-C data cable. Open the accessory setup page in Chrome or Edge on your computer and install SaySo on the accessory so it can pair with your iPhone.",
         "The browser shows “All installed!”.",
         1,
       ],
       [
         "Connect and pair",
-        "Connect the accessory to a compatible iPhone with the USB-C data cable. When “SaySo accessory found” appears, tap “Start pairing”. When the light flashes, press the front button once. This confirms you’re pairing the accessory in your hand.",
+        "If you’re sharing, tap “End sharing” in SaySo first. Then connect the accessory to a compatible iPhone with the USB-C data cable. When “SaySo accessory found” appears, tap “Start pairing”. When the light flashes, press the front button once. This confirms you’re pairing the accessory in your hand. After pairing, tap “Start sharing” again.",
         "The accessory shows as connected.",
         5,
       ],
@@ -195,13 +200,13 @@ export const installation = {
     controlSteps: [
       [
         "用电脑准备配件",
-        "准备 M5Stack AtomS3 Lite（C124）及能传数据的 USB-C 线。用电脑的 Chrome 或 Edge 打开配件设置页，给配件装上 SaySo，装好后才能和 iPhone 配对。",
+        "准备 M5Stack AtomS3 Lite（C124，不是老款 ATOM Lite）及能传数据的 USB-C 线。用电脑的 Chrome 或 Edge 打开配件设置页，给配件装上 SaySo，装好后才能和 iPhone 配对。",
         "浏览器显示“安装好了！”。",
         1,
       ],
       [
         "连接并配对",
-        "把配件用 USB-C 数据线接到兼容的 iPhone。看到“发现 SaySo 配件”后，点“开始配对”，等灯闪烁再按一下配件正面按钮，确认你要配对的是手上的配件。",
+        "如果正在共享，先在 SaySo 点“结束共享”。再把配件用 USB-C 数据线接到兼容的 iPhone。看到“发现 SaySo 配件”后，点“开始配对”，等灯闪烁再按一下配件正面按钮，确认你要配对的是手上的配件。配好后再点“开始共享”。",
         "配件已连接。",
         5,
       ],

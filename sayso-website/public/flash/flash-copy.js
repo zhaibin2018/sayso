@@ -17,7 +17,7 @@ export const flashCopy = {
   en: {
     title: "Set up the accessory",
     reload: "Reload the page",
-    intro: "SaySo uses an M5Stack AtomS3 Lite accessory that you buy separately. Follow the three steps below to install SaySo on it. Installation usually takes 1–2 minutes.",
+    intro: "SaySo uses an M5Stack AtomS3 Lite accessory (not the older ATOM Lite) that you buy separately. Follow the three steps below to install SaySo on it. Installation usually takes 1–2 minutes.",
     phoneRequirement:
       "Tapping for you requires an iPhone with USB-C (iPhone 15 or later). ChatGPT can also see your screen on Lightning iPhones.",
     erase: "Reinstalling clears the accessory’s previous pairing. When installation finishes, pair the accessory with your iPhone again.",
@@ -51,7 +51,7 @@ export const flashCopy = {
       "“All installed!” confirms that the accessory is ready to pair.",
     screenNote: "Example screens. Your computer may look slightly different.",
     after: "Pair with your iPhone",
-    done: "Unplug the accessory, connect it to your unlocked USB‑C iPhone and open SaySo so it can detect the accessory.",
+    done: "If SaySo is sharing your screen, tap “End sharing” first. Then unplug the accessory, connect it to your unlocked USB‑C iPhone and open SaySo so it can detect the accessory.",
     pair: "When “SaySo accessory found” appears, tap “Start pairing”. When the light flashes, press the front button once to confirm you’re pairing the accessory in your hand. SaySo shows when pairing is complete.",
     pairCaption: "The USB‑C connection and the “SaySo accessory found” prompt.",
     help: "Can’t find the accessory, or stuck preparing?",
@@ -90,7 +90,7 @@ export const flashCopy = {
   zh: {
     title: "准备配件",
     reload: "重新加载页面",
-    intro: "SaySo 用的配件是另外购买的 M5Stack AtomS3 Lite。按下面三步给配件装上 SaySo，通常需要 1–2 分钟。",
+    intro: "SaySo 用的配件是另外购买的 M5Stack AtomS3 Lite（不是老款 ATOM Lite）。按下面三步给配件装上 SaySo，通常需要 1–2 分钟。",
     phoneRequirement:
       "帮你点需要 USB-C 接口的 iPhone（iPhone 15 及以后机型）。只让 ChatGPT 看屏幕时，Lightning 接口的 iPhone 也可以。",
     erase: "重新安装会清空配件原来的配对。装好后，请把配件和 iPhone 重新配对。",
@@ -118,7 +118,7 @@ export const flashCopy = {
     successCaption: "显示“安装好了！”，表示配件可以配对了。",
     screenNote: "示意图，你电脑上的样子可能略有不同。",
     after: "和 iPhone 配对",
-    done: "拔下配件，接到已解锁的 USB‑C iPhone 上并打开 SaySo，让它发现配件。",
+    done: "如果 SaySo 正在共享，先点“结束共享”。再拔下配件，接到已解锁的 USB‑C iPhone 上并打开 SaySo，让它发现配件。",
     pair: "看到“发现 SaySo 配件”后，点“开始配对”。等灯闪烁再按一下配件正面按钮，确认你要配对的是手上的配件。SaySo 会显示配对结果。",
     pairCaption: "USB‑C 连接和“发现 SaySo 配件”提示。",
     help: "找不到配件，或一直在准备中？",

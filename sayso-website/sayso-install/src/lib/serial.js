@@ -21,6 +21,8 @@ export async function openDevice(port) {
     assertSecurity(security);
     if (typeof loader.chip.postConnect === "function")
       await loader.chip.postConnect(loader);
+    // ROM flash ID reads need the AtomS3 Lite's default SPI pins attached.
+    await loader.flashSpiAttach(0);
     const flashSize = await loader.detectFlashSize();
     if (flashSize !== "8MB") throw new Error("device-size");
     const identity = await loader.chip.readMac(loader);

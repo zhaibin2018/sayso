@@ -24,6 +24,7 @@ function fake(bundle, options = {}) {
     };
   let reads = 0;
   let securityReads = 0;
+  let spiAttached = false;
   const tool = {
     Transport: class {
       constructor() {
@@ -37,18 +38,38 @@ function fake(bundle, options = {}) {
     ESPLoader: class {
       chip = {
         CHIP_NAME: options.chip || "ESP32-S3",
-        readMac: async () =>
-          options.changed && reads++ ? "other" : "identity",
+        postConnect: async () => calls.push("postConnect"),
+        readMac: async () => {
+          calls.push("readMac");
+          return options.changed && reads++ ? "other" : "identity";
+        },
       };
-      async detectChip() {
-        calls.push("connect");
+      async detectChip(mode, attempts) {
+        assert.equal(mode, "no_reset");
+        assert.equal(attempts, 2);
+        calls.push("detectChip");
       }
-      async getSecurityInfo() {
+      async getSecurityInfo(useCache) {
+        assert.equal(useCache, false);
+        calls.push("getSecurityInfo");
         if (securityReads++ === 1 && options.recheckSecurity)
           return options.recheckSecurity;
         return options.security || safe;
       }
+      async flashSpiAttach(pins) {
+        assert.equal(pins, 0);
+        calls.push("flashSpiAttach");
+        await Promise.resolve();
+        spiAttached = !options.attachIneffective;
+      }
+      async readFlashId() {
+        const id = spiAttached ? 0x174020 : 0xffffff;
+        calls.push(["readFlashId", id]);
+        return id;
+      }
       async detectFlashSize() {
+        calls.push("detectFlashSize");
+        if ((await this.readFlashId()) !== 0x174020) return undefined;
         return options.size || "8MB";
       }
       async runStub() {
@@ -65,6 +86,9 @@ function fake(bundle, options = {}) {
           new Uint8Array(bundle.bytes),
         );
         assert.equal(config.eraseAll, false);
+        assert.equal(config.flashSize, "keep");
+        assert.equal(config.flashMode, "keep");
+        assert.equal(config.flashFreq, "keep");
         if (options.writeError) throw Error("write");
         config.reportProgress(0, 46, 100);
       }
@@ -103,14 +127,24 @@ test("primary browser language and explicit preference agree across website inst
     Object.keys(dialogCopy.en).sort(),
   );
 });
-test("verified bytes pass security/identity checks, erase first and verify readback before success", async () => {
+test("verified bytes pass ordered ROM checks including SPI attach before erase, write and readback", async () => {
   const b = await bundle(),
     { tool, calls } = fake(b),
     states = [];
   await flashDevice({}, b, tool, (s) => states.push(s));
   assert.deepEqual(calls, [
     "transport",
-    "connect",
+    "detectChip",
+    "getSecurityInfo",
+    "postConnect",
+    "flashSpiAttach",
+    "detectFlashSize",
+    ["readFlashId", 0x174020],
+    "readMac",
+    "getSecurityInfo",
+    "readMac",
+    "detectFlashSize",
+    ["readFlashId", 0x174020],
     "stub",
     "erase",
     "write",
@@ -123,6 +157,23 @@ test("verified bytes pass security/identity checks, erase first and verify readb
     ["preparing", "erasing", "writing", "writing", "verifying", "restarting"],
   );
   assert.equal(states[3].percent, 46);
+});
+test("flash page rejects an unattached SPI flash before starting the stub", async () => {
+  const b = await bundle();
+  const { tool, calls } = fake(b, { attachIneffective: true });
+  await assert.rejects(flashDevice({}, b, tool, () => {}), {
+    message: "wrongDevice",
+  });
+  assert.deepEqual(calls, [
+    "transport",
+    "detectChip",
+    "getSecurityInfo",
+    "postConnect",
+    "flashSpiAttach",
+    "detectFlashSize",
+    ["readFlashId", 0xffffff],
+    "disconnect",
+  ]);
 });
 test("flash page and signed installer agree on C124 ROM security info", async () => {
   const b = await bundle();
@@ -171,7 +222,8 @@ test("flash page and signed installer agree on C124 ROM security info", async ()
         { message: "safetyFailed" },
         name,
       );
-      assert.deepEqual(calls, ["transport", "connect", "disconnect"], name);
+      assert.deepEqual(calls.slice(-2), ["getSecurityInfo", "disconnect"], name);
+      assert.ok(!calls.includes("stub"), name);
     }
   }
 });

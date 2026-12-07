@@ -67,6 +67,8 @@ export async function flashDevice(port, bundle, tool, onState) {
     assertSecurity(await loader.getSecurityInfo(false));
     if (typeof loader.chip.postConnect === "function")
       await loader.chip.postConnect(loader);
+    // ROM flash ID reads need the AtomS3 Lite's default SPI pins attached.
+    await loader.flashSpiAttach(0);
     if ((await loader.detectFlashSize()) !== "8MB") throw Error("wrongDevice");
     const identity = await loader.chip.readMac(loader);
     // Recheck immediately before entering the destructive part of installation.

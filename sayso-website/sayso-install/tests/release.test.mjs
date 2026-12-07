@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { ESPLoader } from "esptool-js";
 import {
   assertManifest,
   verifyEnvelope,
@@ -8,7 +9,7 @@ import {
   boundedRead,
   downloadFirmware,
 } from "../src/lib/release.js";
-import { flashDevice } from "../src/lib/serial.js";
+import { flashDevice, openDevice } from "../src/lib/serial.js";
 import {
   assertSecurity,
   compatibility,
@@ -158,6 +159,54 @@ function device(image) {
     },
   };
 }
+function romPort(t, image, { attachIneffective = false } = {}) {
+  const { calls, loader } = device(image);
+  let spiAttached = false;
+  t.mock.method(
+    ESPLoader.prototype,
+    "detectChip",
+    async function (mode, attempts) {
+      assert.equal(mode, "no_reset");
+      assert.equal(attempts, 2);
+      calls.push("detectChip");
+      const detectFlashSize = this.detectFlashSize.bind(this);
+      Object.assign(this, loader, {
+        chip: {
+          CHIP_NAME: "ESP32-S3",
+          postConnect: async () => calls.push("postConnect"),
+          readMac: async () => {
+            calls.push("readMac");
+            return "test-only";
+          },
+        },
+        getSecurityInfo: async (useCache) => {
+          assert.equal(useCache, false);
+          calls.push("getSecurityInfo");
+          return security();
+        },
+        flashSpiAttach: async (pins) => {
+          assert.equal(pins, 0);
+          calls.push("flashSpiAttach");
+          await Promise.resolve();
+          spiAttached = !attachIneffective;
+        },
+        readFlashId: async () => {
+          const id = spiAttached ? 0x174020 : 0xffffff;
+          calls.push(["readFlashId", id]);
+          return id;
+        },
+        detectFlashSize: async () => {
+          calls.push("detectFlashSize");
+          return detectFlashSize();
+        },
+      });
+    },
+  );
+  return {
+    calls,
+    port: { getInfo: () => ({}), close: async () => calls.push("close") },
+  };
+}
 test("signed exact payload is accepted, frozen and tracked", async () => {
   const f = await fixture();
   const r = await verifyEnvelope(f.envelope, f.keys);
@@ -302,12 +351,25 @@ test("changed identity prevents erase", async () => {
   );
   assert.deepEqual(d.calls, []);
 });
-test("successful write requires independent readback; never asserts startup", async () => {
-  const f = await fixture(),
-    r = await verifyEnvelope(f.envelope, f.keys),
-    d = device(f.image);
+test("signed installer attaches SPI before ordered ROM checks, write and readback", async (t) => {
+  const f = await fixture();
+  const r = await verifyEnvelope(f.envelope, f.keys);
+  const { calls, port } = romPort(t, f.image);
+  const d = await openDevice(port);
+  assert.equal(d.flashSize, "8MB");
   const result = await flashDevice(d, r, f.image, () => {});
-  assert.deepEqual(d.calls, [
+  assert.deepEqual(calls, [
+    "detectChip",
+    "getSecurityInfo",
+    "postConnect",
+    "flashSpiAttach",
+    "detectFlashSize",
+    ["readFlashId", 0x174020],
+    "readMac",
+    "getSecurityInfo",
+    "readMac",
+    "detectFlashSize",
+    ["readFlashId", 0x174020],
     "stub",
     "erase",
     "write",
@@ -317,6 +379,21 @@ test("successful write requires independent readback; never asserts startup", as
   ]);
   assert.equal(result.startupVerified, false);
   assert.equal(result.readback, true);
+});
+test("signed installer rejects an unattached SPI flash and closes the port", async (t) => {
+  const { calls, port } = romPort(t, new Uint8Array(), {
+    attachIneffective: true,
+  });
+  await assert.rejects(openDevice(port), { message: "device-size" });
+  assert.deepEqual(calls, [
+    "detectChip",
+    "getSecurityInfo",
+    "postConnect",
+    "flashSpiAttach",
+    "detectFlashSize",
+    ["readFlashId", 0xffffff],
+    "close",
+  ]);
 });
 test("readback mismatch cannot report success or restart", async () => {
   const f = await fixture(),

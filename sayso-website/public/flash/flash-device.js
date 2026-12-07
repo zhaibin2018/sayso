@@ -20,6 +20,7 @@ export async function loadTool() {
 }
 function assertSecurity(info) {
   // Same fail-closed predicates as the independent signed installer's serial adapter.
+  // ESP32-S3 has only KEY0–KEY5. The ROM's seventh byte is not a key block purpose.
   if (
     !info ||
     info.chipId !== 9 ||
@@ -27,7 +28,7 @@ function assertSecurity(info) {
     info.flashCryptCnt !== 0 ||
     !Array.isArray(info.keyPurposes) ||
     info.keyPurposes.length < 6 ||
-    info.keyPurposes.some((v) => v !== 0)
+    info.keyPurposes.slice(0, 6).some((v) => v !== 0)
   )
     throw Error("safetyFailed");
 }

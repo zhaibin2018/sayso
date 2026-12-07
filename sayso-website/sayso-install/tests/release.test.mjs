@@ -23,7 +23,7 @@ const security = () => ({
   chipId: 9,
   flags: 0,
   flashCryptCnt: 0,
-  keyPurposes: [0, 0, 0, 0, 0, 0, 0],
+  keyPurposes: [0, 0, 0, 0, 0, 0, 12],
 });
 test("current Apple model names do not imply release compatibility", () => {
   for (const id of [
@@ -343,13 +343,19 @@ test("failed reset preserves distinction between written and booted", async () =
 });
 test("security info fails closed including HMAC keys and crypt count", () => {
   assert.doesNotThrow(() => assertSecurity(security()));
+  assert.doesNotThrow(() =>
+    assertSecurity({ ...security(), keyPurposes: [0, 0, 0, 0, 0, 0] }),
+  );
   for (const bad of [
     null,
     { ...security(), chipId: 0 },
+    { ...security(), flags: 1 },
     { ...security(), flashCryptCnt: 1 },
-    { ...security(), keyPurposes: [0, 0, 8, 0, 0, 0] },
+    { ...security(), keyPurposes: [0, 0, 0, 0, 0] },
+    { ...security(), keyPurposes: [0, 0, 8, 0, 0, 0, 0] },
+    { ...security(), keyPurposes: [0, 0, 0, 0, 0, 9, 12] },
   ])
-    assert.throws(() => assertSecurity(bad));
+    assert.throws(() => assertSecurity(bad), { message: "security-state" });
 });
 test("compatibility never treats USB-C as approval", () => {
   assert.equal(compatibility("iPhone 16 Pro", null).kind, "unavailable");

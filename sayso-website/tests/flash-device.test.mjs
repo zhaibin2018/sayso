@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { flashDevice } from "../public/flash/flash-device.js";
 import { languageFrom } from "../public/language.js";
+import { assertSecurity as assertInstallerSecurity } from "../sayso-install/src/lib/policy.js";
 import { preferredLanguage } from "../sayso-install/src/site-links.js";
 import { dialogCopy } from "../public/flash/flash-dialog.js";
 const root = new URL("../public/flash/firmware/", import.meta.url);
@@ -22,6 +23,7 @@ function fake(bundle, options = {}) {
       keyPurposes: [0, 0, 0, 0, 0, 0],
     };
   let reads = 0;
+  let securityReads = 0;
   const tool = {
     Transport: class {
       constructor() {
@@ -42,6 +44,8 @@ function fake(bundle, options = {}) {
         calls.push("connect");
       }
       async getSecurityInfo() {
+        if (securityReads++ === 1 && options.recheckSecurity)
+          return options.recheckSecurity;
         return options.security || safe;
       }
       async detectFlashSize() {
@@ -119,6 +123,57 @@ test("verified bytes pass security/identity checks, erase first and verify readb
     ["preparing", "erasing", "writing", "writing", "verifying", "restarting"],
   );
   assert.equal(states[3].percent, 46);
+});
+test("flash page and signed installer agree on C124 ROM security info", async () => {
+  const b = await bundle();
+  const boardSecurity = {
+    flags: 0,
+    flashCryptCnt: 0,
+    keyPurposes: [0, 0, 0, 0, 0, 0, 12],
+    chipId: 9,
+  };
+  assert.doesNotThrow(() => assertInstallerSecurity(boardSecurity));
+  const { tool, calls } = fake(b, { security: boardSecurity });
+  await flashDevice({}, b, tool, () => {});
+  assert.ok(calls.includes("readback") && calls.includes("restart"));
+
+  const provisionedKeys = [
+    [8, 0, 0, 0, 0, 0, 12],
+    [0, 8, 0, 0, 0, 0, 12],
+    [0, 0, 8, 0, 0, 0, 0],
+    [0, 0, 0, 8, 0, 0, 12],
+    [0, 0, 0, 0, 8, 0, 12],
+    [0, 0, 0, 0, 0, 9, 12],
+  ];
+  const invalidCases = [
+    ...provisionedKeys.map((keyPurposes, index) => [
+      `KEY${index}`,
+      { ...boardSecurity, keyPurposes },
+    ]),
+    ["short key purposes", { ...boardSecurity, keyPurposes: [0, 0, 0, 0, 0] }],
+    ["flags", { ...boardSecurity, flags: 1 }],
+    ["flash crypt count", { ...boardSecurity, flashCryptCnt: 1 }],
+    ["chip ID", { ...boardSecurity, chipId: 0 }],
+  ];
+  for (const [name, info] of invalidCases) {
+    assert.throws(
+      () => assertInstallerSecurity(info),
+      { message: "security-state" },
+      name,
+    );
+    for (const options of [
+      { security: info },
+      { security: boardSecurity, recheckSecurity: info },
+    ]) {
+      const { tool, calls } = fake(b, options);
+      await assert.rejects(
+        flashDevice({}, b, tool, () => {}),
+        { message: "safetyFailed" },
+        name,
+      );
+      assert.deepEqual(calls, ["transport", "connect", "disconnect"], name);
+    }
+  }
 });
 test("tampered bytes and unauthorized release fail before any port is opened", async () => {
   for (const kind of ["bytes", "release"]) {

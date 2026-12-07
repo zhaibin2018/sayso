@@ -203,6 +203,9 @@ test("Chinese copy contains no ASCII double quotes and the scan identifies a nes
 });
 
 test("interactive documents and setup use the reviewed bilingual links and button names", async () => {
+  assert.equal(accessorySetup.en.path, "flash/");
+  assert.equal(accessorySetup.zh.path, "flash/?lang=zh");
+  assert.equal(accessorySetup.zh.url, new URL("?lang=zh", accessorySetupUrl).href);
   const server = await createServer({ configFile: false, plugins: [react()], server: { middlewareMode: true, watch: null, ws: false },
     optimizeDeps: { noDiscovery: true, include: [] }, appType: "custom" });
   try {

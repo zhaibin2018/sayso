@@ -1,7 +1,7 @@
 import { getLanguage, rememberLanguage } from "./language.js";
 import { getTheme, toggleTheme, watchTheme } from "./site-preferences.js";
 
-export function initSiteChrome(renderLanguage) {
+export function initSiteChrome(renderLanguage, initialLanguage = getLanguage()) {
   const root = document.documentElement;
   const headers = [...document.querySelectorAll("[data-site-header]")];
   function language(locale, persist = false) {
@@ -52,7 +52,7 @@ export function initSiteChrome(renderLanguage) {
   }
   theme(getTheme());
   watchTheme(theme);
-  language(getLanguage());
+  language(initialLanguage);
   window.addEventListener("storage", (event) => {
     if (event.key === "sayso-language" || event.key === null)
       language(getLanguage());

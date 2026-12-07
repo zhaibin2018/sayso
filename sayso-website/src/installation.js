@@ -19,13 +19,13 @@ export const accessorySetup = {
     note: "Use Chrome or Edge on your computer to install SaySo on the accessory. If you’re on your phone, copy the link and send it to your computer to open it there.",
   },
   zh: {
-    path: "flash/zh.html",
+    path: "flash/?lang=zh",
     page: "配件设置页",
     open: "打开配件设置页",
     copy: "复制链接",
     copied: "链接已复制",
     copyFailed: "复制失败。请选中上方网址并复制。",
-    url: "https://zhaibin2018.github.io/sayso/flash/zh.html",
+    url: "https://zhaibin2018.github.io/sayso/flash/?lang=zh",
     note: "给配件装 SaySo 要用电脑上的 Chrome 或 Edge。在手机上看的话，复制链接发到电脑上打开。",
   },
 };

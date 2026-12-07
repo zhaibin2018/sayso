@@ -263,7 +263,7 @@ function AccessorySetupCopy({ setup, staticDocument }) {
   return (
     <div className="accessory-setup-copy">
       <p>{prose(setup.note)}</p>
-      <p className="install-prompt">{url.origin}<wbr />{url.pathname}</p>
+      <p className="install-prompt">{url.origin}<wbr />{url.pathname + url.search}</p>
       <button
         type="button"
         className="button-primary"

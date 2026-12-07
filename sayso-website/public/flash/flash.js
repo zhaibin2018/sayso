@@ -2,6 +2,7 @@ import { verifyBundle, canInstall } from "./flash-policy.js";
 import { preparationIsSlow } from "./flash-progress.js";
 import { loadTool, flashDevice } from "./flash-device.js";
 import { createFlashDialog } from "./flash-dialog.js";
+import { rememberLanguage } from "../language.js";
 import { initSiteChrome } from "../site-chrome.js";
 import { flashCopy, diagramAlts } from "./flash-copy.js";
 import { setProse } from "../prose.js";
@@ -70,10 +71,15 @@ function render() {
     `https://docs.m5stack.com/${lang === "zh" ? "zh_CN" : "en"}/core/AtomS3-Lite`;
   if (modal && currentState) modal.render(currentState, lang);
 }
+const requestedChinese = new URLSearchParams(location.search).get("lang") === "zh";
+if (requestedChinese) rememberLanguage("zh");
+const initialLanguage = requestedChinese || document.documentElement.lang === "zh-CN"
+  ? "zh"
+  : undefined;
 const chrome = initSiteChrome((locale) => {
   lang = locale;
   render();
-});
+}, initialLanguage);
 document.getElementById("reload-page").addEventListener("click", () => location.reload());
 window.addEventListener("beforeunload", (event) => {
   if (flashing) {
@@ -212,6 +218,10 @@ try {
 }
 render();
 
+function copyUrl() {
+  return new URL(lang === "zh" ? "./?lang=zh" : "./", location.href).href;
+}
+
 function renderClipboard(t) {
   const status = document.getElementById("copy-feedback");
   const address = document.getElementById("copy-address");
@@ -223,11 +233,11 @@ function renderClipboard(t) {
         : "");
   address.hidden = clipboardResult !== "denied";
   address.textContent =
-    clipboardResult === "denied" ? new URL("./", location.href).href : "";
+    clipboardResult === "denied" ? copyUrl() : "";
 }
 document.getElementById("copy-link").addEventListener("click", async () => {
   try {
-    await navigator.clipboard.writeText(new URL("./", location.href).href);
+    await navigator.clipboard.writeText(copyUrl());
     clipboardResult = "copied";
   } catch {
     clipboardResult = "denied";

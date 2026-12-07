@@ -133,6 +133,7 @@ test("flash fallbacks match the bilingual step copy, actions and diagram labels"
   for (const [index, lang] of ["en", "zh"].entries()) {
     const t = flashCopy[lang];
     const html = await read(lang === "en" ? "index.html" : "zh.html");
+    assert.match(html, /<script type="module" src="flash\.js"><\/script>/);
     const fields = [...html.matchAll(/<([\w-]+)\b[^>]* data-copy="([^"]+)"[^>]*>([\s\S]*?)<\/\1>/g)];
     assert.ok(fields.length > 30);
     const text = markup => markup.replace(/<[^>]+>/g, "").replaceAll("&amp;", "&");

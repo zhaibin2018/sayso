@@ -73,8 +73,8 @@ test("short link keeps a single immutable release pointer and shares only the la
       assert.equal(html.split(field).length - 1, 2);
     }
   }
-  assert.equal(installationMessage.zh, `请帮我安装 SaySo：${installationUrl}`);
-  assert.equal(installationMessage.en, `Please install SaySo for me: ${installationUrl}`);
+  assert.equal(installationMessage.zh, `请帮我安装 SaySo 服务：${installationUrl}`);
+  assert.equal(installationMessage.en, `Please install the SaySo service for me: ${installationUrl}`);
   for (const [lang, locale] of Object.entries(installation)) {
     assert.ok(plain(html).includes(serviceDefinition[lang]));
     assert.equal(locale.connection.steps.length, 2);
@@ -164,6 +164,8 @@ test("both installation languages retain the raw message and localized technical
   const outsideDetails = plain(html.replace(/<details>[\s\S]*?<\/details>/g, ""));
   assert.match(outsideDetails, /Start in the SaySo app by tapping “Connect ChatGPT”\./);
   assert.match(outsideDetails, /请从 SaySo App 点“连接 ChatGPT”开始。/);
+  for (const text of ["Install the SaySo service", "安装 SaySo 服务", "Don’t have the app yet? See Get started.", "还没装 App？看“开始使用”。", "The SaySo service is a private service", "SaySo 服务是建在你自己 ChatGPT 账号下的私人服务"]) assert.ok(outsideDetails.includes(text), text);
+  assert.doesNotMatch(html, /Keep the original iPhone request|权限由用户自己在 ChatGPT 里选择/);
   assert.doesNotMatch(html, /installing the SaySo service from a computer|用电脑安装 SaySo 服务/);
   for (const message of Object.values(installationMessage)) assert.ok(!outsideDetails.includes(message));
   assert.doesNotMatch(html.replace(/<details>[\s\S]*?<\/details>/g, ""), /data-copy-message|Manifest SHA-256|清单 SHA-256/);

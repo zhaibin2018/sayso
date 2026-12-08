@@ -1,7 +1,7 @@
 export const installationUrl = "https://zhaibin2018.github.io/sayso/install";
 export const installationMessage = {
-  en: `Please install SaySo for me: ${installationUrl}`,
-  zh: `请帮我安装 SaySo：${installationUrl}`,
+  en: `Please install the SaySo service for me: ${installationUrl}`,
+  zh: `请帮我安装 SaySo 服务：${installationUrl}`,
 };
 
 export const switchingGuide =

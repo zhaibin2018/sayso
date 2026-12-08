@@ -20,10 +20,10 @@ export const dialogCopy = {
     slow: "准备已超过 1 分钟。" + installHelp.zh.downloadMode,
     error: "这次没装好",
     noPort:
-      "刚才没选配件？请再点“开始安装”，选 USB JTAG/serial debug unit，再点“连接”。",
+      "刚才没选配件？请再点“开始安装”，选刚接入配件后出现的那一项（通常叫 USB JTAG/serial debug unit），再点“连接”。",
     connectionFailed: "没能连上配件。" + installHelp.zh.serialPort,
     wrongDevice:
-      "选中的设备不是支持的 AtomS3 Lite。请重新点“开始安装”，选择 USB JTAG/serial debug unit。",
+      "选中的设备不是支持的 AtomS3 Lite。请重新点“开始安装”，选刚接入配件后出现的那一项（通常叫 USB JTAG/serial debug unit）。",
     safetyFailed: [
       "无法确认这是 AtomS3 Lite（C124），安装已停止。请核对包装上的型号：如果不是，请看“",
       "去哪里买配件",
@@ -41,7 +41,7 @@ export const dialogCopy = {
   en: {
     confirm: "Confirm installation",
     confirmBody: flashCopy.en.confirmCaption,
-    install: "Install SaySo",
+    install: "Confirm installation",
     back: "Back",
     close: "Close",
     ok: "OK",
@@ -57,10 +57,10 @@ export const dialogCopy = {
     slow: "Getting ready has taken over a minute. " + installHelp.en.downloadMode,
     error: "Installation didn’t finish",
     noPort:
-      "Didn’t select the accessory? Click “Start installation” again, choose USB JTAG/serial debug unit, then click Connect.",
+      "Didn’t select the accessory? Click “Start installation” again, choose the item that appeared when you connected the accessory (usually USB JTAG/serial debug unit), then click Connect.",
     connectionFailed: "We couldn’t connect to the accessory. " + installHelp.en.serialPort,
     wrongDevice:
-      "The selected device isn’t a supported AtomS3 Lite. Click “Start installation” again and choose USB JTAG/serial debug unit.",
+      "The selected device isn’t a supported AtomS3 Lite. Click “Start installation” again and choose the item that appeared when you connected the accessory (usually USB JTAG/serial debug unit).",
     safetyFailed: [
       "We couldn’t confirm this is an AtomS3 Lite (C124), so installation stopped. Check the model on the box. If it’s a different model, see ",
       "Where to buy",

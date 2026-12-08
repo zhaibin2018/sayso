@@ -126,14 +126,14 @@ test("installer has a fixed CDN version and only requests a port from a click ha
     html,
     /https:\/\/docs.m5stack.com\/(?:en|zh_CN)\/core\/AtomS3-Lite/,
   );
-  assert.match(html, /https:\/\/docs.espressif.com/);
+  assert.doesNotMatch(html, /docs\.espressif\.com/);
 });
 
 test("flash fallbacks match the bilingual step copy, actions and diagram labels", async () => {
   const read = (file) => readFile(new URL(`../public/flash/${file}`, import.meta.url), "utf8");
   const expectedIntro = {
-    en: "SaySo uses an M5Stack AtomS3 Lite accessory (not the older ATOM Lite) that you buy separately. Follow the three steps below to install the SaySo accessory software on it. Installation usually takes 1–2 minutes.",
-    zh: "SaySo 用的配件是另外购买的 M5Stack AtomS3 Lite（不是老款 ATOM Lite）。按下面三步给配件装上 SaySo 配件软件，通常需要 1–2 分钟。",
+    en: "SaySo uses an M5Stack AtomS3 Lite accessory (model C124, not the older ATOM Lite) that you buy separately. Follow the three steps below to install the SaySo accessory software on it. Installation usually takes 1–2 minutes.",
+    zh: "SaySo 用的配件是另外购买的 M5Stack AtomS3 Lite（型号 C124，不是老款 ATOM Lite）。按下面三步给配件装上 SaySo 配件软件，通常需要 1–2 分钟。",
   };
   for (const [index, lang] of ["en", "zh"].entries()) {
     const t = flashCopy[lang];
@@ -148,7 +148,7 @@ test("flash fallbacks match the bilingual step copy, actions and diagram labels"
     assert.ok(troubleshooting, `${lang}: troubleshooting is open by default`);
     assert.deepEqual(
       [...troubleshooting.matchAll(/data-copy="([^"]+)"/g)].map(([, key]) => key),
-      ["help", "slow", "stuck", "helpBody", "failedInstall", "official", "driver"],
+      ["help", "slow", "stuck", "helpBody", "failedInstall", "official"],
     );
     assert.ok(t.handoffBody.includes(t.copyLink));
     assert.ok(t.cable.endsWith(installHelp[lang].waitForInstallation));

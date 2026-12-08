@@ -1,7 +1,7 @@
 {
   "releaseReady": false,
   "appStoreUrl": null,
-  "testFlightUrl": null,
+  "testFlightUrl": "https://testflight.apple.com/join/u2J9sxSv",
   "appStoreBadge": null,
   "installerUrl": null,
   "installerPath": "./flash/",
@@ -15,26 +15,26 @@
       "mode": "screen",
       "model": "iPhone 11",
       "ios": "26.7.2",
-      "appVersion": "143",
-      "testedAt": "2026-11-10",
+      "appVersion": "0.3 (3442)",
+      "testedAt": "2026-12-01",
       "verified": true
     },
     {
       "mode": "screen",
       "model": "iPhone 16 Pro",
-      "ios": "26.6.2",
-      "appVersion": "0.3 (3408)",
-      "testedAt": "2026-11-22",
+      "ios": "27.2.1",
+      "appVersion": "0.3 (3456)",
+      "testedAt": "2026-12-08",
       "verified": true
     },
     {
       "mode": "control",
       "model": "iPhone 16 Pro",
-      "ios": "26.6.2",
-      "appVersion": "0.3 (242)",
+      "ios": "27.2.1",
+      "appVersion": "0.3 (3456)",
       "accessory": "M5Stack AtomS3 Lite (C124)",
-      "firmware": "test-dual",
-      "testedAt": "2026-11-21",
+      "firmware": "0.6.1",
+      "testedAt": "2026-12-08",
       "verified": true
     }
   ],

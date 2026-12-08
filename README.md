@@ -13,7 +13,7 @@ SaySo is an independent third-party tool. It works with ChatGPT and is not affil
 | Part | Status |
 | --- | --- |
 | SaySo iPhone app | Not yet on the App Store. The TestFlight beta isn’t open yet. |
-| SaySo service for ChatGPT | Available. Install it from the SaySo app by tapping “Connect ChatGPT”. Currently service `0.13.309` with plugin `1.2.65` ([installation page](https://zhaibin2018.github.io/sayso/install)). |
+| SaySo service for ChatGPT | Available. Install it from the SaySo app by tapping “Connect ChatGPT”. Currently service `0.13.310` with plugin `1.2.65` ([installation page](https://zhaibin2018.github.io/sayso/install)). |
 | Accessory firmware | USB firmware `0.6.1` on the [accessory setup page](https://zhaibin2018.github.io/sayso/flash/). Final hands-on testing is still in progress; see [FIRMWARE_STATUS.md](FIRMWARE_STATUS.md). |
 
 ## What you’ll need
@@ -68,7 +68,7 @@ When you start sharing, screen images go to your SaySo service and ChatGPT. The 
 | Path | Contents |
 | --- | --- |
 | `sayso-website/` | The website, bilingual guides and the accessory setup page. To build it yourself, see [sayso-website/README.md](sayso-website/README.md). |
-| `release/service/` | Published SaySo service packages. Each package is fixed and has its own `INSTALL.md`, `manifest.json`, checksums and `verify.py`. The current package is `v0.13.309-20261207-plugin1.2.65`. |
+| `release/service/` | Published SaySo service packages. Each package is fixed and has its own `INSTALL.md`, `manifest.json`, checksums and `verify.py`. The current package is `v0.13.310-20261208-plugin1.2.65`. |
 | `mcp/`, `plugins/`, `INSTALL.md` in the root | An older source snapshot kept for reference. To install, use the installation page, not these files. |
 
 The iPhone app, the accessory firmware source code, keys and internal test records are not included.
@@ -96,7 +96,7 @@ SaySo 是独立的第三方工具，可以配合 ChatGPT 使用，与 OpenAI 和
 
 **现状**
 - SaySo App 还没上架 App Store，TestFlight 公测还没开放。
-- SaySo 服务已经可以安装：在 SaySo App 点“连接 ChatGPT”开始。当前是服务 `0.13.309`、插件 `1.2.65`。
+- SaySo 服务已经可以安装：在 SaySo App 点“连接 ChatGPT”开始。当前是服务 `0.13.310`、插件 `1.2.65`。
 - 配件设置页提供 USB 固件 `0.6.1`，最终实机测试还在进行中。
 
 **需要准备什么**

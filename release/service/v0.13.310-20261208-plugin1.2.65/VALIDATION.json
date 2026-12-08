@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-08",
+  "runtime": "0.13.310",
+  "skill_version": "1.2.65",
+  "worker_commit": "9851683072b554958fafaffb36a3ac92786193a3",
+  "plugin_commit": "ed9f0793d1c86ca1a49e9b2ae93124297df29caa",
+  "toolchain": {
+    "os": "WSL Ubuntu",
+    "node": "24.22.3",
+    "npm": "11.19.1",
+    "npm_offline": true
+  },
+  "exit_codes": {
+    "source": {
+      "install": 0,
+      "source-budget": 0,
+      "contracts": 0,
+      "types": 0,
+      "full": 0,
+      "build": 0
+    },
+    "package": {
+      "install": 0,
+      "source-budget": 0,
+      "contracts": 0,
+      "types": 0,
+      "full": 0,
+      "focused": 0,
+      "build": 0,
+      "miniflare": 0
+    }
+  },
+  "worker_full": {
+    "tests": 1446,
+    "pass": 1442,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 4,
+    "todo": 0
+  },
+  "package_full": {
+    "tests": 1446,
+    "pass": 1446,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "package_focused": {
+    "tests": 1180,
+    "pass": 1180,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "install_guide": {
+    "command": "python test_install_guide.py -v",
+    "tests": 7,
+    "pass": 7,
+    "fail": 0,
+    "skipped": 0
+  },
+  "package_focused_tests_passed": true,
+  "source_type_contract_and_build_checks_passed": true,
+  "package_miniflare_hot_path_outbound_requests": 0,
+  "fresh_account_installation_verified": false,
+  "sql_migrations": 42,
+  "fixture_notes": {
+    "worker_full": "In the isolated source copy, point the control guidance test at the pinned public control skill. Four other tests requiring a sibling plugin skip in the source-only layout. Without sibling firmware/App source this suite uses the pinned compiled info and Swift snapshots.",
+    "package_full": "In the isolated package copy, alias plugin to plugins/sayso for legacy test paths. The archived tree contains only plugins/sayso.",
+    "package_miniflare": "The isolated smoke script checks that Stop returns zero images, as in 0.13.309. The packaged script retains the exact bytes of the pinned Worker source."
+  }
+}

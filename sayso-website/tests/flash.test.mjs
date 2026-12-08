@@ -151,9 +151,21 @@ test("flash fallbacks match the bilingual step copy, actions and diagram labels"
       ["help", "slow", "stuck", "helpBody", "failedInstall", "official"],
     );
     assert.ok(t.handoffBody.includes(t.copyLink));
+    assert.ok(t.cable.includes(lang === "en"
+      ? "One end must be USB-C for the accessory; the other end must fit your computer."
+      : "配件一端是 USB-C，另一端要能插进你的电脑。"));
     assert.ok(t.cable.endsWith(installHelp[lang].waitForInstallation));
     assert.equal(dialogCopy[lang].confirmBody, t.confirmCaption);
+    assert.ok(dialogCopy[lang].confirmBody.startsWith(lang === "en"
+      ? "Installing the accessory software erases all data on this accessory."
+      : "安装配件软件会清空此配件的所有数据。"));
     assert.ok(dialogCopy[lang].confirmBody.endsWith(lang === "en" ? "Connect the accessory to your iPhone after it finishes." : "安装完成后，再把配件接到 iPhone。"));
+    assert.equal(dialogCopy[lang].install, dialogCopy[lang].confirm);
+    for (const error of ["noPort", "wrongDevice"]) {
+      assert.ok(dialogCopy[lang][error].includes(lang === "en"
+        ? "choose the item that appeared when you connected the accessory (usually USB JTAG/serial debug unit)"
+        : "选刚接入配件后出现的那一项（通常叫 USB JTAG/serial debug unit）"));
+    }
     assert.equal(dialogCopy[lang].ok, lang === "en" ? "OK" : "知道了");
     assert.ok(dialogCopy[lang].slow.endsWith(t.slow));
     assert.ok(dialogCopy[lang].connectionFailed.endsWith(t.helpBody));
@@ -163,7 +175,9 @@ test("flash fallbacks match the bilingual step copy, actions and diagram labels"
     assert.equal(buyLabel, lang === "en" ? "Where to buy" : "去哪里买配件");
     assert.match(safetyRetry, lang === "en" ? /If it is a C124, repeat step 2/ : /如果是 C124，请重做第 2 步/);
     assert.ok(t.pairRecovery.includes(lang === "en" ? "Paired with another iPhone" : "配件已和另一台 iPhone 配对"));
-    assert.ok(t.pairAfterReset.includes(lang === "en" ? "“Pair again”" : "“重新配对”"));
+    assert.equal(t.pairAfterReset, lang === "en"
+      ? "If SaySo asks “Accessory was reset. Pair again?”, tap “Pair again”."
+      : "如果 SaySo 提示“配件已经重置，要重新配对吗？”，请点“重新配对”。");
     assert.ok(t.acceptance.includes(lang === "en" ? "Accessory software version" : "配件程序版本"));
     assert.match(html, /href="\.\.\/#\/start\?section=assistive-touch" data-copy="assistiveNext"/);
     assert.doesNotMatch(html + await read(`images/prepare-${lang}.svg`), /leave unplugged|先别插线|电脑或 iPhone|unplugged from both/i);

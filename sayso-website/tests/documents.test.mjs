@@ -161,14 +161,27 @@ test("both installation languages retain the raw message and localized technical
   for(const lang of ["zh","en"]) assert.ok(plain(html).includes(installationMessage[lang]));
   for(const name of ["公开提交","Public commit","清单 SHA-256","Manifest SHA-256","0.13.293","1.2.62"]) assert.ok(plain(html).includes(name));
   assert.match(html,/<wbr>/);
-  const outsideDetails = plain(html.replace(/<details>[\s\S]*?<\/details>/g, ""));
-  assert.match(outsideDetails, /Start in the SaySo app by tapping “Connect ChatGPT”\./);
-  assert.match(outsideDetails, /请从 SaySo App 点“连接 ChatGPT”开始。/);
-  for (const text of ["Install the SaySo service", "安装 SaySo 服务", "Don’t have the app yet? See Get started.", "还没装 App？看“开始使用”。", "The SaySo service is a private service", "SaySo 服务是建在你自己 ChatGPT 账号下的私人服务"]) assert.ok(outsideDetails.includes(text), text);
-  assert.doesNotMatch(html, /Keep the original iPhone request|权限由用户自己在 ChatGPT 里选择/);
-  assert.doesNotMatch(html, /installing the SaySo service from a computer|用电脑安装 SaySo 服务/);
-  for (const message of Object.values(installationMessage)) assert.ok(!outsideDetails.includes(message));
-  assert.doesNotMatch(html.replace(/<details>[\s\S]*?<\/details>/g, ""), /data-copy-message|Manifest SHA-256|清单 SHA-256/);
+  const introductions = {
+    en: ['Install the SaySo service', 'Start in the SaySo app by tapping “Connect ChatGPT”.', "Don't have the app yet? See ", 'Get started', '.'],
+    zh: ['安装 SaySo 服务', '请从 SaySo App 点“连接 ChatGPT”开始。', '还没装 App？看“', '开始使用', '”。'],
+  };
+  for (const rendered of [html, renderInstallDocument(null)]) {
+    for (const [lang, [title, start, before, label, after]] of Object.entries(introductions)) {
+      const section = rendered.match(new RegExp(`<section id="${lang}"[^>]*>(.*?)</section>`))[1];
+      const intro = section.split("<details>")[0];
+      assert.ok(plain(intro).startsWith(title + serviceDefinition[lang] + start + before + label + after));
+      assert.ok(intro.includes(`<a href="../#/start">${label}</a>`));
+      assert.ok(!intro.includes(installationMessage[lang]));
+      assert.doesNotMatch(intro, /data-copy-message|Manifest SHA-256|清单 SHA-256/);
+    }
+  }
+  const technicalCopy = plain(html);
+  assert.match(technicalCopy, /Keep the connection request from the iPhone and follow the guide to return to SaySo\./);
+  assert.match(technicalCopy, /The user confirms any authorization ChatGPT asks for\./);
+  assert.match(technicalCopy, /ChatGPT 弹出的授权由用户自己确认。/);
+  assert.match(technicalCopy, /Report installation, scheduled cleanup and phone connection separately\./);
+  assert.match(technicalCopy, /分别报告安装、定期清理和手机连接情况。/);
+  assert.doesNotMatch(technicalCopy, /installing the SaySo service from a computer|用电脑安装 SaySo 服务/);
   assertInstallFooters(html);
 });
 

@@ -7,7 +7,7 @@ const started = "../#/start";
 const copy = {
   en: {
     title: "Install the SaySo service",
-    noApp: ["Don’t have the app yet? See ", "Get started", "."],
+    noApp: ["Don't have the app yet? See ", "Get started", "."],
     start: "Start in the SaySo app by tapping “Connect ChatGPT”.",
     pending: ["The compatible SaySo service package isn’t available yet. See ", "Get started", " for the setup steps."],
     technical: "For ChatGPT (technical)",
@@ -52,7 +52,7 @@ export function renderInstallDocument(pkg) {
     const definition = proseHTML(serviceDefinition[lang]);
     const [noAppBefore, noAppLabel, noAppAfter] = c.noApp;
     const noApp = `<p>${proseHTML(noAppBefore)}<a href="${started}">${noAppLabel}</a>${proseHTML(noAppAfter)}</p>`;
-    let body = `<p>${definition}</p><p>${proseHTML(before)}<a href="${started}">${label}</a>${proseHTML(after)}</p>`;
+    let body = `<p>${proseHTML(before)}<a href="${started}">${label}</a>${proseHTML(after)}</p>`;
     if (pkg) {
       const urls = [pkg.guideURL, pkg.manifestURL, pkg.archiveURL];
       const links = c.links.map((label, i) => `<a href="${escape(urls[i])}">${label}</a>`).join(" · ");
@@ -60,9 +60,9 @@ export function renderInstallDocument(pkg) {
         .map(part => `<span class="url-part">${escape(part)}</span>`).join("<wbr>");
       const message = installationMessage[lang].split(installationUrl).map(proseHTML).join(visibleURL);
       const commit = pkg.commit ? `<p>${c.commit}<code>${escape(pkg.commit)}</code></p>` : "";
-      body = `${noApp}<details><summary>${proseHTML(c.technical)}</summary><p class="message">${message}</p><button type="button" class="button-primary" data-copy-message>${c.copyMessage}</button><p role="status"></p><p>${c.release}${escape(pkg.label)}</p><p>${escape(c.versions(pkg.version, pkg.pluginVersion))}</p>${commit}<p>${links}</p><p>${proseHTML(c.manifestDigest)}<code>${escape(pkg.manifestSha256)}</code></p><p>${proseHTML(c.zipDigest)}<code>${escape(pkg.zipSha256)}</code></p><p>${proseHTML(c.verify)}</p></details>`;
+      body = `<details><summary>${proseHTML(c.technical)}</summary><p class="message">${message}</p><button type="button" class="button-primary" data-copy-message>${c.copyMessage}</button><p role="status"></p><p>${c.release}${escape(pkg.label)}</p><p>${escape(c.versions(pkg.version, pkg.pluginVersion))}</p>${commit}<p>${links}</p><p>${proseHTML(c.manifestDigest)}<code>${escape(pkg.manifestSha256)}</code></p><p>${proseHTML(c.zipDigest)}<code>${escape(pkg.zipSha256)}</code></p><p>${proseHTML(c.verify)}</p></details>`;
     }
-    return `<section id="${lang}" data-locale="${lang}" lang="${zh ? "zh-CN" : "en"}"><h1>${proseHTML(c.title)}</h1>${pkg ? `<p>${definition}</p>` : ""}<p>${proseHTML(c.start)}</p>${body}<footer>${nav}</footer></section>`;
+    return `<section id="${lang}" data-locale="${lang}" lang="${zh ? "zh-CN" : "en"}"><h1>${proseHTML(c.title)}</h1><p>${definition}</p><p>${proseHTML(c.start)}</p>${noApp}${body}<footer>${nav}</footer></section>`;
   };
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Install the SaySo service</title><link rel="stylesheet" href="../site-chrome.css"><link rel="stylesheet" href="../document.css"><script type="module" src="../document-language.js"></script></head><body class="install-document"><header><a href="../">SaySo</a><nav><a href="#en" data-install-language="en" lang="en">English</a><a href="#zh" data-install-language="zh" lang="zh-CN">中文</a></nav></header><main>${section("en")}${section("zh")}</main></body></html>\n`;
 }

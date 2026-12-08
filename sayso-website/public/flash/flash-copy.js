@@ -100,7 +100,7 @@ export const flashCopy = {
     zoomHint: "图片看不清时，点图放大。",
     step1: "准备电脑和数据线",
     cable:
-      "用 Windows 或 Mac 电脑上的 Chrome 或 Edge 打开本页，让浏览器能连接配件。准备一根能传文件的数据线，安装工具要通过它传送安装文件。线的一头要是 USB-C，插配件；另一头要能插进你的电脑。只能充电的线不行，电脑会找不到配件。配件先别插，第 2 步再接到电脑。" +
+      "用 Windows 或 Mac 电脑上的 Chrome 或 Edge 打开本页，让浏览器能连接配件。准备一根能传文件的数据线，安装工具要通过它传送安装文件。配件一端是 USB-C，另一端要能插进你的电脑。只能充电的线不行，电脑会找不到配件。配件先别插，第 2 步再接到电脑。" +
       installHelp.zh.waitForInstallation,
     prepareCaption: "认准白色方形 AtomS3 Lite，约 2.4 厘米见方，正面有大按钮，侧边有小复位键。",
     step2: "接上电脑，进入下载模式",

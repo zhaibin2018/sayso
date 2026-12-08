@@ -3,11 +3,12 @@ import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 
-export const currentServiceRelease = { version: "0.13.310", pluginVersion: "1.2.65" };
+export const currentServiceRelease = { version: "0.13.311", pluginVersion: "1.2.66" };
 const compatibleReleases = new Map([
   ["0.13.302", { pluginVersion: "1.2.64", migrations: 41 }],
   ["0.13.309", { pluginVersion: "1.2.65", migrations: 42 }],
   ["0.13.310", { pluginVersion: "1.2.65", migrations: 42 }],
+  ["0.13.311", { pluginVersion: "1.2.66", migrations: 42 }],
 ]);
 
 function packageLoader(commit, root) {

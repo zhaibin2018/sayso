@@ -12,7 +12,7 @@ SaySo is an independent third-party tool. It works with ChatGPT and is not affil
 
 | Part | Status |
 | --- | --- |
-| SaySo iPhone app | Not yet on the App Store. The TestFlight beta isn’t open yet. |
+| SaySo iPhone app | Not yet on the App Store. Join the beta on [TestFlight](https://testflight.apple.com/join/u2J9sxSv). |
 | SaySo service for ChatGPT | Available. Install it from the SaySo app by tapping “Connect ChatGPT”. Currently service `0.13.310` with plugin `1.2.65` ([installation page](https://zhaibin2018.github.io/sayso/install)). |
 | Accessory firmware | USB firmware `0.6.1` on the [accessory setup page](https://zhaibin2018.github.io/sayso/flash/). Final hands-on testing is still in progress; see [FIRMWARE_STATUS.md](FIRMWARE_STATUS.md). |
 
@@ -29,7 +29,7 @@ Check the [compatibility list](https://zhaibin2018.github.io/sayso/start/en/) to
 
 ## How it works
 
-1. **Install the SaySo app** on your iPhone. It isn’t available to download yet. The TestFlight beta will open after the next build.
+1. **Install the SaySo app** on your iPhone from the [TestFlight beta](https://testflight.apple.com/join/u2J9sxSv).
 
    You’ll use two ChatGPT modes: **Work** to install and connect the service, and **Chat** for everyday help. To switch, tap the model name in ChatGPT.
 2. **Connect ChatGPT.** The SaySo service is a private service set up in your own ChatGPT account.
@@ -95,7 +95,7 @@ SaySo 把你的 iPhone 屏幕共享给 ChatGPT，你可以用语音或文字问�
 SaySo 是独立的第三方工具，可以配合 ChatGPT 使用，与 OpenAI 和 M5Stack 没有关联，也未获其认可。
 
 **现状**
-- SaySo App 还没上架 App Store，TestFlight 公测还没开放。
+- SaySo App 还没上架 App Store，可以通过 [TestFlight 公测](https://testflight.apple.com/join/u2J9sxSv) 安装。
 - SaySo 服务已经可以安装：在 SaySo App 点“连接 ChatGPT”开始。当前是服务 `0.13.310`、插件 `1.2.65`。
 - 配件设置页提供 USB 固件 `0.6.1`，最终实机测试还在进行中。
 
@@ -110,7 +110,7 @@ SaySo 是独立的第三方工具，可以配合 ChatGPT 使用，与 OpenAI 和
 哪些 iPhone 机型和 iOS 版本测试过，见[兼容列表](https://zhaibin2018.github.io/sayso/start/)。
 
 **怎么用**
-1. 在 iPhone 上安装 SaySo App。目前还不能下载，下一个版本完成后开放 TestFlight 公测。
+1. 在 iPhone 上从 [TestFlight 公测](https://testflight.apple.com/join/u2J9sxSv) 安装 SaySo App。
 
    会用到 ChatGPT 的两种模式：**“工作”**用来安装和连接服务，**“聊天”**用来日常提问。在 ChatGPT 点模型名称就能切换。
 2. 连接 ChatGPT：

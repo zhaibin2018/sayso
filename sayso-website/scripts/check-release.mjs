@@ -37,12 +37,12 @@ if (beta || pending) {
     await checkBetaAnchors(c.testFlightUrl);
   }
   if (beta && c.testFlightUrl) {
-    for (const file of ["README.md","README.zh-CN.md"]) {
-      const checkout = new URL("../.publish/sayso/.git",import.meta.url);
-      const local = await access(checkout).then(()=>true,()=>false);
-      const text = await readFile(new URL((local ? "../.publish/sayso/" : "../../")+file,import.meta.url),"utf8");
-      if (!text.includes("]("+c.testFlightUrl+")")) gaps.push(file+" beta invitation");
-    }
+    const checkout = new URL("../.publish/sayso/.git", import.meta.url);
+    const local = await access(checkout).then(() => true, () => false);
+    const readme = new URL(local ? "../.publish/sayso/README.md" : "../../README.md", import.meta.url);
+    const text = await readFile(readme, "utf8");
+    const invitation = `](${c.testFlightUrl})`;
+    if (text.split(invitation).length - 1 < 2) gaps.push("README.md beta invitations");
   }
 }
 const assets = [

@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-08",
+  "runtime": "0.13.311",
+  "skill_version": "1.2.66",
+  "worker_commit": "b2909cc6ed678299bc5c912534ca798fb99b2b59",
+  "plugin_commit": "cb5ddc10d538e760663532f5cc682fd047ae70bb",
+  "toolchain": {
+    "os": "WSL Ubuntu",
+    "node": "24.22.3",
+    "npm": "11.19.1",
+    "npm_offline": true
+  },
+  "exit_codes": {
+    "source": {
+      "install": 0,
+      "source-budget": 0,
+      "contracts": 0,
+      "types": 0,
+      "full": 0,
+      "build": 0,
+      "miniflare": 0
+    },
+    "package": {
+      "install": 0,
+      "source-budget": 0,
+      "contracts": 0,
+      "types": 0,
+      "full": 0,
+      "focused": 0,
+      "build": 0,
+      "miniflare": 0
+    }
+  },
+  "commands": {
+    "install": "npm run install:ci",
+    "source-budget": "npm run source:check",
+    "contracts": "npm run contracts:check",
+    "types": "npm run typecheck",
+    "source_full": "node --experimental-strip-types --test --test-timeout=60000 --test-concurrency=1 tests/*.test.ts",
+    "package_full": "node --experimental-strip-types --test --test-timeout=60000 --test-concurrency=1 tests/*.test.ts",
+    "package_focused": "node --experimental-strip-types --test --test-timeout=60000 --test-concurrency=1 tests/{action-guidance,bridge,control-guide,device-removal-page,device-route-auth,drag-admission-diagnostic,frame-d1-diagnostic,guidance-consistency,home-status,neutral-descriptions,phone-sharing,server-three,service-pairing,click-at-schema}.test.ts",
+    "build": "npm run build",
+    "miniflare": "node --experimental-strip-types scripts/.round2-smoke.mjs (isolated fixture)"
+  },
+  "worker_full": {
+    "tests": 1515,
+    "pass": 1511,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 4,
+    "todo": 0
+  },
+  "package_full": {
+    "tests": 1515,
+    "pass": 1515,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "package_focused": {
+    "tests": 1253,
+    "pass": 1253,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "install_guide": {
+    "command": "python3 -B test_install_guide.py -v InstallGuideTests",
+    "tests": 12,
+    "pass": 12,
+    "fail": 0,
+    "skipped": 0
+  },
+  "skill_text": {
+    "command": "python3 -B test_install_guide.py -v ControlSkillTests",
+    "tests": 2,
+    "pass": 2,
+    "fail": 0,
+    "skipped": 0
+  },
+  "skill_relative_references_resolved": 81,
+  "package_focused_tests_passed": true,
+  "source_type_contract_and_build_checks_passed": true,
+  "package_miniflare_hot_path_outbound_requests": 0,
+  "fresh_account_installation_verified": false,
+  "sql_migrations": 42,
+  "fixture_notes": {
+    "worker_full": "Source-only checkout resolves the bilingual control rule against the pinned skill. Four complete-plugin assertions skip here and run in the package suite.",
+    "package_full": "The isolated package copy aliases plugin to plugins/sayso for legacy test paths. The archive contains only plugins/sayso.",
+    "miniflare": "The isolated fixture checks zero images after cancellation and tests the actual permission-stop endpoint with both MCP request forms."
+  },
+  "phone_stop_model_result": {
+    "worker": {
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "skipped": 0
+    },
+    "package": {
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "admission_regressions": {
+    "replay_after_stop": 5,
+    "additional_denials_two_protocols": 18,
+    "geometry_wait": 1,
+    "ambiguous_write_tools": 2,
+    "reviewed_throw_sites_test": 1,
+    "runtime_invalid_proof_test": 1,
+    "injected_extra_throw_detected": true
+  }
+}

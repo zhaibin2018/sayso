@@ -1,0 +1,14 @@
+[
+  "The accessory executed this action. Its effect on the screen is unconfirmed. Do not repeat the action. Call read_screen to check the current screen before the next step.",
+  "The accessory executed this action. A current after-image is still unavailable. Do not repeat the action. Call read_screen to check the current screen before the next step.",
+  "The accessory acknowledged the original action. Stop here. Do not repeat it or use an earlier screenshot. The current screen or permission to continue could not be verified.",
+  "The action may already have been sent. Do not repeat it. Check the original command with get_mouse_result using command_id 11111111-1111-4111-8111-111111111111.",
+  "The pointer moved. The click was not submitted. Do not repeat the move or click. Check the original move_command_id 22222222-2222-4222-8222-222222222222 and click_command_id 11111111-1111-4111-8111-111111111111 separately with get_mouse_result.",
+  "The click outcome is unknown. Do not click again. Check the original click_command_id 11111111-1111-4111-8111-111111111111 with get_mouse_result.",
+  "The click outcome is unknown. Do not click again. Call get_mouse_result with the original click_at_idempotency_key and device_id.",
+  "The action outcome could not be verified. Do not repeat the action. Stop and tell the user that it may already have occurred.",
+  "Input may be incomplete. Do not repeat it or send Return. Check the original command with get_mouse_result using command_id 11111111-1111-4111-8111-111111111111.",
+  "The accessory executed the System Search shortcut. Text entry is unconfirmed. Do not reopen search, retype the name, or select a result. Check the original text command with get_mouse_result using command_id 11111111-1111-4111-8111-111111111111.",
+  "The accessory executed the System Search shortcut. Text entry did not start. Do not repeat the shortcut. Stop and report the incomplete search.",
+  "The accessory executed the System Search shortcut and typed the name. The results screen is unconfirmed. Do not repeat either step or select a result. Call get_mouse_result once with command_id 11111111-1111-4111-8111-111111111111 and include_after_screen=true."
+]

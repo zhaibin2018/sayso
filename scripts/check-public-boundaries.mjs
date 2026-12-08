@@ -35,13 +35,26 @@ const pinnedLegacy = {
   snapshot: "b7351a4f4a39a0fd1fd9c6f4de0b4cbfbe56041fa3f93552df8a554c1629665e",
   packages: "52b5bacc08b6a4a15f53f67e7f0f83273042e089f309c61b7569dd84f3e6ce81",
 };
+const legacyPackages = new Set([
+  "v0.13.256",
+  "v0.13.256-site244-plugin1.2.49",
+  "v0.13.258-rc.20261121-plugin1.2.50",
+  "v0.13.259-20261121-plugin1.2.51",
+  "v0.13.259-20261121.1-plugin1.2.51",
+  "v0.13.293-20261128-plugin1.2.62",
+  "v0.13.297-20261129-plugin1.2.63",
+  "v0.13.299-20261130-plugin1.2.63",
+  "v0.13.300-20261130-plugin1.2.63",
+  "v0.13.302-20261201-plugin1.2.64",
+  "v0.13.309-20261207-plugin1.2.65",
+]);
 const fingerprints = {snapshot: [], packages: []};
 for (const entry of entries) {
   const version = /^release\/service\/v(\d+)\.(\d+)\.(\d+)(?=[./-]|$)/.exec(entry.name);
   if (version) {
-    const [major, minor, patch] = version.slice(1).map(Number);
+    const label = entry.name.split("/")[2].replace(/\.(?:manifest\.sha256|zip(?:\.sha256)?)$/, "");
     entry.isPackage = true;
-    if (major === 0 && (minor < 13 || (minor === 13 && patch <= 309))) entry.legacy = "packages";
+    if (legacyPackages.has(label)) entry.legacy = "packages";
   }
   if (/^(?:INSTALL\.md$|(?:mcp|plugins)\/)/.test(entry.name)) entry.legacy = "snapshot";
   if (entry.legacy) fingerprints[entry.legacy].push(entry.fingerprint);

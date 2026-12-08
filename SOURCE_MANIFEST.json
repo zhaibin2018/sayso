@@ -1694,8 +1694,8 @@
     },
     {
       "path": "scripts/check-public-boundaries.mjs",
-      "bytes": 5687,
-      "sha256": "109a5c90a6a7039b4ba023f62367aaaa90dd1fad82283641575a1f241a59d6bc"
+      "bytes": 6113,
+      "sha256": "9504d8f3ec40c3eff76b652249ed9ca60f0d10ec73080f5c4bc8309186754454"
     },
     {
       "path": "scripts/generate-source-manifest.mjs",

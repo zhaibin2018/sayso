@@ -22,4 +22,4 @@ Dependency licenses are generated into public/THIRD_PARTY_NOTICES.txt. Original 
 
 The model catalog identifies current Apple phones but does not grant compatibility. See [maintenance policy](docs/MAINTENANCE.md) for the annual September review and signed-release renewal cadence. `npm run check:expiry` checks the local channel; `npm run check:expiry -- --base-url https://zhaibin2018.github.io/sayso/install/` checks the public channel. Signatures expiring within 30 days, expired releases and invalid data produce a failing check. No scheduled reminder or automatic re-signing is configured.
 
-Factory security calibration remains pending: [read-only sampling plan](docs/FACTORY_BASELINE.md). The strict device-security predicate is unchanged; synthetic tests are not factory measurements.
+Factory security calibration remains pending. The strict device-security predicate is unchanged; synthetic tests are not factory measurements.

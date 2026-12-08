@@ -40,7 +40,6 @@ function render() {
   const button = document.querySelector("#install-area button");
   const ready = Boolean(bundle && tool && verificationState === "verified");
   document.getElementById("desktop-install").hidden = !supported;
-  document.getElementById("desktop-examples").hidden = !supported;
   document.getElementById("mobile-install").hidden = supported;
   document.getElementById("handoff").hidden = supported;
   button.hidden = !ready;

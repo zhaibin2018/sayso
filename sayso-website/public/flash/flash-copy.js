@@ -20,18 +20,19 @@ export const flashCopy = {
     intro: "SaySo uses an M5Stack AtomS3 Lite accessory (not the older ATOM Lite) that you buy separately. Follow the three steps below to install SaySo on it. Installation usually takes 1–2 minutes.",
     phoneRequirement:
       "Tapping for you requires an iPhone with USB-C (iPhone 15 or later). ChatGPT can also see your screen on Lightning iPhones.",
-    erase: "Reinstalling clears the accessory’s previous pairing. When installation finishes, pair the accessory with your iPhone again.",
+    erase:
+      "Using the accessory for the first time? Just follow the three steps below. If you installed SaySo on it before, reinstalling clears its pairing, so pair it with your iPhone again afterwards.",
     zoomHint: "Select an image to see it larger.",
     step1: "Prepare a computer and data cable",
     cable:
-      "Open this page in Chrome or Edge on a Windows PC or Mac so the browser can connect to the accessory. Use a cable that can transfer files, since the installer sends the installation file over USB. " +
+      "Open this page in Chrome or Edge on a Windows PC or Mac so the browser can connect to the accessory. Use a cable that can transfer files, since the installer sends the installation file over USB. A charge-only cable won’t work: your computer won’t find the accessory. Don’t connect the accessory yet; you’ll connect it to the computer in step 2. " +
       installHelp.en.waitForInstallation,
     prepareCaption:
-      "Look for the white square AtomS3 Lite with a large button on the front and a small reset button on the side.",
+      "Look for the white square AtomS3 Lite, about 24 mm (1 in) across, with a large button on the front and a small reset button on the side.",
     step2: "Connect to the computer and enter download mode",
     modeConnect: "Connect the accessory to your computer with the data cable.",
     modeHold:
-      "Hold the small side reset button for about 2 seconds until the internal green light comes on, then release to enter download mode.",
+      "Hold the small side reset button (not the large front button) for about 2 seconds until the internal green light comes on, then release to enter download mode.",
     modeReady:
       "When you release, the green light turns off. That’s normal: the accessory is now in download mode. Leave the cable connected so the browser can find the accessory in step 3.",
     modeCaption:
@@ -42,7 +43,7 @@ export const flashCopy = {
     pickerCaption:
       "Example serial port chooser. Port names and numbers vary by computer.",
     portHelp:
-      "Do not choose PCI Serial Port. That’s a built-in port on your computer, not the accessory. Look for USB JTAG/serial debug unit. If it is missing, cancel, try another data cable or USB port, then repeat step 2 to make the accessory appear.",
+      "The list won’t say “SaySo”. Choose the item that appeared when you connected the accessory. On Windows it’s usually USB JTAG/serial debug unit (COM…) or USB Serial Device (COM…); on a Mac it’s usually USB JTAG/serial debug unit or a name with usbmodem. Don’t choose PCI Serial Port, which is a built-in port on your computer. If you don’t see the accessory, cancel, try another data cable or USB port, then repeat step 2.",
     confirmCaption:
       "Installing SaySo erases all data on this accessory. Installation starts when you confirm. Connect the accessory to your iPhone after it finishes.",
     progressCaption:
@@ -56,7 +57,9 @@ export const flashCopy = {
     pairCaption: "The USB‑C connection and the “SaySo accessory found” prompt.",
     help: "Can’t find the accessory, or stuck preparing?",
     slow: installHelp.en.downloadMode,
+    stuck: "If the installation window shows no progress for more than a minute, close it, try another data cable or USB port, then start again from step 2.",
     helpBody: installHelp.en.serialPort,
+    failedInstall: "If installation fails, don’t connect the accessory to your iPhone yet. Keep it connected to the computer, repeat step 2, then click “Start installation” again.",
     official: "M5Stack download mode guide",
     driver: "Computer connection help",
     details: "Version and verification",
@@ -77,7 +80,8 @@ export const flashCopy = {
       "Tap “Copy link to open on a computer”, then open the link in Chrome or Edge on your computer. The installation tool needs a browser that can connect to the accessory by USB.",
     previewNote: "Preview the installation steps below.",
     noScriptInstall: "Open this page in Chrome or Edge on your computer with JavaScript enabled, then click “Start installation”.",
-    mobileInstall: "Open the copied link in Chrome or Edge on your computer, then click “Start installation”.",
+    mobileInstall:
+      "Open the copied link in Chrome or Edge on your computer, click “Start installation”, select the accessory you just connected, then click “Connect”.",
     copyLink: "Copy link to open on a computer",
     copySuccess: "Link copied",
     copyFallback: "Copy this address and open it on your computer.",
@@ -93,16 +97,16 @@ export const flashCopy = {
     intro: "SaySo 用的配件是另外购买的 M5Stack AtomS3 Lite（不是老款 ATOM Lite）。按下面三步给配件装上 SaySo，通常需要 1–2 分钟。",
     phoneRequirement:
       "帮你点需要 USB-C 接口的 iPhone（iPhone 15 及以后机型）。只让 ChatGPT 看屏幕时，Lightning 接口的 iPhone 也可以。",
-    erase: "重新安装会清空配件原来的配对。装好后，请把配件和 iPhone 重新配对。",
+    erase: "第一次使用，直接按下面三步装。以前装过的话，重新安装会清空原来的配对，装好后要把配件和 iPhone 重新配对。",
     zoomHint: "图片看不清时，点图放大。",
     step1: "准备电脑和数据线",
     cable:
-      "用 Windows 或 Mac 电脑上的 Chrome 或 Edge 打开本页，让浏览器能连接配件。准备一根能传文件的数据线，安装工具要通过它传送安装文件。" +
+      "用 Windows 或 Mac 电脑上的 Chrome 或 Edge 打开本页，让浏览器能连接配件。准备一根能传文件的数据线，安装工具要通过它传送安装文件；只能充电的线不行，电脑会找不到配件。配件先别插，第 2 步再接到电脑。" +
       installHelp.zh.waitForInstallation,
-    prepareCaption: "认准白色方形 AtomS3 Lite，正面有大按钮，侧边有小复位键。",
+    prepareCaption: "认准白色方形 AtomS3 Lite，约 2.4 厘米见方，正面有大按钮，侧边有小复位键。",
     step2: "接上电脑，进入下载模式",
     modeConnect: "用数据线把配件接到电脑。",
-    modeHold: "长按侧边小复位键约 2 秒，直到内部绿灯亮起，再松手进入下载模式。",
+    modeHold: "长按侧边小复位键（不是正面大按钮）约 2 秒，直到内部绿灯亮起，再松手进入下载模式。",
     modeReady:
       "松手后绿灯会熄灭，这是正常的，表示已进入下载模式。保持数据线连接，第 3 步浏览器才能找到配件。",
     modeCaption: "按住侧边小复位键时绿灯亮起，松手后熄灭。正面大按钮留到配对时用。",
@@ -111,7 +115,7 @@ export const flashCopy = {
       "点“开始安装”打开端口选择窗口，选中刚接入的配件，再点“连接”，让安装工具访问配件。",
     pickerCaption: "串口选择示意图。名称和端口号因电脑而异。",
     portHelp:
-      "不要选 PCI Serial Port，那是电脑内置的端口，不是配件。请找 USB JTAG/serial debug unit。如果没看到，先取消，换一根数据线或换一个 USB 口，再重做第 2 步，让电脑找到配件。",
+      "列表里不会显示“SaySo”，找刚接入配件后出现的那一项：Windows 上通常叫 USB JTAG/serial debug unit (COM…)，也可能叫 USB 串行设备 (COM…)；Mac 上通常叫 USB JTAG/serial debug unit，或名字里带 usbmodem。不要选 PCI Serial Port，那是电脑内置的端口。如果没看到，先取消，换一根数据线或换一个 USB 口，再重做第 2 步。",
     confirmCaption: "安装 SaySo 会清空此配件的所有数据。确认后开始安装。安装完成后，再把配件接到 iPhone。",
     progressCaption:
       "安装和核对通常需要 1–2 分钟。保持数据线连接和网页打开，让安装能够完成。",
@@ -123,7 +127,9 @@ export const flashCopy = {
     pairCaption: "USB‑C 连接和“发现 SaySo 配件”提示。",
     help: "找不到配件，或一直在准备中？",
     slow: installHelp.zh.downloadMode,
+    stuck: "安装窗口超过 1 分钟没有进展，关闭窗口，换一根数据线或换一个 USB 口，再从第 2 步重来。",
     helpBody: installHelp.zh.serialPort,
+    failedInstall: "安装失败时，先别把配件接到 iPhone。保持接在电脑上，重做第 2 步，再点“开始安装”。",
     official: "M5Stack 官方下载模式说明",
     driver: "电脑连接帮助",
     details: "版本和校验",
@@ -143,7 +149,7 @@ export const flashCopy = {
       "点“复制链接，在电脑上打开”，再在电脑的 Chrome 或 Edge 中打开链接。安装工具需要能通过 USB 连接配件的浏览器。",
     previewNote: "下方是安装步骤预览。",
     noScriptInstall: "请在电脑上的 Chrome 或 Edge 中启用 JavaScript 并打开本页，再点“开始安装”。",
-    mobileInstall: "在电脑上的 Chrome 或 Edge 打开复制的链接，再点“开始安装”。",
+    mobileInstall: "在电脑上的 Chrome 或 Edge 打开复制的链接，点“开始安装”，选中刚接入的配件，再点“连接”。",
     copyLink: "复制链接，在电脑上打开",
     copySuccess: "已复制",
     copyFallback: "请复制这个地址，在电脑上打开。",
@@ -157,8 +163,8 @@ export const flashCopy = {
 
 export const diagramAlts = {
   prepare: [
-    "Computer, data cable and white AtomS3 Lite accessory",
-    "电脑、数据线和白色 AtomS3 Lite 配件",
+    "Computer, data cable and the white AtomS3 Lite accessory at actual size (about 24 mm square), with an enlarged view",
+    "电脑、数据线和白色 AtomS3 Lite 配件（实际约 2.4 厘米见方），旁边是放大图",
   ],
   "download-mode": [
     "Cable connected, small side reset held for two seconds until the green light comes on",

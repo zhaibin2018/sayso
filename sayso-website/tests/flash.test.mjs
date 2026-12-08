@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFile, readdir } from "node:fs/promises";
 import { preparationIsSlow } from "../public/flash/flash-progress.js";
 import { flashCopy, diagramAlts, installHelp } from "../public/flash/flash-copy.js";
@@ -138,6 +139,12 @@ test("flash fallbacks match the bilingual step copy, actions and diagram labels"
     assert.ok(fields.length > 30);
     const text = markup => markup.replace(/<[^>]+>/g, "").replaceAll("&amp;", "&");
     for (const [, , key, value] of fields) assert.equal(text(value), t[key], key);
+    const troubleshooting = html.match(/<details open><summary data-copy="help">[\s\S]*?<\/details>/)?.[0];
+    assert.ok(troubleshooting, `${lang}: troubleshooting is open by default`);
+    assert.deepEqual(
+      [...troubleshooting.matchAll(/data-copy="([^"]+)"/g)].map(([, key]) => key),
+      ["help", "slow", "stuck", "helpBody", "failedInstall", "official", "driver"],
+    );
     assert.ok(t.handoffBody.includes(t.copyLink));
     assert.ok(t.cable.endsWith(installHelp[lang].waitForInstallation));
     assert.equal(dialogCopy[lang].confirmBody, t.confirmCaption);
@@ -161,5 +168,25 @@ test("flash fallbacks match the bilingual step copy, actions and diagram labels"
     assert.equal(html.split("PCI Serial Port").length, 2);
     assert.doesNotMatch(html, /Accessor(y|ies) diagram, not a photo|Diagram based on|非照片|官方结构绘制/i);
     assert.match(html, /<dd id="version">0\.6\.1<\/dd>[\s\S]*?<code id="sha256">[a-f\d]{64}/);
+  }
+});
+
+test("prepare illustrations match the approved T181 source files", async () => {
+  // Keep standalone website checkouts testable when the main design worktree is absent.
+  const designHashes = {
+    en: "9e0eb0ab06c95fb3da3caec04557256f110e410061c8fb2b1345494e402b48b4",
+    zh: "b4c216103b57662fe38c79863a269c966a45c6124e8052b5224a94d12b004e05",
+  };
+  for (const [lang, expectedHash] of Object.entries(designHashes)) {
+    const filename = `prepare-${lang}.svg`;
+    const asset = await readFile(new URL(`../public/flash/images/${filename}`, import.meta.url));
+    const design = await readFile(new URL(`../../../../docs/design/prepare-20261208/${filename}`, import.meta.url))
+      .catch(error => {
+        if (error.code !== "ENOENT") throw error;
+        return null;
+      });
+    if (design) assert.deepEqual(asset, design, filename);
+    const canonical = asset.toString("utf8").replaceAll("\r\n", "\n");
+    assert.equal(createHash("sha256").update(canonical).digest("hex"), expectedHash, filename);
   }
 });

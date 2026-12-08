@@ -3,13 +3,14 @@ import { mkdir } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import test from "node:test";
-import { flashCopy } from "../public/flash/flash-copy.js";
+import { diagramAlts, flashCopy } from "../public/flash/flash-copy.js";
 import { INSTALLER_URL, MD5_URL } from "../public/flash/flash-policy.js";
 
-// node tests/flash-browser.mjs http://127.0.0.1:4327/ [screenshot-directory]
+// node tests/flash-browser.mjs http://127.0.0.1:4327/sayso/ [screenshot-directory] [--pairing-only]
 const base = new URL(process.argv[2]);
 assert.equal(base.origin, `http://127.0.0.1:${base.port}`);
 const output = process.argv[3];
+const pairingOnly = process.argv[4] === "--pairing-only";
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.SAYSO_PLAYWRIGHT || "playwright");
 const installerFixtures = new Map([
@@ -94,6 +95,10 @@ for (const [mode, width, height, serial] of [
           }));
         });
         assert.equal(await page.locator('[data-image="port-picker"]').isVisible(), true);
+        const pairingImage = page.locator('[data-image="pair-iphone"]');
+        assert.equal(await pairingImage.isVisible(), true);
+        assert.equal(await pairingImage.evaluate(img => img.src), new URL(`images/pair-iphone-${lang}.svg`, url).href);
+        assert.equal(await pairingImage.getAttribute("alt"), diagramAlts["pair-iphone"][lang === "en" ? 0 : 1]);
         const screens = page.locator(".screens figure");
         assert.equal(await screens.count(), 3);
         const positions = await screens.evaluateAll(figures => figures.map(figure => {
@@ -117,9 +122,18 @@ for (const [mode, width, height, serial] of [
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
         assert.equal(await page.evaluate(() => window.serialRequests), 0);
         if (output) {
+          const clip = pairingOnly ? await pairingImage.evaluate((img, width) => {
+            const section = img.closest("section");
+            const heading = section.querySelector("h2").getBoundingClientRect();
+            const figure = img.closest("figure").getBoundingClientRect();
+            const top = Math.floor(heading.top + window.scrollY) - 12;
+            const bottom = Math.ceil(figure.bottom + window.scrollY) + 12;
+            return { x: 0, y: top, width, height: bottom - top };
+          }, width) : undefined;
           await page.screenshot({
             path: join(output, `flash-${lang}-${mode}-${width}.png`),
             fullPage: true,
+            clip,
             animations: "disabled",
           });
         }

@@ -1,2 +1,3 @@
 # Versioned release inventories hash exact bytes, including upstream skill files.
 release/service/** -text
+sayso-website/public/flash/images/pair-iphone-*.svg -text

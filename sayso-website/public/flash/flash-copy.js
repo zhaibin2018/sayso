@@ -173,8 +173,8 @@ export const diagramAlts = {
     "串口窗口选中 USB JTAG/serial debug unit 的示例",
   ],
   "pair-iphone": [
-    "USB-C iPhone connected to the accessory, showing the pairing prompt",
-    "USB-C iPhone 连接配件后显示配对提示",
+    "USB-C iPhone connected by cable to the accessory at actual size (about 24 mm square), with an enlarged view; the iPhone shows the pairing prompt",
+    "USB-C iPhone 用数据线接上配件（配件实际约 2.4 厘米见方，旁边是放大图），iPhone 显示配对提示",
   ],
   confirm: ["Installation confirmation dialog", "安装确认弹窗"],
   progress: ["Installation progress dialog", "安装进度弹窗"],

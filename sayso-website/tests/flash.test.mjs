@@ -182,6 +182,7 @@ test("flash fallbacks match the bilingual step copy, actions and diagram labels"
     assert.match(html, /href="\.\.\/#\/start\?section=assistive-touch" data-copy="assistiveNext"/);
     assert.doesNotMatch(html + await read(`images/prepare-${lang}.svg`), /leave unplugged|先别插线|电脑或 iPhone|unplugged from both/i);
     assert.ok(html.includes(`alt="${diagramAlts.prepare[index]}"`));
+    assert.ok(html.includes(`src="images/pair-iphone-${lang}.svg" width="720" height="320" loading="lazy" alt="${diagramAlts["pair-iphone"][index]}"`));
     const content = text(html);
     assert.ok(content.indexOf(t.modeConnect) < content.indexOf(t.modeHold) && content.indexOf(t.modeHold) < content.indexOf(t.modeReady));
     assert.equal(html.split("PCI Serial Port").length, 2);
@@ -207,5 +208,24 @@ test("prepare illustrations match the approved T181 source files", async () => {
     if (design) assert.deepEqual(asset, design, filename);
     const canonical = asset.toString("utf8").replaceAll("\r\n", "\n");
     assert.equal(createHash("sha256").update(canonical).digest("hex"), expectedHash, filename);
+  }
+});
+
+test("pairing illustrations match the approved design byte for byte", async () => {
+  // Check the exact source hashes when the website is checked out on its own.
+  const designHashes = {
+    en: "902ff287c8dde91c076fc74bf8644d93b90d8ccfdf5c851b703eb9d7b1182c6e",
+    zh: "a7fd3f803b57ddeeccfeead81028cc2074b1be44c633ca392e392adde29ee2d7",
+  };
+  for (const [lang, expectedHash] of Object.entries(designHashes)) {
+    const filename = `pair-iphone-${lang}.svg`;
+    const asset = await readFile(new URL(`../public/flash/images/${filename}`, import.meta.url));
+    const design = await readFile(new URL(`../../../../docs/design/pair-iphone-20261208/${filename}`, import.meta.url))
+      .catch(error => {
+        if (error.code !== "ENOENT") throw error;
+        return null;
+      });
+    if (design) assert.deepEqual(asset, design, filename);
+    assert.equal(createHash("sha256").update(asset).digest("hex"), expectedHash, filename);
   }
 });

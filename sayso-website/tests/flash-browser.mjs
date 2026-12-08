@@ -74,6 +74,7 @@ for (const [mode, width, height, serial] of [
         assert.equal((await page.goto(url.href)).status(), 200);
         await page.waitForFunction(() => document.querySelector("#verification").dataset.state === "verified");
         assert.equal(await page.evaluate(() => "serial" in navigator), serial);
+        assert.equal(await page.locator('[data-copy="intro"]').textContent(), flashCopy[lang].intro);
         assert.equal(await page.locator("#desktop-examples").isVisible(), true);
         assert.equal(await page.locator("#install-area button").isVisible(), serial);
         assert.equal(await page.locator("#browser-status").isVisible(), false);

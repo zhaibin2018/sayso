@@ -131,8 +131,13 @@ test("installer has a fixed CDN version and only requests a port from a click ha
 
 test("flash fallbacks match the bilingual step copy, actions and diagram labels", async () => {
   const read = (file) => readFile(new URL(`../public/flash/${file}`, import.meta.url), "utf8");
+  const expectedIntro = {
+    en: "SaySo uses an M5Stack AtomS3 Lite accessory (not the older ATOM Lite) that you buy separately. Follow the three steps below to install the SaySo accessory software on it. Installation usually takes 1–2 minutes.",
+    zh: "SaySo 用的配件是另外购买的 M5Stack AtomS3 Lite（不是老款 ATOM Lite）。按下面三步给配件装上 SaySo 配件软件，通常需要 1–2 分钟。",
+  };
   for (const [index, lang] of ["en", "zh"].entries()) {
     const t = flashCopy[lang];
+    assert.equal(t.intro, expectedIntro[lang]);
     const html = await read(lang === "en" ? "index.html" : "zh.html");
     assert.match(html, /<script type="module" src="flash\.js"><\/script>/);
     const fields = [...html.matchAll(/<([\w-]+)\b[^>]* data-copy="([^"]+)"[^>]*>([\s\S]*?)<\/\1>/g)];

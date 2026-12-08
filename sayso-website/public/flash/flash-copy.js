@@ -17,7 +17,7 @@ export const flashCopy = {
   en: {
     title: "Set up the accessory",
     reload: "Reload the page",
-    intro: "SaySo uses an M5Stack AtomS3 Lite accessory (not the older ATOM Lite) that you buy separately. Follow the three steps below to install SaySo on it. Installation usually takes 1–2 minutes.",
+    intro: "SaySo uses an M5Stack AtomS3 Lite accessory (not the older ATOM Lite) that you buy separately. Follow the three steps below to install the SaySo accessory software on it. Installation usually takes 1–2 minutes.",
     phoneRequirement:
       "Tapping for you requires an iPhone with USB-C (iPhone 15 or later). ChatGPT can also see your screen on Lightning iPhones.",
     erase:
@@ -94,7 +94,7 @@ export const flashCopy = {
   zh: {
     title: "准备配件",
     reload: "重新加载页面",
-    intro: "SaySo 用的配件是另外购买的 M5Stack AtomS3 Lite（不是老款 ATOM Lite）。按下面三步给配件装上 SaySo，通常需要 1–2 分钟。",
+    intro: "SaySo 用的配件是另外购买的 M5Stack AtomS3 Lite（不是老款 ATOM Lite）。按下面三步给配件装上 SaySo 配件软件，通常需要 1–2 分钟。",
     phoneRequirement:
       "帮你点需要 USB-C 接口的 iPhone（iPhone 15 及以后机型）。只让 ChatGPT 看屏幕时，Lightning 接口的 iPhone 也可以。",
     erase: "第一次使用，直接按下面三步装。以前装过的话，重新安装会清空原来的配对，装好后要把配件和 iPhone 重新配对。",

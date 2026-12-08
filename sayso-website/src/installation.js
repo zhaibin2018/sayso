@@ -92,10 +92,10 @@ export const installation = {
     connection: {
       title: "Connect ChatGPT",
       steps: [
-        "On this iPhone, tap “Connect ChatGPT” in SaySo. In ChatGPT, tap the model name, choose **“Work”**, and send the prefilled message. If this is your first connection, wait for ChatGPT to install your private service.",
-        "Open the link in the reply on this iPhone. If prompted, sign in with the account that installed the service. In the browser, tap “Confirm connection on this iPhone”. For an existing installation, tap “Generate connection”. Then tap “Return to SaySo to connect”. You’re finished when SaySo shows “Service connected”.",
+        "On this iPhone, tap “Connect ChatGPT” in SaySo. In ChatGPT, tap the model name, choose **“Work”**, and send the prefilled message. The first time, ChatGPT installs your service, which takes about 5–10 minutes. If it asks whether it may generate an access credential, approve and tap “Send”.",
+        "Open the link in the reply on this iPhone. If you’re asked to open a link, tap “Open” or “Open link”. If prompted, sign in with the account that installed the service. In the browser, tap “Confirm connection on this iPhone”. For an existing installation, tap “Generate connection”. Then tap “Return to SaySo to connect”. You’re finished when SaySo’s home screen shows “SaySo service: Connected”.",
       ],
-      recovery: "If the reply asks you to use a new **“Work”** conversation, return to SaySo, tap “Continue current request”, and send it in that conversation. If the request has expired, tap “Start again”.",
+      recovery: "If the reply asks you to use a new **“Work”** conversation, return to SaySo, tap “Continue current request”, and send it in that conversation. If the request has expired, tap “Start again”. If ChatGPT says the skills still need to be installed, go back to that **“Work”** conversation after connecting and send: Please install the SaySo skills into my SaySo plugin.",
     },
     sharingResult: "ChatGPT answers about the screen you’re on.",
     permissions: {
@@ -139,7 +139,7 @@ export const installation = {
       ],
       [
         "Connect and pair",
-        "If you’re sharing, tap “End sharing” in SaySo first. Then connect the accessory to a compatible iPhone with the USB-C data cable. When “SaySo accessory found” appears, tap “Start pairing”. When the light flashes, press the front button once. This confirms you’re pairing the accessory in your hand. After pairing, tap “Start sharing” again.",
+        "Connect the accessory to a compatible iPhone with the USB-C data cable. You can do this while sharing is on. If iPhone asks to find devices on your local network, tap “Allow”. When “SaySo accessory found” appears, tap “Start pairing”. When the light flashes, press the front button once. This confirms you’re pairing the accessory in your hand.",
         "The accessory shows as connected.",
         5,
       ],
@@ -161,10 +161,10 @@ export const installation = {
     connection: {
       title: "连接 ChatGPT",
       steps: [
-        "在这台 iPhone 的 SaySo App 点“连接 ChatGPT”。在 ChatGPT 点模型名称，选**“工作”**，发送预填消息。首次使用时，等 ChatGPT 装好私人服务。",
-        "在这台 iPhone 上打开回复里的链接。如需登录，请用安装服务的账号登录。在浏览器点“确认连接这台 iPhone”；如果服务以前已经装好，点“生成连接”。再点“回到 SaySo 完成连接”。看到“服务已连接”就完成了。",
+        "在这台 iPhone 的 SaySo App 点“连接 ChatGPT”。在 ChatGPT 点模型名称，选**“工作”**，发送预填消息。第一次会安装服务，约 5–10 分钟。如果 ChatGPT 问能否生成访问凭证，同意后点“发送”。",
+        "在这台 iPhone 上打开回复里的链接。中途问是否打开链接时，点“打开”。如需登录，请用安装服务的账号登录。在浏览器点“确认连接这台 iPhone”；如果服务以前已经装好，点“生成连接”。再点“回到 SaySo 完成连接”。SaySo 首页显示“SaySo 服务：已连接”时就完成了。",
       ],
-      recovery: "如果回复提示需要新的**“工作”**对话，请回 SaySo 点“继续当前请求”，按提示在新对话里发送。请求已过期时，点“重新开始”。",
+      recovery: "如果回复提示需要新的**“工作”**对话，请回 SaySo 点“继续当前请求”，按提示在新对话里发送。请求已过期时，点“重新开始”。如果 ChatGPT 说技能还没装好，连好后回到那个**“工作”**对话发送：请把 SaySo 的技能装进我的 SaySo 插件。",
     },
     sharingResult: "ChatGPT 会回答关于你当前屏幕的问题。",
     permissions: {
@@ -206,7 +206,7 @@ export const installation = {
       ],
       [
         "连接并配对",
-        "如果正在共享，先在 SaySo 点“结束共享”。再把配件用 USB-C 数据线接到兼容的 iPhone。看到“发现 SaySo 配件”后，点“开始配对”，等灯闪烁再按一下配件正面按钮，确认你要配对的是手上的配件。配好后再点“开始共享”。",
+        "把配件用 USB-C 数据线接到兼容的 iPhone。共享中也可以插上配件配对。iPhone 问是否允许查找本地网络设备时，点“允许”。看到“发现 SaySo 配件”后，点“开始配对”，等灯闪烁再按一下配件正面按钮，确认你要配对的是手上的配件。",
         "配件已连接。",
         5,
       ],

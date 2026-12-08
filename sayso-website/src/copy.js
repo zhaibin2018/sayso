@@ -222,6 +222,10 @@ export const copy = {
             {
               "type": "p",
               "text": "**SaySo Pro subscriptions.** Apple handles payments, renewals and refunds through the App Store. SaySo checks your subscription and which features it unlocks on your iPhone using StoreKit. SaySo does not send your transactions, receipts or subscription status to the SaySo service or the developer."
+            },
+            {
+              "type": "p",
+              "text": "SaySo is not directed to children under 13."
             }
           ]
         }
@@ -265,7 +269,7 @@ export const copy = {
               "type": "ul",
               "items": [
                 "Cleanup can be delayed. If cleanup fails, data can remain longer, and there is currently no guaranteed maximum retention time.",
-                "The test version can save extra screen images or action records for diagnostics. The screen cleanup described above excludes these extra copies. We plan to turn off those diagnostic features in the release version.",
+                "Released versions of the SaySo app (including the TestFlight beta) and the SaySo service installed from the standard package do not turn on diagnostic features that save extra screen images or action records. Those features exist only in internal development builds.",
                 "Text you ask it to type: the original text is deleted when that action finishes; if the action never finishes (times out), deletion waits for periodic background cleanup;",
                 "Older versions could save a short message with a screen-viewing request. The request expires after two minutes. Its message becomes eligible for cleanup 24 hours after it expires.",
                 "Service cleanup does not always run on schedule. Some records, including action, pairing and device information, may contain content and have no fixed deletion time.",
@@ -804,6 +808,10 @@ export const copy = {
             {
               "type": "p",
               "text": "**SaySo Pro 订阅。** Apple 通过 App Store 处理付款、续订和退款。SaySo 在 iPhone 上通过 StoreKit 核对订阅和可用的付费功能。SaySo 不会把交易、收据或订阅状态发给 SaySo 服务或开发者。"
+            },
+            {
+              "type": "p",
+              "text": "SaySo 不面向 13 岁以下儿童。"
             }
           ]
         }
@@ -847,7 +855,7 @@ export const copy = {
               "type": "ul",
               "items": [
                 "清理可能延迟。如果清理失败，数据可能留得更久，目前没有保证的最长期限。",
-                "测试版的诊断功能可能额外保存画面或操作记录。前面说的画面清理不包括这些额外副本。正式版计划关闭这些诊断功能。",
+                "SaySo App 的发布版本（包括 TestFlight 公测版）和用标准安装包装好的 SaySo 服务，都不开启会额外保存画面或操作记录的诊断功能。这类功能只在内部开发版本里有。",
                 "你让它输入的文字：这一步完成后就删掉原文；如果这一步一直没完成（超时），要等后台的定期清理才删；",
                 "旧版的看屏幕请求可以附带一段简短留言。请求两分钟后失效，失效满 24 小时后，留言会纳入定期清理。",
                 "服务清理有时会延迟。部分记录（例如操作、配对和设备信息）可能仍有内容，也没有固定的删除时间。",

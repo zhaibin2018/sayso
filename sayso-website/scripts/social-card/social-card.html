@@ -1,0 +1,110 @@
+<!doctype html>
+<!--
+  Source for public/assets/sayso-social.png (1200x630 share preview).
+  Render with: node scripts/render-social-card.mjs
+  Colours follow public/site-chrome.css (dark theme) and the SaySo brand glows.
+  No third-party logos on this card.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>SaySo social card</title>
+    <style>
+      @font-face {
+        font-family: "Inter Variable";
+        font-style: normal;
+        font-weight: 100 900;
+        src: url("../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
+      }
+      :root {
+        --bg: #0c1627;
+        --ink: #f3f5fe;
+        --muted: #cbd5e8;
+        --button-ink: #121a38;
+        --gradient: linear-gradient(105deg, #98adfa, #c1a4f1);
+      }
+      * { box-sizing: border-box; margin: 0; }
+      html, body { width: 1200px; height: 630px; overflow: hidden; }
+      body {
+        background:
+          radial-gradient(620px 460px at 0% 100%, rgba(8, 127, 120, 0.7), transparent 70%),
+          radial-gradient(560px 420px at 42% 118%, rgba(51, 111, 194, 0.45), transparent 70%),
+          radial-gradient(700px 520px at 100% 0%, rgba(118, 80, 214, 0.62), transparent 70%),
+          var(--bg);
+        color: var(--ink);
+        font-family: "Inter Variable", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .card {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        padding: 64px 80px 56px;
+        display: flex;
+        flex-direction: column;
+      }
+      .top { display: flex; align-items: center; justify-content: space-between; }
+      .icon {
+        width: 96px;
+        height: 96px;
+        border-radius: 22px;
+        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+      }
+      .badge {
+        padding: 12px 28px;
+        border-radius: 999px;
+        background: var(--gradient);
+        color: var(--button-ink);
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+      }
+      .copy { margin-top: auto; }
+      h1 {
+        font-size: 100px;
+        font-weight: 800;
+        line-height: 1.05;
+        letter-spacing: -0.025em;
+        white-space: nowrap;
+      }
+      .tagline {
+        display: inline-block;
+        margin-top: 14px;
+        font-size: 58px;
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -0.015em;
+        background: var(--gradient);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .works {
+        margin-top: 18px;
+        font-size: 32px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+      .note {
+        margin-top: 44px;
+        font-size: 24px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="top">
+        <img class="icon" src="../../public/assets/sayso.png" alt="" />
+        <div class="badge">Beta open</div>
+      </div>
+      <div class="copy">
+        <h1>SaySo – Talk &amp; Tap</h1>
+        <p class="tagline">Talk. It taps.</p>
+        <p class="works">Works with ChatGPT Voice in Live mode</p>
+        <p class="note">Independent app. Not affiliated with OpenAI.</p>
+      </div>
+    </main>
+  </body>
+</html>

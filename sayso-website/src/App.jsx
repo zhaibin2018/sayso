@@ -128,7 +128,7 @@ export function App() {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
   useEffect(() => {
-    document.title = `${route === "home" ? (lang === "en" ? "Make your iPhone easier to use" : "让 iPhone 更容易使用") : t[route] || t.notFound} · SaySo`;
+    document.title = route === "home" ? "SaySo – Talk & Tap" : `${t[route] || t.notFound} · SaySo`;
   }, [route, t, lang]);
   const props = { t, lang, config };
   let page;

@@ -1694,8 +1694,8 @@
     },
     {
       "path": "scripts/check-public-boundaries.mjs",
-      "bytes": 6113,
-      "sha256": "9504d8f3ec40c3eff76b652249ed9ca60f0d10ec73080f5c4bc8309186754454"
+      "bytes": 5802,
+      "sha256": "1acbf6da5b1be20c2e555e81cad5d6e5bef5a723e15027bfc2dcca725a418870"
     },
     {
       "path": "scripts/generate-source-manifest.mjs",
@@ -1704,8 +1704,8 @@
     },
     {
       "path": "scripts/verify-release-candidate.py",
-      "bytes": 1041,
-      "sha256": "78aa46d8fb253f8951d039a3fc0fc0a02d45112baf66ef8ba90dd9198e678dc5"
+      "bytes": 4297,
+      "sha256": "335c77bed305c92c55242db925de8d2743eeca7cdd22851c3e50426ba6d2dda1"
     },
     {
       "path": "scripts/verify-source.mjs",
@@ -1714,8 +1714,9 @@
     }
   ],
   "installation_release": {
-    "label": "v0.13.259-20261121.1-plugin1.2.51",
-    "package_commit": "857d23bdbd7ae34a86bcf52a5b31ce1a4dd7c9cd",
-    "manifest_sha256": "440d74589eb238e21f806f02c2918e3790545ecca1a236162c8daabcee8d7e54"
+    "label": "v0.13.310-20261208-plugin1.2.65",
+    "package_commit": "6dd28b0a84a815fa763d6f463dba1d3b4ab497bf",
+    "manifest_sha256": "33bd45ff179d7da452cb5c4da9687eb4ed1d0ba6e60545b5a0f118091d39bc4b",
+    "zip_sha256": "a4334cc27ff69228c464c8f22be36442c1307feb3b8b8d3bf2726f9090db2114"
   }
 }

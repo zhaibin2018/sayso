@@ -11,7 +11,6 @@ import subprocess
 
 WORKER = "f654165f7fae443ce219bfa21e1177913744bb15"
 PLUGIN = "6347afc3535caed18366b343e2919290d96dcfa7"
-VERSION = "0.13.256"
 OMITTED = "tests/fixtures/app-current-action-capabilities.swift.txt"
 
 
@@ -47,10 +46,12 @@ def main():
     parser.add_argument("--plugin", type=Path, required=True)
     parser.add_argument("--worker-ref", default=WORKER)
     parser.add_argument("--plugin-ref", default=PLUGIN)
-    parser.add_argument("--release-label", default="v" + VERSION)
+    parser.add_argument("--release-label", help="Package name under release/service")
     parser.add_argument("--published-plugin", type=Path, help="Exact readback of a published skill release, local-only input")
     parser.add_argument("--output", type=Path, help="Optional fresh local staging directory")
     args = parser.parse_args()
+    if args.output is None and args.release_label is None:
+        parser.error("specify --release-label or --output")
     public = Path(__file__).resolve().parents[1]
     output = args.output.resolve() if args.output else public / "release/service" / args.release_label
     if output.exists():

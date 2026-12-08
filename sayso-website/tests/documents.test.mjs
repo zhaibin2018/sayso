@@ -102,11 +102,11 @@ test("compatible package requires both pinned digests and every ordered migratio
   const { verifiedPackage } = await import("../scripts/service-package.mjs");
   const { createHash } = await import("node:crypto");
   const hash = s => createHash("sha256").update(s).digest("hex");
-  const commit = "a".repeat(40), label = "v0.13.292-test", archivePath = "release/service/"+label+".zip";
+  const commit = "a".repeat(40), label = "v0.13.302-test", archivePath = "release/service/"+label+".zip";
   const skills = Array.from({length:10},(_,i)=>"sayso-test-"+i);
-  const migrations = Array.from({length:39},(_,i)=>({path:"mcp/drizzle/"+String(i).padStart(4,"0")+"_test.sql",sha256:hash("fixture")}));
+  const migrations = Array.from({length:41},(_,i)=>({path:"mcp/drizzle/"+String(i).padStart(4,"0")+"_test.sql",sha256:hash("fixture")}));
   const files = ["INSTALL.md","mcp/worker/index.ts","mcp/lib/share-control.ts","mcp/contracts/current-actions.json",...skills.map(s=>"plugins/sayso/skills/"+s+"/SKILL.md")].map(path=>({path,sha256:hash("fixture")})).concat(migrations).map(f=>({...f,bytes:7}));
-  const manifest={version:"0.13.292",skill_version:"1.2.61",release_label:label,skills,migrations,files};
+  const manifest={version:"0.13.302",skill_version:"1.2.64",release_label:label,skills,migrations,files};
   const {spawnSync}=await import("node:child_process");
   function makeArchive(body) {
     const program=[
@@ -134,32 +134,34 @@ test("compatible package requires both pinned digests and every ordered migratio
   archive = makeArchive("fixture");
   const latestPin = () => ({ ...latest, manifestSha256: hash(JSON.stringify(manifest)), zipSha256: hash(archive) });
   await assert.rejects(verifiedPackage(latestPin(), load), /Incompatible/);
-  migrations.push({path:"mcp/drizzle/0039_test.sql",sha256:hash("fixture")});
-  files.push({...migrations.at(-1),bytes:7});
-  archive = makeArchive("fixture");
-  await assert.rejects(verifiedPackage(latestPin(), load), /Incompatible/);
-  migrations.push({path:"mcp/drizzle/0040_test.sql",sha256:hash("fixture")});
-  files.push({...migrations.at(-1),bytes:7});
-  archive = makeArchive("fixture");
-  await assert.rejects(verifiedPackage(latestPin(), load), /Incompatible/);
   migrations.push({path:"mcp/drizzle/0041_test.sql",sha256:hash("fixture")});
   files.push({...migrations.at(-1),bytes:7});
   archive = makeArchive("fixture");
   assert.equal((await verifiedPackage(latestPin(), load)).pluginVersion, "1.2.65");
-  manifest.skill_version = "1.2.61";
+  const previousLabel = "v0.13.309-test";
+  Object.assign(manifest, { release_label: previousLabel, version: "0.13.309" });
+  archive = makeArchive("fixture");
+  assert.equal((await verifiedPackage({
+    ...latestPin(), label: previousLabel, archivePath: `release/service/${previousLabel}.zip`,
+  }, load)).version, "0.13.309");
+  Object.assign(manifest, { release_label: latestLabel, version: "0.13.310", skill_version: "1.2.64" });
   await assert.rejects(verifiedPackage(latestPin(), load), /Incompatible/);
-  Object.assign(manifest, { release_label: label, version: "0.13.292", skill_version: "1.2.61" });
-  manifest.migrations.splice(38);
+  Object.assign(manifest, { release_label: label, version: "0.13.302", skill_version: "1.2.64" });
+  manifest.migrations.splice(40);
   await assert.rejects(verifiedPackage(pin(),load),/Incompatible/);
+  const archivedLabel = "v0.13.300-test";
+  await assert.rejects(verifiedPackage({
+    ...pin(), label: archivedLabel, archivePath: `release/service/${archivedLabel}.zip`,
+  }, () => assert.fail("Archived versions must be rejected before reading the package")), /Invalid service package pin/);
 });
 
 test("both installation languages retain the raw message and localized technical fields", async () => {
   const {renderInstallDocument}=await import("../scripts/install-document.mjs");
-  const fields={commit:"a".repeat(40),label:"v0.13.293-test",version:"0.13.293",pluginVersion:"1.2.62",guideURL:"https://example.invalid/INSTALL.md",manifestURL:"https://example.invalid/manifest.json",archiveURL:"https://example.invalid/package.zip",manifestSha256:"a".repeat(64),zipSha256:"b".repeat(64)};
+  const fields={commit:"a".repeat(40),label:"v0.13.302-test",version:"0.13.302",pluginVersion:"1.2.64",guideURL:"https://example.invalid/INSTALL.md",manifestURL:"https://example.invalid/manifest.json",archiveURL:"https://example.invalid/package.zip",manifestSha256:"a".repeat(64),zipSha256:"b".repeat(64)};
   const html=renderInstallDocument(fields);
   assert.equal((html.match(/data-copy-message/g)||[]).length,2);
   for(const lang of ["zh","en"]) assert.ok(plain(html).includes(installationMessage[lang]));
-  for(const name of ["公开提交","Public commit","清单 SHA-256","Manifest SHA-256","0.13.293","1.2.62"]) assert.ok(plain(html).includes(name));
+  for(const name of ["公开提交","Public commit","清单 SHA-256","Manifest SHA-256","0.13.302","1.2.64"]) assert.ok(plain(html).includes(name));
   assert.match(html,/<wbr>/);
   const introductions = {
     en: ['Install the SaySo service', 'Start in the SaySo app by tapping “Connect ChatGPT”.', "Don't have the app yet? See ", 'Get started', '.'],

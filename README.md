@@ -12,8 +12,8 @@ SaySo is an independent third-party tool. It works with ChatGPT and is not affil
 
 | Part | Status |
 | --- | --- |
-| SaySo iPhone app | Not yet on the App Store. TestFlight beta sign-up opens soon. |
-| SaySo service for ChatGPT | Available: [installation page](https://zhaibin2018.github.io/sayso/install), currently service `0.13.309` with plugin `1.2.65` |
+| SaySo iPhone app | Not yet on the App Store. The TestFlight beta isn’t open yet. |
+| SaySo service for ChatGPT | Available. Install it from the SaySo app by tapping “Connect ChatGPT”. Currently service `0.13.309` with plugin `1.2.65` ([installation page](https://zhaibin2018.github.io/sayso/install)). |
 | Accessory firmware | USB firmware `0.6.1` on the [accessory setup page](https://zhaibin2018.github.io/sayso/flash/). Final hands-on testing is still in progress; see [FIRMWARE_STATUS.md](FIRMWARE_STATUS.md). |
 
 ## What you’ll need
@@ -29,7 +29,7 @@ Check the [compatibility list](https://zhaibin2018.github.io/sayso/start/en/) to
 
 ## How it works
 
-1. **Install the SaySo app** on your iPhone. It isn’t available yet; the TestFlight beta opens soon.
+1. **Install the SaySo app** on your iPhone. It isn’t available to download yet. The TestFlight beta will open after the next build.
 
    You’ll use two ChatGPT modes: **Work** to install and connect the service, and **Chat** for everyday help. To switch, tap the model name in ChatGPT.
 2. **Connect ChatGPT.** The SaySo service is a private service set up in your own ChatGPT account.
@@ -40,8 +40,8 @@ Check the [compatibility list](https://zhaibin2018.github.io/sayso/start/en/) to
 3. **Start sharing and ask.** In SaySo, tap “Start sharing”. If SaySo asks for consent, review where your screen goes, then tap “Agree and start sharing” if you agree. In the iOS window, check that it shows SaySo and tap “Start Broadcast”. Tap “Open ChatGPT”. In ChatGPT, tap the model name, choose **Chat**, then choose Instant for faster replies, and send the prefilled message. Start Voice, then switch to the app you want help with and ask your question.
 4. **Optional: let ChatGPT tap.**
    - Install the SaySo accessory software (firmware) once: open the [accessory setup page](https://zhaibin2018.github.io/sayso/flash/) in Chrome or Edge on a computer.
-   - Plug it into your iPhone. When “SaySo accessory found” appears, tap “Start pairing”, then press the accessory’s front button once when its light flashes.
-   - Turn on AssistiveTouch. To drag, also turn on “Perform Touch Gestures”.
+   - When installation finishes, unplug the accessory from the computer and plug it into your iPhone. When “SaySo accessory found” appears, tap “Start pairing”, then press the accessory’s front button once when its light flashes.
+   - Turn on AssistiveTouch (Settings → Accessibility → Touch → AssistiveTouch). To drag, also turn on “Perform Touch Gestures”.
    - In SaySo, choose “Allow automatically” or “Ask me each time”. With “Ask me each time”, tap “Allow tapping” in SaySo when you want help.
    - Before SaySo types for you, switch your keyboard to English (ABC).
 
@@ -95,20 +95,22 @@ SaySo 把你的 iPhone 屏幕共享给 ChatGPT，你可以用语音或文字问�
 SaySo 是独立的第三方工具，可以配合 ChatGPT 使用，与 OpenAI 和 M5Stack 没有关联，也未获其认可。
 
 **现状**
-- SaySo App 还没上架 App Store，TestFlight 公测报名即将开放。
-- SaySo 服务已经可以安装，当前是服务 `0.13.309`、插件 `1.2.65`。
+- SaySo App 还没上架 App Store，TestFlight 公测还没开放。
+- SaySo 服务已经可以安装：在 SaySo App 点“连接 ChatGPT”开始。当前是服务 `0.13.309`、插件 `1.2.65`。
 - 配件设置页提供 USB 固件 `0.6.1`，最终实机测试还在进行中。
 
 **需要准备什么**
 - iPhone，iOS 17 或更新。Lightning 和 USB-C 的 iPhone 都可以让 ChatGPT 看屏幕。
-- ChatGPT Plus 或更高套餐。
+- ChatGPT Plus 或更高套餐，用你自己的 ChatGPT App 和账号。工作或学校账号可能要管理员先开通。
 - 要帮你点，还需要：
   - USB-C 接口的 iPhone（iPhone 15 及以后）；
   - M5Stack AtomS3 Lite（C124）和一根能传数据的 USB-C 线；
   - 一台装有 Chrome 或 Edge 的电脑，只用来给配件装一次 SaySo 配件软件（固件）。
 
+哪些 iPhone 机型和 iOS 版本测试过，见[兼容列表](https://zhaibin2018.github.io/sayso/start/)。
+
 **怎么用**
-1. 在 iPhone 上安装 SaySo App。目前还不能下载，TestFlight 公测即将开放。
+1. 在 iPhone 上安装 SaySo App。目前还不能下载，下一个版本完成后开放 TestFlight 公测。
 
    会用到 ChatGPT 的两种模式：**“工作”**用来安装和连接服务，**“聊天”**用来日常提问。在 ChatGPT 点模型名称就能切换。
 2. 连接 ChatGPT：
@@ -119,8 +121,8 @@ SaySo 是独立的第三方工具，可以配合 ChatGPT 使用，与 OpenAI 和
 3. 开始共享并提问：在 SaySo 点“开始共享”。如果 SaySo 询问是否同意，先阅读画面会发到哪里，同意后点“同意并开始共享”。在 iOS 窗口确认显示的是 SaySo，点“开始直播”。点“打开 ChatGPT”，在 ChatGPT 点模型名称，选 **“聊天”**，模型选 Instant（回应更快），发送预填消息，开启语音，再切到你想请它帮忙的 App 提问。
 4. 想让它帮你点（可选）：
    - 用电脑的 Chrome 或 Edge 打开[配件设置页](https://zhaibin2018.github.io/sayso/flash/)，给配件装一次 SaySo 配件软件（固件）；
-   - 把配件插到 iPhone 上，看到“发现 SaySo 配件”后点“开始配对”，等灯闪烁再按一下配件正面按钮；
-   - 打开辅助触控；要拖动，还要打开“执行触控手势”；
+   - 装好后，把配件从电脑上拔下，插到 iPhone 上，看到“发现 SaySo 配件”后点“开始配对”，等灯闪烁再按一下配件正面按钮；
+   - 打开辅助触控（设置 → 辅助功能 → 触控 → 辅助触控）；要拖动，还要打开“执行触控手势”；
    - 在 SaySo 里选“自动允许”或“每次先问我”。选“每次先问我”的话，需要帮你点时在 SaySo 点“允许帮你点”；
    - 让 SaySo 打字前，把键盘切到英文（ABC）。
 

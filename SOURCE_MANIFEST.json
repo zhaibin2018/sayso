@@ -14,8 +14,8 @@
     },
     {
       "path": "FIRMWARE_STATUS.md",
-      "bytes": 3018,
-      "sha256": "9d74a8e76640654fb4a6076056a298734fa1b3e88ad2c1835ddddf323aa7ef8a"
+      "bytes": 393,
+      "sha256": "9378089382af74a12d76c3aeb5ddf8be027398ee27ab90e639143ff5a1b662bc"
     },
     {
       "path": "INSTALL.md",
@@ -1694,8 +1694,8 @@
     },
     {
       "path": "scripts/check-public-boundaries.mjs",
-      "bytes": 2081,
-      "sha256": "ec35f0827c08e958289b3926a64e242cf424f63c1769fb358c56f04f71fb5aad"
+      "bytes": 5687,
+      "sha256": "109a5c90a6a7039b4ba023f62367aaaa90dd1fad82283641575a1f241a59d6bc"
     },
     {
       "path": "scripts/generate-source-manifest.mjs",

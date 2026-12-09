@@ -1,0 +1,140 @@
+{
+  "date": "2026-12-10",
+  "runtime": "0.13.313",
+  "skill_version": "1.2.67",
+  "worker_commit": "3621b82abf75dd0b78595745e286c65516335606",
+  "plugin_commit": "363266ae68eb1c4a6c32fdea339b74515f57e62e",
+  "install_guide_draft_commit": "39a9b37183ba6d4e2c89ef4caa833c7ed29dfcde",
+  "toolchain": {
+    "os": "Windows",
+    "node": "26.13.1",
+    "npm": "11.20.0",
+    "python": "3.13.17",
+    "npm_offline": true
+  },
+  "commands": {
+    "install": "npm run install:ci",
+    "budget": "npm run source:check",
+    "contracts": "npm run contracts:check",
+    "types": "npm run typecheck",
+    "build": "npm run build",
+    "full": "npm test",
+    "hot": "node --experimental-strip-types scripts/test-hot-path-production.mjs",
+    "hot-overload": "SAYSO_TEST_TELEMETRY_OVERLOAD=1 node --experimental-strip-types scripts/test-hot-path-production.mjs",
+    "confirmation": "node --experimental-strip-types scripts/test-install-confirmation-production.mjs",
+    "install_guide": "python -B test_install_guide.py -v",
+    "python_discovery": "python -B -m unittest discover -v"
+  },
+  "exit_codes": {
+    "source": {
+      "install": 0,
+      "budget": 0,
+      "contracts": 0,
+      "types": 0,
+      "build": 0,
+      "hot": 0,
+      "hot-overload": 0,
+      "confirmation": 0,
+      "full": 0
+    },
+    "package": {
+      "install": 0,
+      "budget": 0,
+      "contracts": 0,
+      "types": 0,
+      "build": 0,
+      "hot": 0,
+      "hot-overload": 0,
+      "confirmation": 0,
+      "full": 0
+    }
+  },
+  "worker_full": {
+    "tests": 1591,
+    "pass": 1591,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "package_full": {
+    "tests": 1591,
+    "pass": 1591,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "package_full_initial_attempt": {
+    "exit_code": 1,
+    "counts": {
+      "tests": 1591,
+      "pass": 1590,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "failure": "Repeated read used three snapshots where the timing test expected two. The stale frame remained rejected.",
+    "unchanged_targeted_retry": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "exit_code": 0
+    }
+  },
+  "install_guide": {
+    "tests": 26,
+    "pass": 26,
+    "fail": 0,
+    "skipped": 0
+  },
+  "python_discovery": {
+    "tests": 26,
+    "pass": 26,
+    "fail": 0,
+    "skipped": 0
+  },
+  "skill_relative_references_resolved": 81,
+  "production_hot_path_smoke": {
+    "source": {
+      "normal": {
+        "exit_code": 0,
+        "outbound_requests": 0
+      },
+      "telemetry_overload": {
+        "exit_code": 0,
+        "outbound_requests": 0
+      }
+    },
+    "package": {
+      "normal": {
+        "exit_code": 0,
+        "outbound_requests": 0
+      },
+      "telemetry_overload": {
+        "exit_code": 0,
+        "outbound_requests": 0
+      }
+    }
+  },
+  "sql_migrations": 45,
+  "local_d1_migration": {
+    "from": "0042",
+    "to": "0044",
+    "fresh_migration_count": 45,
+    "fresh_and_upgrade_schema_match": true,
+    "upgrade_preserved_active_session_and_legacy_refresh": true,
+    "verified_each_migration_ddl_rollback_and_retry": true,
+    "reopen_timestamp_and_generation_scoped_refresh_invalidation": true
+  },
+  "fixture_notes": {
+    "source": "The isolated Worker snapshot uses the pinned historical sibling skill and firmware fixtures for cross-repository assertions.",
+    "package": "The isolated package test copy uses a sibling plugin alias for the packaged 1.2.67 skills and the committed synthetic firmware-info fixtures."
+  },
+  "fresh_account_installation_verified": false,
+  "production_update_verified": false
+}

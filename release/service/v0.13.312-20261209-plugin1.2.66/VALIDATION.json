@@ -1,0 +1,131 @@
+{
+  "date": "2026-12-09",
+  "runtime": "0.13.312",
+  "skill_version": "1.2.66",
+  "worker_commit": "982643c5fb68c60054bc1404424e682502c13f53",
+  "plugin_commit": "cb5ddc10d538e760663532f5cc682fd047ae70bb",
+  "toolchain": {
+    "os": "Windows",
+    "node": "26.13.1",
+    "npm": "11.20.0",
+    "python": "3.14.3",
+    "npm_offline": true
+  },
+  "exit_codes": {
+    "source": {
+      "install": 0,
+      "budget": 0,
+      "contracts": 0,
+      "types": 0,
+      "full": 0,
+      "build": 0,
+      "confirmation-smoke": 0
+    },
+    "package": {
+      "install": 0,
+      "budget": 0,
+      "contracts": 0,
+      "types": 0,
+      "full": 0,
+      "build": 0,
+      "confirmation-smoke": 0,
+      "focused": 0,
+      "migration_upgrade_and_rollback": 0
+    }
+  },
+  "commands": {
+    "install": "npm run install:ci",
+    "source_budget": "npm run source:check",
+    "contracts": "npm run contracts:check",
+    "types": "npm run typecheck",
+    "full": "npm test",
+    "focused": "node --experimental-strip-types --test --test-timeout=60000 --test-concurrency=2 tests/action-guidance.test.ts tests/bridge.test.ts tests/control-guide.test.ts tests/device-removal-page.test.ts tests/device-route-auth.test.ts tests/drag-admission-diagnostic.test.ts tests/frame-d1-diagnostic.test.ts tests/guidance-consistency.test.ts tests/home-status.test.ts tests/neutral-descriptions.test.ts tests/phone-sharing.test.ts tests/server-three.test.ts tests/service-pairing.test.ts tests/click-at-schema.test.ts tests/heartbeat-lease-workerd.test.ts",
+    "build": "npm run build",
+    "production_smoke": "node --experimental-strip-types scripts/test-hot-path-production.mjs",
+    "install_confirmation_smoke": "node --experimental-strip-types scripts/test-install-confirmation-production.mjs",
+    "install_guide": "python -B test_install_guide.py -v InstallGuideTests",
+    "skill_text": "python -B test_install_guide.py -v ControlSkillTests"
+  },
+  "worker_full": {
+    "tests": 1530,
+    "pass": 1530,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "package_full": {
+    "tests": 1530,
+    "pass": 1530,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "package_focused": {
+    "tests": 1268,
+    "pass": 1268,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "install_guide": {
+    "tests": 12,
+    "pass": 12,
+    "fail": 0,
+    "skipped": 0
+  },
+  "skill_text": {
+    "tests": 2,
+    "pass": 2,
+    "fail": 0,
+    "skipped": 0
+  },
+  "skill_relative_references_resolved": 81,
+  "production_hot_path_smoke": {
+    "source": {
+      "original_assertion": {
+        "exit_code": 1,
+        "line": 162,
+        "expected_images": 1,
+        "actual_images": 0,
+        "remaining_assertions_run": false
+      },
+      "isolated_zero_image_assertion": {
+        "exit_code": 0,
+        "outbound_requests": 0,
+        "phone_stop_cases_passed": 10
+      }
+    },
+    "package": {
+      "original_assertion": {
+        "exit_code": 1,
+        "line": 162,
+        "expected_images": 1,
+        "actual_images": 0,
+        "remaining_assertions_run": false
+      },
+      "isolated_zero_image_assertion": {
+        "exit_code": 0,
+        "outbound_requests": 0,
+        "phone_stop_cases_passed": 10
+      }
+    }
+  },
+  "sql_migrations": 43,
+  "local_d1_migration": {
+    "from": "0041",
+    "to": "0042",
+    "active_database_regression_passed": true,
+    "trigger_readback_after_retry_passed": true,
+    "injected_schema_collision_batch_rolled_back": true
+  },
+  "fixture_notes": {
+    "worker_full": "The isolated checkout uses the existing historical sibling plugin and pinned native information fixtures for cross-repository checks.",
+    "package_full": "The isolated package maps the legacy plugin path to plugins/sayso and uses the packaged synthetic native information fixture.",
+    "production_smoke": "The shipped script expects one image following cancellation. A separate test copy checks zero images, verifies the runtime version and exercises the phone permission stop against the built Worker."
+  },
+  "fresh_account_installation_verified": false,
+  "production_update_verified": false
+}

@@ -1,0 +1,137 @@
+{
+  "date": "2026-12-10",
+  "skill_version": "1.2.67",
+  "install_guide_draft_commit": "39a9b37183ba6d4e2c89ef4caa833c7ed29dfcde",
+  "commands": {
+    "install": "npm run install:ci",
+    "budget": "npm run source:check",
+    "contracts": "npm run contracts:check",
+    "types": "npm run typecheck",
+    "build": "npm run build",
+    "full": "npm test",
+    "hot": "node --experimental-strip-types scripts/test-hot-path-production.mjs",
+    "hot-overload": "SAYSO_TEST_TELEMETRY_OVERLOAD=1 node --experimental-strip-types scripts/test-hot-path-production.mjs",
+    "confirmation": "node --experimental-strip-types scripts/test-install-confirmation-production.mjs",
+    "install_guide": "python -B test_install_guide.py -v",
+    "python_discovery": "python -B -m unittest discover -v"
+  },
+  "runtime": "0.13.314",
+  "worker_commit": "de98ce31bae829fe6b3fe8a39a138261401c7337",
+  "plugin_commit": "363266ae68eb1c4a6c32fdea339b74515f57e62e",
+  "release_label": "v0.13.314-20261211-plugin1.2.67",
+  "base_release": {
+    "release_label": "v0.13.313-20261211-plugin1.2.67",
+    "public_commit": "3a714f23b16285c9d8f1c46a13d0d0b6b0885046",
+    "manifest_sha256": "f812e6aeafd7c18f7bbabf6a242c30238fb0621ee01f22a7946037ff46d69d68"
+  },
+  "toolchain": {
+    "os": "Windows",
+    "node": "26.13.1",
+    "npm": "11.20.0",
+    "python": "3.13.17",
+    "npm_offline": true
+  },
+  "exit_codes": {
+    "source": {
+      "install": 0,
+      "budget": 0,
+      "contracts": 0,
+      "types": 0,
+      "build": 0,
+      "hot": 0,
+      "hot-overload": 0,
+      "confirmation": 0,
+      "full": 0
+    },
+    "package": {
+      "install": 0,
+      "budget": 0,
+      "contracts": 0,
+      "types": 0,
+      "build": 0,
+      "hot": 0,
+      "hot-overload": 0,
+      "confirmation": 0,
+      "full": 0
+    }
+  },
+  "worker_full": {
+    "tests": 1599,
+    "pass": 1599,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "package_full": {
+    "tests": 1599,
+    "pass": 1599,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "install_guide": {
+    "tests": 31,
+    "pass": 31,
+    "fail": 0,
+    "skipped": 0
+  },
+  "python_discovery": {
+    "tests": 31,
+    "pass": 31,
+    "fail": 0,
+    "skipped": 0
+  },
+  "skill_relative_references_resolved": 81,
+  "production_hot_path_smoke": {
+    "source": {
+      "normal": {
+        "exit_code": 0,
+        "outbound_requests": 0
+      },
+      "telemetry_overload": {
+        "exit_code": 0,
+        "outbound_requests": 0
+      }
+    },
+    "package": {
+      "normal": {
+        "exit_code": 0,
+        "outbound_requests": 0
+      },
+      "telemetry_overload": {
+        "exit_code": 0,
+        "outbound_requests": 0
+      }
+    }
+  },
+  "local_d1_long_press": {
+    "catalogue_checks": [
+      "no device",
+      "revoked",
+      "unplugged",
+      "unsupported firmware",
+      "unsupported App",
+      "ready"
+    ],
+    "denials": [
+      "START_MOUSE_SHARING",
+      "DRAG_NOT_READY"
+    ],
+    "new_commands_for_denials": 0,
+    "confirmed_hid_receipts_for_denials": 0,
+    "ready_checks": [
+      "baseline payload bytes",
+      "confirmed HID receipt",
+      "after-image",
+      "replay",
+      "queued Stop",
+      "in-flight Stop",
+      "SaySo foreground denial"
+    ]
+  },
+  "sql_migrations": 45,
+  "fresh_account_installation_verified": false,
+  "production_update_verified": false
+}

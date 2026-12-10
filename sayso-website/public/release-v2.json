@@ -1,0 +1,22 @@
+{
+  "format": 2,
+  "service": { "recommended": "0.13.314", "required": null },
+  "firmware": { "recommended": null, "flash_url": "https://zhaibin2018.github.io/sayso/flash/" },
+  "app": {
+    "latest": "1.0.1",
+    "minimum": null,
+    "notes": {
+      "zh-Hans": "测试：这是一条测试用的更新简介，正式版本不会出现。",
+      "en": "Test: this is a sample update note. It won’t appear in the release."
+    }
+  },
+  "announcement": {
+    "id": "test-20261210",
+    "level": "info",
+    "text": {
+      "zh-Hans": "测试公告：SaySo 正在做上线前测试。",
+      "en": "Test notice: SaySo is running pre-launch tests."
+    },
+    "until": "2026-12-12T00:00:00Z"
+  }
+}

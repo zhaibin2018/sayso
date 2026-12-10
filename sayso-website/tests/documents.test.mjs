@@ -54,6 +54,31 @@ test("both readable policy/support locales retain all approved paragraphs and FA
     }
   }
 });
+test("both readable terms locales include nine sections, the effective date and local navigation", async () => {
+  const config = normalizeConfig(JSON.parse(await read("public/site-config.json")));
+  for (const lang of ["zh", "en"]) {
+    const en = lang === "en";
+    const prefix = en ? "../../" : "../";
+    const suffix = en ? "en/" : "";
+    const html = await read(`public/terms/${suffix}index.html`);
+    const privacy = await read(`public/privacy/${suffix}index.html`);
+    const content = plain(html);
+    const terms = copy[lang].termsDocument;
+    assert.ok(html.includes(`<html lang="${en ? "en" : "zh-CN"}">`));
+    assert.ok(html.includes(`src="${prefix}document-language.js"`));
+    assert.ok(html.includes(`href="${en ? "../" : "./en/"}" data-language="${en ? "zh" : "en"}"`));
+    assert.ok(html.includes(`href="${prefix}#/terms"`));
+    assert.ok(content.includes(en ? "Effective date: December 12, 2026" : "生效日期：2026 年 12 月 12 日"));
+    assert.ok(content.includes(config.publisherName));
+    assert.ok(html.includes(`href="mailto:${config.supportEmail}"`));
+    assert.deepEqual([...html.matchAll(/<section id="section-(\d+)">/g)].map(match => Number(match[1])),
+      [1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    for (const value of strings(terms.sections(config.supportEmail))) assert.ok(content.includes(value), value);
+    assert.match(html, /href="https:\/\/www\.apple\.com\/legal\/internet-services\/itunes\/dev\/stdeula\/"[^>]*target="_blank" rel="noopener noreferrer"/);
+    const footer = `href="${prefix}privacy/${suffix}">${copy[lang].privacy}</a><a href="${prefix}terms/${suffix}">${copy[lang].terms}</a>`;
+    assert.ok(html.includes(footer) && privacy.includes(footer));
+  }
+});
 test("short link keeps a single immutable release pointer and shares only the language preference", async () => {
   const html = await read("public/install/index.html");
   assert.doesNotMatch(html, /\bonclick\s*=/i);

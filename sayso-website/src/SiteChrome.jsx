@@ -145,18 +145,21 @@ export function SiteHeader({
 
 export function SiteFooter({ lang, base = "", repositoryUrl, staticDocument = false }) {
   const t = copy[lang];
+  const footerLinks = ["requirements", "buy", "privacy", "support", "licenses"];
+  // Keep the generated firmware pages on their existing footer.
+  if (!staticDocument) footerLinks.splice(3, 0, "terms");
   return (
     <footer className="site-footer shell" data-footer-locale={staticDocument ? lang : undefined}>
       <div className="footer-row">
         <nav aria-label={lang === "en" ? "Footer navigation" : "页脚导航"}>
-          {["requirements", "buy", "privacy", "support", "licenses"].map(key => (
+          {footerLinks.map(key => (
             <a key={key} href={`${base}#/${key}`}>{t[key]}</a>
           ))}
           <a href={repositoryUrl || `${base}#/guides`}
             target={repositoryUrl ? "_blank" : undefined}
             rel={repositoryUrl ? "noopener noreferrer" : undefined}>GitHub</a>
         </nav>
-        <p>{prose(t.disclaimer)}</p>
+        <p>{prose(staticDocument ? t.flashDisclaimer : t.disclaimer)}</p>
       </div>
     </footer>
   );

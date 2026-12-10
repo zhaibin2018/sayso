@@ -155,6 +155,9 @@ export function App() {
     case "privacy":
       page = <Privacy {...props} />;
       break;
+    case "terms":
+      page = <Terms {...props} />;
+      break;
     case "support":
       page = <Support {...props} />;
       break;
@@ -740,11 +743,11 @@ function DocumentBody({ body, privacyUrl, sectionHref }) {
     </>
   );
 }
-function DocumentSections({ sections, sectionHref }) {
+function DocumentSections({ sections, sectionHref, numbered = Boolean(sectionHref) }) {
   return (
     <div className="document-sections">
       {sections.map(([title, body], index) => (
-        <section key={title} id={sectionHref ? `section-${index + 1}` : undefined}>
+        <section key={title} id={numbered ? `section-${index + 1}` : undefined}>
           <h2>{prose(title)}</h2>
           <DocumentBody body={body} sectionHref={sectionHref} />
         </section>
@@ -902,7 +905,7 @@ function Buy({ t }) {
         <Warning aria-hidden />
         <strong>{t.buyModel}</strong>
       </p>
-      <p>{prose(t.buySub)}</p>
+      <p className="buy-description">{prose(t.buySub)}</p>
       {groups.map(({ title, items }) => (
         <Fragment key={title}>
           <h2>{title}</h2>
@@ -911,7 +914,6 @@ function Buy({ t }) {
               <a key={url} href={url} {...external}>
                 <span>
                   <strong>{name}</strong>
-                  <small>AtomS3 Lite · C124</small>
                   <small>{description}</small>
                 </span>
                 <span>
@@ -931,6 +933,17 @@ function Buy({ t }) {
     </div>
   );
 }
+function PublisherInfo({ t, config }) {
+  return (
+    <p className="publisher-info">
+      {prose(t.publisherLabel + t.publisherType + (config.publisherName || t.publisherPending))}
+      {config.supportEmail && <>
+        {prose(t.publisherContact)}<wbr />
+        <a className="contact-email" href={`mailto:${config.supportEmail}`}>{config.supportEmail}</a>
+      </>}
+    </p>
+  );
+}
 export function Privacy({ t, config, staticDocument = false }) {
   const sectionHref = section => staticDocument ? `#${section}` : `#/privacy?section=${section}`;
   return (
@@ -946,13 +959,7 @@ export function Privacy({ t, config, staticDocument = false }) {
           <span>{prose(t.draft)}</span>
         </p>
       )}
-      <p className="publisher-info">
-        {prose(t.publisherLabel + t.publisherType + (config.publisherName || t.publisherPending))}
-        {config.supportEmail && <>
-          {prose(t.publisherContact)}<wbr />
-          <a className="contact-email" href={`mailto:${config.supportEmail}`}>{config.supportEmail}</a>
-        </>}
-      </p>
+      <PublisherInfo t={t} config={config} />
       <p className="lead">{prose(t.privacyIntro)}</p>
       <DocumentSections sections={t.privacySections} sectionHref={sectionHref} />
       <section className="document-sections">
@@ -961,6 +968,25 @@ export function Privacy({ t, config, staticDocument = false }) {
           <li><Link arrow={false} to="https://openai.com/policies/privacy-policy/">{t.openaiPrivacy}</Link></li>
           <li><Link arrow={false} to="https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt">{t.openaiDataControls}</Link></li>
           <li><Link arrow={false} to="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">{t.githubPagesData}</Link></li>
+        </ul>
+      </section>
+      <Link to="support">{t.support}</Link>
+    </div>
+  );
+}
+export function Terms({ t, config }) {
+  const terms = t.termsDocument;
+  return (
+    <div className="document">
+      <PageHeading eyebrow={t.terms} title={terms.title} subtitle={terms.effectiveDate} />
+      <PublisherInfo t={t} config={config} />
+      <p className="lead">{prose(terms.intro)}</p>
+      <DocumentSections sections={terms.sections(config.supportEmail || "")} numbered />
+      <section className="document-sections">
+        <h2>{prose(terms.resources)}</h2>
+        <ul>
+          <li><Link arrow={false} to="privacy">{t.privacyTitle}</Link></li>
+          <li><Link arrow={false} to="https://openai.com/policies/terms-of-use/">{terms.openaiTerms}</Link></li>
         </ul>
       </section>
       <Link to="support">{t.support}</Link>

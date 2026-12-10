@@ -24,7 +24,7 @@ const server = await createServer({
   appType: "custom",
 });
 try {
-  const { Privacy, Start, Support } = await server.ssrLoadModule("/src/App.jsx");
+  const { Privacy, Start, Support, Terms } = await server.ssrLoadModule("/src/App.jsx");
   const { SiteHeader, SiteFooter, NotFound } = await server.ssrLoadModule("/src/SiteChrome.jsx");
   const { copy } = await server.ssrLoadModule("/src/copy.js");
   const rawConfig = JSON.parse(await readFile(path.join(root, "public/site-config.json"), "utf8"));
@@ -68,7 +68,7 @@ try {
       .replace(/(<code id="sha256">)[^<]*/, (_, open) => open + escape(flashRelease.sha256));
     await writeFile(location, updated);
   }
-  for (const [route, Component] of [["start", Start], ["support", Support], ["privacy", Privacy]]) {
+  for (const [route, Component] of [["start", Start], ["support", Support], ["privacy", Privacy], ["terms", Terms]]) {
     for (const lang of ["zh", "en"]) {
       const prefix = lang === "en" ? "../../" : "../";
       const languageLink = lang === "en" ? "../" : "./en/";
@@ -81,7 +81,7 @@ try {
       const accessoryScript = route === "start"
         ? `<script type="module" src="${prefix}accessory-setup-copy.js"></script>`
         : "";
-      const html = `<!doctype html><html lang="${lang === "zh" ? "zh-CN" : "en"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${t[route]} · SaySo</title><link rel="stylesheet" href="${prefix}site-chrome.css"><link rel="stylesheet" href="${prefix}document.css"><script type="module" src="${prefix}document-language.js"></script>${accessoryScript}</head><body class="${route}-document" data-document-locale="${lang}"><header><a href="${home}"><img src="${prefix}assets/sayso-88.png" width="36" height="36" alt=""> SaySo</a><nav><a href="${languageLink}" data-language="${lang === "zh" ? "en" : "zh"}" lang="${lang === "zh" ? "en" : "zh"}">${lang === "zh" ? "English" : "中文"}</a><a href="${prefix}#/${route}">${lang === "zh" ? "交互版" : "Interactive page"}</a></nav></header><main>${body}</main><footer><a href="${prefix}support/${localePath}">${t.support}</a><a href="${prefix}privacy/${localePath}">${t.privacy}</a><a href="${prefix}start/${localePath}">${t.start}</a></footer></body></html>\n`;
+      const html = `<!doctype html><html lang="${lang === "zh" ? "zh-CN" : "en"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${t[route]} · SaySo</title><link rel="stylesheet" href="${prefix}site-chrome.css"><link rel="stylesheet" href="${prefix}document.css"><script type="module" src="${prefix}document-language.js"></script>${accessoryScript}</head><body class="${route}-document" data-document-locale="${lang}"><header><a href="${home}"><img src="${prefix}assets/sayso-88.png" width="36" height="36" alt=""> SaySo</a><nav><a href="${languageLink}" data-language="${lang === "zh" ? "en" : "zh"}" lang="${lang === "zh" ? "en" : "zh"}">${lang === "zh" ? "English" : "中文"}</a><a href="${prefix}#/${route}">${lang === "zh" ? "交互版" : "Interactive page"}</a></nav></header><main>${body}</main><footer><a href="${prefix}support/${localePath}">${t.support}</a><a href="${prefix}privacy/${localePath}">${t.privacy}</a><a href="${prefix}terms/${localePath}">${t.terms}</a><a href="${prefix}start/${localePath}">${t.start}</a></footer></body></html>\n`;
       const dir = path.join(root, "public", route, lang === "en" ? "en" : "");
       await mkdir(dir, { recursive: true });
       await writeFile(path.join(dir, "index.html"), html);

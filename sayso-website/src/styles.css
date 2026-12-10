@@ -475,6 +475,7 @@ small {
   margin-top: 16px;
 }
 .buy-document .page-heading { margin-bottom: 20px; }
+.buy-description { margin-bottom: 28px; }
 .publisher-info { font-size: 16px; margin-block: 24px 18px; }
 .start-grid {
   display: grid;

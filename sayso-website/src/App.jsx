@@ -17,6 +17,7 @@ import {
   HandTap,
   Info,
   DownloadSimple,
+  Warning,
 } from "@phosphor-icons/react";
 import { copy } from "./copy";
 import { SiteHeader, SiteFooter, NotFound } from "./SiteChrome.jsx";
@@ -854,33 +855,74 @@ export function Firmware({ t, config }) {
   );
 }
 function Buy({ t }) {
+  const groups = [
+    {
+      title: t.buyGroupOfficial,
+      items: [
+        [
+          t.officialShop,
+          t.officialShopDesc,
+          "https://shop.m5stack.com/products/atoms3-lite-esp32s3-dev-kit",
+        ],
+      ],
+    },
+    {
+      title: t.buyGroupUS,
+      items: [
+        [t.amazonUS, t.amazonUSDesc, "https://www.amazon.com/dp/B0D6S1LD1G"],
+      ],
+    },
+    {
+      title: t.buyGroupSG,
+      items: [
+        [
+          t.amicus,
+          t.amicusDesc,
+          "https://amicus.com.sg/products/atoms3-lite-esp32s3-dev-kit/",
+        ],
+        [t.amazonSG, t.amazonSGDesc, "https://www.amazon.sg/dp/B0D6S1LD1G"],
+      ],
+    },
+    {
+      title: t.buyGroupAll,
+      items: [
+        [
+          t.digikey,
+          t.digikeyDesc,
+          "https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/C124/18070571",
+        ],
+      ],
+    },
+  ];
+
   return (
     <div className="document buy-document">
       <PageHeading eyebrow={t.buy} title={t.buyTitle} subtitle={t.buyIntro} />
+      <p className="notice">
+        <Warning aria-hidden />
+        <strong>{t.buyModel}</strong>
+      </p>
       <p>{prose(t.buySub)}</p>
-      <div className="vendor-list">
-        {[
-          [
-            t.officialShop,
-            "https://shop.m5stack.com/products/atoms3-lite-esp32s3-dev-kit",
-          ],
-          [
-            t.digikey,
-            "https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/C124/18070571",
-          ],
-        ].map(([name, url]) => (
-          <a key={url} href={url} {...external}>
-            <span>
-              <strong>{name}</strong>
-              <small>AtomS3 Lite · C124</small>
-            </span>
-            <span>
-              <span>{prose(t.vendor)}</span>
-              <ArrowUpRight />
-            </span>
-          </a>
-        ))}
-      </div>
+      {groups.map(({ title, items }) => (
+        <Fragment key={title}>
+          <h2>{title}</h2>
+          <div className="vendor-list">
+            {items.map(([name, description, url]) => (
+              <a key={url} href={url} {...external}>
+                <span>
+                  <strong>{name}</strong>
+                  <small>AtomS3 Lite · C124</small>
+                  <small>{description}</small>
+                </span>
+                <span>
+                  <span>{prose(t.vendor)}</span>
+                  <ArrowUpRight aria-hidden />
+                </span>
+              </a>
+            ))}
+          </div>
+        </Fragment>
+      ))}
       <p>{prose(t.buyNote)}</p>
       <div className="link-row">
         <Link to="requirements">{t.viewCompat}</Link>

@@ -1,0 +1,121 @@
+{
+  "image_only": {
+    "image_handoff": {
+      "device_id": "string",
+      "image_height": "number",
+      "image_width": "number",
+      "orientation_epoch": "number",
+      "source_frame_id": "string"
+    }
+  },
+  "full": {
+    "d1_jpeg_chars": "number",
+    "device_name": "string",
+    "image_blocks": "number",
+    "image_handoff": {
+      "device_id": "string",
+      "image_height": "number",
+      "image_width": "number",
+      "orientation_epoch": "number",
+      "source_frame_id": "string"
+    },
+    "image_ref": "string",
+    "interaction_policy_version": "string",
+    "mcp_request_id": "string",
+    "metadata": {
+      "age_ms": "number",
+      "bridge_session_id": "string",
+      "broadcast_id": "string",
+      "capture_clock_verified": "boolean",
+      "capture_lower_phone_mono_ms": "number",
+      "capture_lower_server_utc_ms": "number",
+      "control_epoch_at_read": "number",
+      "device_id": "string",
+      "frame_id": "string",
+      "frame_seq": "number",
+      "height": "number",
+      "lease_epoch": "number",
+      "native_height_px": "number",
+      "native_width_px": "number",
+      "orientation": "string",
+      "orientation_epoch": "number",
+      "phone_clock": "string",
+      "source_seq": "null",
+      "stale": "boolean",
+      "width": "number",
+      "worker_id": "string",
+      "worker_id_at_read": "string"
+    },
+    "pixel_source": "string",
+    "pre_age_server_ms_lower": "number",
+    "private_pixel_probe_ms": "number",
+    "recovery": {
+      "budget_exhausted": "boolean",
+      "failure": "null",
+      "lookups": "number",
+      "retry_count": "number",
+      "retry_trigger": "null",
+      "retry_wait_ms": "number",
+      "termination": "string",
+      "timeout_ms": "number",
+      "wait_elapsed_ms": "number"
+    },
+    "runtime_version": "string",
+    "state": "string",
+    "trace": {
+      "native_transport": {
+        "d1_calls": "number",
+        "d1_sum_ms": "number",
+        "handler_elapsed_ms_at_result": "number",
+        "request_id": "string",
+        "timing_point": "string"
+      }
+    }
+  },
+  "compact_v1": {
+    "device_name": "string",
+    "image_blocks": "number",
+    "image_handoff": {
+      "device_id": "string",
+      "image_height": "number",
+      "image_width": "number",
+      "orientation_epoch": "number",
+      "source_frame_id": "string"
+    },
+    "image_ref": "string",
+    "interaction_policy_version": "string",
+    "mcp_request_id": "string",
+    "metadata": {
+      "age_ms": "number",
+      "bridge_session_id": "string",
+      "broadcast_id": "string",
+      "capture_clock_verified": "boolean",
+      "capture_lower_phone_mono_ms": "number",
+      "capture_lower_server_utc_ms": "number",
+      "control_epoch_at_read": "number",
+      "device_id": "string",
+      "frame_id": "string",
+      "frame_seq": "number",
+      "height": "number",
+      "lease_epoch": "number",
+      "native_height_px": "number",
+      "native_width_px": "number",
+      "orientation": "string",
+      "orientation_epoch": "number",
+      "phone_clock": "string",
+      "source_seq": "null",
+      "stale": "boolean",
+      "width": "number",
+      "worker_id": "string",
+      "worker_id_at_read": "string"
+    },
+    "recovery": {
+      "budget_exhausted": "boolean",
+      "failure": "null",
+      "termination": "string"
+    },
+    "result_projection": "string",
+    "runtime_version": "string",
+    "state": "string"
+  }
+}

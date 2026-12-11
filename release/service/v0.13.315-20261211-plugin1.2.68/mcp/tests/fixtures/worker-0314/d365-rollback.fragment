@@ -1,0 +1,22 @@
+
+// Append to the pinned 0.13.314 bridge.test.ts in an isolated git archive.
+// D365_MIGRATIONS points at the final 315 SQL inventory.
+test("D365 rollback reads a delivered 314 proof after migrations 0045 through 0048", async () => {
+  const f = await staticInputFixture();
+  const db = f.l.db.raw;
+  const table = "sb_released_system_search_field_proofs";
+  assert.equal(db.prepare("SELECT name FROM pragma_table_info(?) WHERE name='published'").get(table), undefined);
+  const directory = process.env.D365_MIGRATIONS!;
+  const migrations = readdirSync(directory).filter(name => /^004[5-8]_.*\.sql$/.test(name)).sort();
+  assert.equal(migrations.length, 4);
+  for (const migration of migrations) db.exec(readFileSync(directory + "/" + migration, "utf8"));
+  const row = db.prepare("SELECT proof, published FROM " + table + " WHERE frame_id=? AND command_id='visual_read'")
+    .get(f.r.metadata.frame_id);
+  assert.equal(row?.published, 0);
+  assert.equal(row?.proof, f.q.source_point_proof);
+  const resolved = await f.l.service.resolveVisualReadPointProof(alice, f.r.actor.id, f.r.metadata.frame_id);
+  assert.equal(resolved.proof?.frame, f.r.metadata.frame_id);
+  const input: Record<string, unknown> = f.args("click_at");
+  delete input.source_point_proof;
+  assert.equal((await liveMcp(f.l.service, "click_at", input)).result.isError, false);
+});

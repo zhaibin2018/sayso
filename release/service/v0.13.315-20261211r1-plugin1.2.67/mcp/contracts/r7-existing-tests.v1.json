@@ -1,0 +1,155 @@
+{
+  "worker": [
+    {
+      "ids": [
+        "RD07",
+        "IN02"
+      ],
+      "file": "tests/bridge.test.ts",
+      "pattern": "static input: execution SQL fits the actual offline D1 parser",
+      "coverage": "five admission kinds through Worker MCP, with real D1 parsing"
+    },
+    {
+      "ids": [
+        "RD12",
+        "IN01"
+      ],
+      "file": "tests/bridge.test.ts",
+      "pattern": "R3/R5 static source requires one continuous run",
+      "coverage": "accepted A-B-A between the released source and claim"
+    },
+    {
+      "ids": [
+        "RD10",
+        "AU01"
+      ],
+      "file": "tests/bridge.test.ts",
+      "pattern": "static image release accepts a newly heartbeat-proven",
+      "coverage": "same-pixels successor and read-only authority"
+    },
+    {
+      "ids": [
+        "IN03"
+      ],
+      "file": "tests/bridge.test.ts",
+      "pattern": "a reviewed click after-image supplies the exact next point|a verified text after-image supplies",
+      "coverage": "one transition using real after-image evidence"
+    },
+    {
+      "ids": [
+        "IN04"
+      ],
+      "file": "tests/bridge.test.ts",
+      "pattern": "no-change warning images never issue a reference",
+      "coverage": "warning cannot generate a point reference, proof or command"
+    },
+    {
+      "ids": [
+        "IN06",
+        "IN07"
+      ],
+      "file": "tests/bridge.test.ts",
+      "pattern": "paired phone point duplicate result is idempotent|the 5s after-image deadline returns the original receipt",
+      "coverage": "same result and no replay after receipt"
+    },
+    {
+      "ids": [
+        "IN09"
+      ],
+      "file": "tests/server-three.test.ts",
+      "pattern": "accepts ack\\+301|search input binds accepted capture",
+      "coverage": "strict +299/+300/+301 evidence and age cap"
+    },
+    {
+      "ids": [
+        "IN10"
+      ],
+      "file": "tests/server-three.test.ts",
+      "pattern": "search failures, missing after-image, unknown and Stop never type|Stop closes the persistent parent",
+      "coverage": "interruption and absent evidence prevent typing"
+    },
+    {
+      "ids": [
+        "AU06"
+      ],
+      "file": "tests/bridge.test.ts",
+      "pattern": "replacing the accessory during a lease pause",
+      "coverage": "new boot invalidates old authority"
+    },
+    {
+      "ids": [
+        "AU09"
+      ],
+      "file": "tests/bridge.test.ts",
+      "pattern": "S6 stop without selection|S6 selected, ended, absent and foreign",
+      "coverage": "real unselected and foreign-device Stop branches"
+    },
+    {
+      "ids": [
+        "SV05"
+      ],
+      "file": "tests/bridge.test.ts",
+      "pattern": "high-volume retention prunes use time ranges",
+      "coverage": "exact retention cutoffs with a large local database"
+    },
+    {
+      "ids": [
+        "OB01",
+        "OB02",
+        "OB03"
+      ],
+      "file": "tests/server-three.test.ts",
+      "pattern": "records the final guard.s zero-image result|debug report includes observed gaps",
+      "coverage": "complete call output and privacy projection"
+    }
+  ],
+  "app": [
+    {
+      "ids": [
+        "PH01",
+        "PH02",
+        "PH05",
+        "PH06",
+        "PH07",
+        "GE01",
+        "AU02"
+      ],
+      "suite": "SourceFreshnessTests",
+      "coverage": "per-call callback ledger and actual socket write fence"
+    },
+    {
+      "ids": [
+        "PH03",
+        "PH04",
+        "RD08"
+      ],
+      "suite": "CaptureHandshakeTests",
+      "coverage": "heartbeat policy, static timer, explicit and implicit handshake"
+    },
+    {
+      "ids": [
+        "PH08",
+        "PH09",
+        "VS04",
+        "VS06",
+        "RD18"
+      ],
+      "suite": "FreshnessContractTests",
+      "coverage": "generated constants and recorded wire replay"
+    },
+    {
+      "ids": [
+        "PH05"
+      ],
+      "suite": "PacedWheelActionTests",
+      "coverage": "segment and partial-receipt accounting"
+    },
+    {
+      "ids": [
+        "OB04"
+      ],
+      "suite": "SourceBindingClaimTests",
+      "coverage": "claim outcome and diagnostic codes"
+    }
+  ]
+}

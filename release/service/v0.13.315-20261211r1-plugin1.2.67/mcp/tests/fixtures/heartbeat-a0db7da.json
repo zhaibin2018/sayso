@@ -1,0 +1,49 @@
+{
+  "cold": {
+    "capture_visibility_ack": {
+      "generation": "GENERATION",
+      "visibility": "waiting",
+      "heartbeat_seq": 1
+    },
+    "cancel_command_ids": [],
+    "cancel_receipt_ids": [],
+    "idle_timeout_seconds": 900,
+    "last_tool_at": "LAST_TOOL_AT",
+    "idle_timeout": false,
+    "directive": "all_release",
+    "expires_in_ms": 10000,
+    "execution_remaining_ms": 0,
+    "control_epoch": 0,
+    "share_allowed": false,
+    "intent_seq": 0,
+    "mouse_stop_requested": false,
+    "grant_remaining_ms": 0,
+    "local_lease_max_ms": 0,
+    "screen_only": true,
+    "server_time": "SERVER_TIME"
+  },
+  "hot": {
+    "capture_visibility_ack": {
+      "generation": "GENERATION",
+      "visibility": "waiting",
+      "heartbeat_seq": 2
+    },
+    "cancel_command_ids": [],
+    "cancel_receipt_ids": [],
+    "idle_timeout_seconds": 900,
+    "last_tool_at": "LAST_TOOL_AT",
+    "idle_timeout": false,
+    "directive": "all_release",
+    "expires_in_ms": 10000,
+    "control_protocol": "share.v1",
+    "execution_remaining_ms": 0,
+    "control_epoch": 0,
+    "share_allowed": false,
+    "intent_seq": 0,
+    "mouse_stop_requested": false,
+    "grant_remaining_ms": 0,
+    "local_lease_max_ms": 0,
+    "screen_only": true,
+    "server_time": "SERVER_TIME"
+  }
+}

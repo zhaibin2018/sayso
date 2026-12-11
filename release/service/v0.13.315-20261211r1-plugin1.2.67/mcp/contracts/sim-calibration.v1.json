@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "source": {
+    "d1": "READ_PIPELINE_REVIEW_OPUS_20261210.md ?2 and DATA_5G_20261209.md, D-only upload durations are an RTT proxy",
+    "uplink": "READ_PIPELINE_REVIEW_OPUS_20261210.md, 5G p50 522 ms / p90 770 ms",
+    "heartbeat": "READ_STABILITY_DESIGN_20261211.md R5.5, 280?450 ms typical; 1000?1600 ms outliers",
+    "frames": "READ_PIPELINE_REVIEW_OPUS_20261210.md, 5G median 1300 ms / p90 2000?2600 ms"
+  },
+  "profiles": {
+    "d1": {
+      "snapshot_ms": [
+        404,
+        841
+      ],
+      "p50_ms": 410,
+      "p95_ms": 634
+    },
+    "upload_5g_ms": [
+      522,
+      770
+    ],
+    "heartbeat_rtt_ms": [
+      280,
+      450,
+      1000,
+      1600
+    ],
+    "frame_interval_5g_ms": [
+      1300,
+      2000,
+      2600
+    ]
+  },
+  "fixtures": {
+    "tests/fixtures/sim-A.jpg": "df9d75c929bf179fb6bcf26efab988290291d374c4813decca1a5f4cc4748547",
+    "tests/fixtures/sim-B.jpg": "3b9d02d3002ddc5a1634eda0edcd58f833a1bb6cf1bb1a5380072a1d59b0d1ad",
+    "tests/fixtures/sim-C.jpg": "13cefc63fb009f9f08c8ac2f69bc0d1b6500be17ad0aec067527d7c4a09957f7",
+    "tests/fixtures/d1-upload-duration-ms.json": "a9873eb213888f25c131d00e81a98857fca44d4eb001a5de8818a76eea317c8f"
+  }
+}

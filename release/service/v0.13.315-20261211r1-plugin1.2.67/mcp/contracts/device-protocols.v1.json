@@ -1,0 +1,7 @@
+{
+  "v": 1,
+  "source_binding": "v1",
+  "read_refresh_upload": "upload.v1",
+  "capture_visibility_ack": "v1",
+  "freshness_contract": 1
+}

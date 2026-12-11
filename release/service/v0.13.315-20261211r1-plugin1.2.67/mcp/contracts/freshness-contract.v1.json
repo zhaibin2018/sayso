@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "staticChannelLivenessMS": 5000,
+  "leaseRenewalMaxMS": 6000,
+  "liveFrameAgeMS": 2000,
+  "uploadFreshnessMS": 1500,
+  "staticCallbackIdleMinMS": 1000,
+  "readTotalBudgetMS": 3000,
+  "readFindBudgetMS": 2200,
+  "readReleaseFloorMS": 350
+}

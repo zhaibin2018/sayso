@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-11",
+  "runtime": "0.13.315",
+  "skill_version": "1.2.67",
+  "release_label": "v0.13.315-20261211r1-plugin1.2.67",
+  "worker_commit": "e1fcd875d05f089b69a54bcf896f935098b0f72a",
+  "plugin_commit": "363266ae68eb1c4a6c32fdea339b74515f57e62e",
+  "base_release": {
+    "release_label": "v0.13.314-20261211-plugin1.2.67",
+    "public_commit": "fb5ff7a44f351d7e2da4fc7c922e41d9330b72b0",
+    "manifest_sha256": "49e4046e916c84195c645da947b6263188b41896beda7a6317cbf3cad8717bfe"
+  },
+  "commands": {
+    "install_guide": "python -B test_install_guide.py -v",
+    "python_discovery": "python -B -m unittest discover -v",
+    "package_verify": "python -B verify.py ."
+  },
+  "install_guide": {
+    "tests": 33,
+    "pass": 33,
+    "fail": 0
+  },
+  "python_discovery": {
+    "tests": 33,
+    "pass": 33,
+    "fail": 0
+  },
+  "skill_relative_references_resolved": 81,
+  "sql_migrations": 48,
+  "local_sqlite_full_chain_verified": true,
+  "fresh_account_installation_verified": false,
+  "production_update_verified": false
+}

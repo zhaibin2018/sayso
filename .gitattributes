@@ -1,3 +1,17 @@
 # Versioned release inventories hash exact bytes, including upstream skill files.
 release/service/** -text
 sayso-website/public/flash/images/pair-iphone-*.svg -text
+sayso-website/public/flash/vendor/*.js -text
+
+# Source inventory hashes LF bytes across platforms.
+/CONTRIBUTING.md text eol=lf
+/FIRMWARE_STATUS.md text eol=lf
+/INSTALL.md text eol=lf
+/LICENSE.md text eol=lf
+/LICENSE_DETAILS.md text eol=lf
+/THIRD_PARTY.md text eol=lf
+/TRADEMARK.md text eol=lf
+/scripts/check-public-boundaries.mjs text eol=lf
+/scripts/generate-source-manifest.mjs text eol=lf
+/scripts/verify-source.mjs text eol=lf
+/plugins/sayso/** text eol=lf

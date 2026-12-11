@@ -44,12 +44,12 @@ test("Home, Start, Requirements and accessory setup render the shared localized 
         assert.ok(homeFees.includes(`<p>${escape(paragraph)}</p>`));
       assert.ok(start.includes(escape(requirements[lang].fees)));
       for (const html of [home, start]) {
-        assert.match(html, lang === "en" ? /SaySo’s free plan includes 10/ : /SaySo 免费版每月包含 10 次/);
+        assert.match(html, lang === "en" ? /SaySo’s free plan includes 10/ : /免费版每月还包含 10 次/);
         assert.match(html, lang === "en" ? /“Subscription plans” under SaySo Pro/ : /在 SaySo Pro 下点“订阅方案”/);
       }
       const requirementsPage = render(Requirements);
       assert.ok(requirementsPage.includes(`<p class="requirements-keyboard">${copy[lang].requirementsKeyboard}</p></section>`));
-      assert.ok(!requirementsPage.includes(copy[lang].keyboardNote));
+      assert.ok(requirementsPage.includes(copy[lang].keyboardNote));
       assert.ok(!requirementsPage.includes(copy[lang].controlCompatibility));
       assert.equal(requirementsPage.split(copy[lang].usbRequirement).length, 2);
       for (const row of requirementRows(lang)) for (const value of row)

@@ -2,21 +2,31 @@ import {
   verifyBundle,
   canInstall,
   INSTALLER_URL,
-  MD5_URL,
+  INSTALLER_INTEGRITY,
 } from "./flash-policy.js";
 
 export async function loadTool() {
-  const [tool, md5] = await Promise.all([
-    import(INSTALLER_URL),
-    import(MD5_URL),
-  ]);
-  if (!tool.ESPLoader || !tool.Transport || !md5.default?.ArrayBuffer?.hash)
-    throw Error("toolFailed");
-  // Check the lazily loaded ESP32-S3 stub before the user can select a device.
-  const stub = await tool.getStubJsonByChipName("ESP32-S3");
-  if (!stub?.decodedText?.length || !stub?.decodedData?.length)
-    throw Error("toolFailed");
-  return { ...tool, md5: md5.default };
+  const response = await fetch(new URL(INSTALLER_URL, import.meta.url), {
+    mode: "same-origin",
+    redirect: "error",
+    integrity: INSTALLER_INTEGRITY,
+  });
+  if (!response.ok) throw Error("toolFailed");
+
+  // Execute the verified bytes. The bundle includes every dependency and stub.
+  const source = new Blob([await response.arrayBuffer()], { type: "text/javascript" });
+  const url = URL.createObjectURL(source);
+  try {
+    const tool = await import(url);
+    if (!tool.ESPLoader || !tool.Transport || !tool.md5?.ArrayBuffer?.hash)
+      throw Error("toolFailed");
+    const stub = await tool.getStubJsonByChipName("ESP32-S3");
+    if (!stub?.decodedText?.length || !stub?.decodedData?.length)
+      throw Error("toolFailed");
+    return tool;
+  } finally {
+    URL.revokeObjectURL(url);
+  }
 }
 function assertSecurity(info) {
   // Same fail-closed predicates as the independent signed installer's serial adapter.

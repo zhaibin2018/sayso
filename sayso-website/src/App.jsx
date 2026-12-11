@@ -256,10 +256,10 @@ function Download({ t, config }) {
     </div>
   );
 }
-function AccessorySetupLink({ lang, prefix, className = "document-link", children }) {
+function AccessorySetupLink({ lang, prefix, className = "document-link", arrow = false, children }) {
   const setup = accessorySetup[lang];
   const href = prefix ? prefix + setup.path : asset(setup.path);
-  return <a className={className} href={href}><span>{prose(children ?? setup.open)}</span></a>;
+  return <a className={className} href={href}><span className={arrow ? "link-label" : undefined}>{prose(children ?? setup.open)}</span>{arrow && <ArrowRight aria-hidden />}</a>;
 }
 
 function AccessorySetupCopy({ setup, staticDocument }) {
@@ -297,7 +297,7 @@ export function Home({ t, lang, config }) {
         <div className="hero-requirements">
           <p>{prose(t.hardware)}</p>
           <Link to="requirements">{t.checkAll}</Link>
-          <p><AccessorySetupLink lang={lang} className="text-link" /></p>
+          <p><AccessorySetupLink lang={lang} className="text-link" arrow /></p>
         </div>
       </section>
       <section className="demo-section" aria-labelledby="demo-title">
@@ -467,7 +467,7 @@ function PortraitVideo({ scene, video, t, lang }) {
                 <blockquote>{prose(`“${t.sceneExamples[scene][0]}”`)}</blockquote>
                 {t.sceneExamples[scene].slice(1).map(line => <p key={line}>{prose(line)}</p>)}
                 <small>{prose(t.scenePending)}</small>
-                {["food", "subscription"].includes(scene) && <small className="scene-final-tap">{prose(t.sceneFinalTap)}</small>}
+                {["food", "message"].includes(scene) && <small className="scene-final-tap">{prose(t.sceneFinalTap)}</small>}
               </>
             )}
           </div>
@@ -527,6 +527,7 @@ export function Start({ t, lang, config, documentPrefix }) {
   const supportDirectory = lang === "zh" ? "support/" : "support/en/";
   const resource = path => documentPrefix ? documentPrefix + path : asset(path);
   const support = faq => <a href={resource(`${supportDirectory}#faq-${faq}`)}>{prose(labels.help)}</a>;
+  const flashHelp = <a href={resource(`${setup.path}#trouble-installing`)}>{prose(labels.help)}</a>;
   useEffect(() => {
     const focusAssistiveTouch = () => {
       if (location.hash !== "#/start?section=assistive-touch") return;
@@ -564,14 +565,14 @@ export function Start({ t, lang, config, documentPrefix }) {
               <p>{prose(serviceDefinition[lang])}</p>
               <p>{prose(labels.workChat)} <Link to={switchingGuide} arrow={false}>{labels.switchLabel}</Link></p>
             </div>
-            {support(5)}
+            {support("connect")}
           </li>
           <li>
             <h3>{prose(sharing.title)}</h3>
-            <ol className="setup-actions" type="a">{sharing.steps.map(step => <li key={step}>{prose(step)}</li>)}</ol>
+            <ol className="setup-actions" type="a">{sharing.steps.map(step => <li key={step}><p>{prose(step)}</p></li>)}</ol>
             <p>{prose(sharingInstructions[lang].accessoryPrompt)}</p>
             <p className="small-note">{prose(labels.sharingResult)}</p>
-            {support(6)}
+            {support("see-screen")}
           </li>
         </ol>
         {config.appStoreUrl && <a className="button-primary" href={config.appStoreUrl} {...external}>{t.download}</a>}
@@ -593,7 +594,7 @@ export function Start({ t, lang, config, documentPrefix }) {
                 <AccessorySetupCopy setup={setup} staticDocument={Boolean(documentPrefix)} />
               </>}
               <p className="small-note">{prose(expected)}</p>
-              {support(faq)}
+              {faq === "flash" ? flashHelp : support(faq)}
             </li>;
           })}
           <li id="assistive-touch" tabIndex={-1}>
@@ -601,15 +602,16 @@ export function Start({ t, lang, config, documentPrefix }) {
             <p>{prose(assistiveTouch.summary)}</p>
             <details className="setup-detail">
               <summary>{prose(assistiveTouch.details)}</summary>
-              <ol className="setup-actions" type="a">{assistiveTouch.steps.map(step => <li key={step}>{prose(step)}</li>)}</ol>
+              <ol className="setup-actions" type="a">{assistiveTouch.steps.map(step => <li key={step}><p>{prose(step)}</p></li>)}</ol>
               <p>{prose(assistiveTouch.confirm)}</p>
             </details>
-            {support(7)}
+            {support("tapping")}
           </li>
         </ol>
         <details className="setup-detail tapping-permissions">
           <summary>{prose(permissions.title)}</summary>
           <p>{prose(permissions.body)}</p>
+          <p>{prose(permissions.injection)}</p>
           <p className="small-note">{prose(t.finalTapNote)}</p>
         </details>
         <section className="tapping-options" aria-labelledby="tapping-options-title">
@@ -659,7 +661,7 @@ function RequirementList({ rows, group, lang, documentPrefix }) {
   return rows.map((row, i) => {
     const Icon = requirementIcons[group][i];
     return <Requirement key={row[0]} row={row} Icon={Icon}>
-      {Icon === Laptop && <AccessorySetupLink lang={lang} prefix={documentPrefix} />}
+      {Icon === Laptop && <AccessorySetupLink lang={lang} prefix={documentPrefix} className="text-link" arrow />}
     </Requirement>;
   });
 }
@@ -717,7 +719,7 @@ function DocumentText({ text, sectionHref }) {
     return prose(part);
   });
 }
-function DocumentBody({ body, privacyUrl, sectionHref }) {
+function DocumentBody({ body, privacyUrl, sectionHref, flashHref }) {
   if (body?.blocks) return body.blocks.map((block, i) => {
     if (block.type === "privacy-reference") return (
       <p key={i}>{block.parts.map((part, index) => typeof part === "string"
@@ -727,7 +729,9 @@ function DocumentBody({ body, privacyUrl, sectionHref }) {
         </a>)}</p>
     );
     if (block.type === "p") return <p key={i}>{block.link
-      ? <>{prose(block.link.before)}<Link to={block.link.route} arrow={false}>{block.link.label}</Link>{prose(block.link.after)}</>
+      ? <>{prose(block.link.before)}{block.link.flashHash && flashHref
+        ? <a className="text-link" href={flashHref(block.link.flashHash)}><span className="link-label">{prose(block.link.label)}</span></a>
+        : <Link to={block.link.route} arrow={false}>{block.link.label}</Link>}{prose(block.link.after)}</>
       : <DocumentText text={block.text} />}</p>;
     const Tag = block.type === "ol" ? "ol" : "ul";
     return <Tag key={i}>{block.items.map(item => <li key={item}><DocumentText text={item} sectionHref={sectionHref} /></li>)}</Tag>;
@@ -765,6 +769,7 @@ function Repository({ config, t }) {
     </p>
   );
 }
+const guideOrder = ["bus", "food", "message", "subscription", "setting"];
 export function Guides({ t, config, lang }) {
   return (
     <div className="document">
@@ -776,11 +781,11 @@ export function Guides({ t, config, lang }) {
       <DocumentSections sections={t.guideSections} />
       <section className="document-sections guide-examples">
         <h2>{prose(t.trySaying)}</h2>
-        {sceneIds.map((scene, index) => {
+        {guideOrder.map((scene) => {
           const [title, ...examples] = t.guideExamples[scene];
           return (
             <section key={scene}>
-              <h3>{prose(title)} <small>{prose(t.scenes[index][1])}</small></h3>
+              <h3>{prose(title)} <small>{prose(t.scenes[scene === "setting" ? sceneIds.indexOf("setting") : sceneIds.indexOf("food")][1])}</small></h3>
               <ul>
                 {examples.map((example) => <li key={example}>{prose(`“${example}”`)}</li>)}
               </ul>
@@ -831,7 +836,6 @@ export function Firmware({ t, config }) {
   return (
     <div className="document">
       <PageHeading
-        eyebrow={t.firmware}
         title={t.firmwareTitle}
         subtitle={t.firmwareSub}
       />
@@ -908,7 +912,7 @@ function Buy({ t }) {
       <p className="buy-description">{prose(t.buySub)}</p>
       {groups.map(({ title, items }) => (
         <Fragment key={title}>
-          <h2>{title}</h2>
+          <h2>{prose(title)}</h2>
           <div className="vendor-list">
             {items.map(([name, description, url]) => (
               <a key={url} href={url} {...external}>
@@ -1004,10 +1008,10 @@ export function Support({ t, lang, config, staticDocument = false, documentPrefi
         subtitle={t.supportSub}
       />
       <div className="faq-list">
-        {t.supportItems.map(([q, a], i) => (
-          <details key={q} id={`faq-${i}`} open={staticDocument || undefined}>
+        {t.supportItems.map(([q, a, id]) => (
+          <details key={q} id={`faq-${id}`} open={staticDocument || undefined}>
             <summary>{prose(q)}</summary>
-            {a ? <DocumentBody body={a} privacyUrl={privacyUrl} /> : config.testFlightUrl
+            {a ? <DocumentBody body={a} privacyUrl={privacyUrl} flashHref={hash => (documentPrefix ? documentPrefix + accessorySetup[lang].path : asset(accessorySetup[lang].path)) + "#" + hash} /> : config.testFlightUrl
               ? <p><Link to={config.testFlightUrl} data-beta-link="support">{t.betaJoin}</Link></p>
               : <p>{prose(t.supportBetaPending)}</p>}
           </details>
@@ -1032,23 +1036,13 @@ export function Licenses({ t, config }) {
         title={t.licensesTitle}
         subtitle={t.licensesIntro}
       />
-      <p>{prose(t.licensesSub)}</p>
       <p className="lead">{prose(t.licensesBody)}</p>
       <p>{prose(t.publisherLabel)}{config.publisherName}</p>
       <p>
-        <a
-          href="https://github.com/zhaibin2018/sayso/blob/main/LICENSE.md"
-          {...external}
-        >
-          {prose("FSL-1.1-ALv2")}
-        </a>{" "}
-        ·{" "}
-        <a
-          href="https://github.com/zhaibin2018/sayso/blob/main/TRADEMARK.md"
-          {...external}
-        >
-          {prose(t.trademarkNotice)}
-        </a>
+        <Link to="https://github.com/zhaibin2018/sayso/blob/main/LICENSE.md">FSL-1.1-ALv2</Link>
+      </p>
+      <p>
+        <Link to="https://github.com/zhaibin2018/sayso/blob/main/TRADEMARK.md">{t.trademarkNotice}</Link>
       </p>
       <Repository t={t} config={config} />
       <section className="document-sections">

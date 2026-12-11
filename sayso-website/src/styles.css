@@ -762,6 +762,8 @@ small {
 .vendor-list > a > span:last-child {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
   gap: 8px;
   color: var(--accent);
   font-size: 16px;
@@ -1428,9 +1430,11 @@ small {
 .setup-detail[open] summary { margin-bottom: 10px; }
 #assistive-touch { scroll-margin-top: 5rem; }
 .tapping-permissions, .tapping-options { max-width: 800px; }
+.tapping-permissions p + p { margin-top: 14px; }
 .tapping-options { margin-top: 24px; }
 .tapping-options dt { font-weight: 650; }
-.tapping-options dd { margin: 4px 0 12px; }
+.tapping-options dd { margin: 4px 0 14px; line-height: 1.55; }
+.tapping-options dt { line-height: 1.55; }
 .home-sharing p + p,
 .document-sections section > p + p { margin-top: 14px; }
 

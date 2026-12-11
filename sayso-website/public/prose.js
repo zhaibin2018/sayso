@@ -13,7 +13,7 @@ const punctuationStart = /^[，、；：。！？…·”’）)】》」』→�
 const chineseTerms = /“\p{Script=Han}{1,9}”|（[^（）！？。；，]{1,24}）|第\s*\d+(?:[、，]\d+)*\s*[步骤节项]|\d+(?:[–—-]\d+)?\s*(?:分钟|秒钟|小时|秒|天|年|月|日|次|张)|iPhone\s+上(?=。)|隐私政策|犯难|干什么|包装|额度|机型|重试|截图|滑动|自带|第三方|清空|内置|示意图|端口号|一键|截屏|权限|开放|小配件|通常需要|安装工具|服务器|删除数据|连接链接|连接|装上|接上|配对码|配对|账号|诊断|设置|串口|数据线|复位键|本页|测试版|帮你点|开始共享|看屏幕|辅助触控|执行触控手势/u;
 const englishExample = /“What does this switch do\?”/u;
 const latinBindings = new RegExp(`(${englishSettingsPath.source}|${englishExample.source}|${latinTerms.source})`, "gu");
-const mixedTerms = /“发现 SaySo 配件”(?:后，?)?|SaySo 配件|USB(?:[-‑]C)? [口线]/u;
+const mixedTerms = /“发现 SaySo 配件”(?:后，?)?|“准备配件”页[，。]?|“配件已和另一台 iPhone 配对”时，?|(?:App|SaySo) 里[，。；]?|地区 · DigiKey|SaySo 配件|App 切换器|USB(?:[-‑]C)? [口线]/u;
 const chineseBindings = new RegExp(`(${settingsPath.source}|${example.source}|${mixedTerms.source}|${latinTerms.source}|${chineseTerms.source}|${closingPair.source})`, "gu");
 
 function compactPair(text) {

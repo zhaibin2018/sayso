@@ -49,7 +49,7 @@ function render() {
   button.textContent = verificationState === "verified" ? t.install : t.locked;
   const browserStatus = document.getElementById("browser-status");
   browserStatus.hidden = !installerFailed;
-  setProse(browserStatus, installerFailed ? t.cdnFailed : "");
+  setProse(browserStatus, installerFailed ? t.toolFailed : "");
   document.querySelectorAll("[data-image]").forEach((img) => {
     img.src = new URL(
       `images/${img.dataset.image}-${lang}.svg`,
@@ -216,6 +216,20 @@ try {
   verificationState = "error";
 }
 render();
+// The first full render can change the page height. Put a deep link back on its target.
+try {
+  if (location.hash.length > 1) {
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    target?.scrollIntoView();
+    // The English text above the recovery note wraps longer on a phone, so a fixed margin can push
+    // the "Pair with your iPhone" heading off the top. Keep the heading in view first.
+    const heading = target?.id === "pair-recovery" && target.closest("section")?.querySelector("h2");
+    if (heading) {
+      const box = heading.getBoundingClientRect();
+      if (box.top < 0 || box.bottom > innerHeight) window.scrollBy(0, box.top - 8);
+    }
+  }
+} catch {}
 
 function copyUrl() {
   return new URL(lang === "zh" ? "./?lang=zh" : "./", location.href).href;

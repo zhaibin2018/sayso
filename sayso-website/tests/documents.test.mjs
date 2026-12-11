@@ -8,7 +8,7 @@ import { createServer } from "vite";
 import react from "@vitejs/plugin-react";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { copy } from "../src/copy.js";
+import { copy, documentsEffectiveDate } from "../src/copy.js";
 import { accessorySetup, accessorySetupUrl, installation, installationMessage, installationUrl, serviceDefinition, sharingInstructions, switchingGuide } from "../src/installation.js";
 import { normalizeConfig } from "../src/config.mjs";
 import { renderEntryBeta } from "../scripts/entry-beta.mjs";
@@ -36,12 +36,12 @@ test("both readable policy/support locales retain all approved paragraphs and FA
       const content = plain(html);
       const values = route === "privacy"
         ? [t.privacyIntro, ...strings(t.privacySections), t.privacyResources, t.publisherLabel, "BIN ZHAI", "saysoapp.help@gmail.com"]
-        : strings(t.supportItems).concat(strings(t.supportContactBody));
+        : strings(t.supportItems.map(([question, answer]) => [question, answer])).concat(strings(t.supportContactBody));
       for (const value of values) assert.ok(content.includes(normalizeLines(value)), `${lang}/${route}: ${value}`);
       assert.ok(html.includes(`href="${lang === "en" ? "../../" : "../"}#/${route}"`));
       if (route === "support") {
-        for (let i = 0; i < t.supportItems.length; i++) assert.match(html, new RegExp(`<details[^>]*id="faq-${i}"[^>]*open`));
-        assert.match(html.replace(/<wbr\s*\/?>|<\/?span\b[^>]*>/g, ""), /id="faq-2"[\s\S]*?<p>[^<]*<a href="(?:\.\.\/)+#\/start"[^>]*>[^<]+<\/a>[^<]*<\/p><ol>/);
+        for (const [, , id] of t.supportItems) assert.match(html, new RegExp(`<details[^>]*id="faq-${id}"[^>]*open`));
+        assert.match(html.replace(/<wbr\s*\/?>|<\/?span\b[^>]*>/g, ""), /id="faq-start"[\s\S]*?<p>[^<]*<a href="(?:\.\.\/)+#\/start"[^>]*>[^<]+<\/a>[^<]*<\/p><ol>/);
         assertBetaAnchors("support-static", html, config.testFlightUrl);
         if (!config.testFlightUrl) assert.ok(content.includes(t.supportBetaPending));
       } else {
@@ -68,7 +68,7 @@ test("both readable terms locales include nine sections, the effective date and 
     assert.ok(html.includes(`src="${prefix}document-language.js"`));
     assert.ok(html.includes(`href="${en ? "../" : "./en/"}" data-language="${en ? "zh" : "en"}"`));
     assert.ok(html.includes(`href="${prefix}#/terms"`));
-    assert.ok(content.includes(en ? "Effective date: December 12, 2026" : "生效日期：2026 年 12 月 12 日"));
+    assert.ok(content.includes(en ? `Effective date: ${documentsEffectiveDate.en}` : `生效日期：${documentsEffectiveDate.zh}`));
     assert.ok(content.includes(config.publisherName));
     assert.ok(html.includes(`href="mailto:${config.supportEmail}"`));
     assert.deepEqual([...html.matchAll(/<section id="section-(\d+)">/g)].map(match => Number(match[1])),
@@ -106,7 +106,7 @@ test("short link keeps a single immutable release pointer and shares only the la
     assert.equal(locale.controlSteps.length, 2);
     for (const [title, , , faq] of locale.controlSteps) {
       assert.ok(title);
-      assert.ok(Number.isInteger(faq) && faq >= 0 && faq < copy.en.supportItems.length);
+      assert.ok(faq === "flash" || copy.en.supportItems.some(item => item[2] === faq));
     }
   }
   assertInstallFooters(html);
@@ -288,7 +288,7 @@ test("interactive documents and setup use the reviewed bilingual links and butto
         assert.doesNotMatch(assistive, /In SaySo, tap “Open Settings”|在 SaySo 点“打开设置”/);
       }
       assert.doesNotMatch(support + render(Privacy), /Read without scripts|无需脚本阅读|href="[^"]*(?:support|privacy)\/(?:en\/)?"/);
-      assert.match(support.replace(/<wbr\s*\/?>|<\/?span\b[^>]*>/g, ""), /id="faq-2"[\s\S]*?<p>[^<]*<a href="#\/start"[^>]*>[^<]+<\/a>[^<]*<\/p><ol>/);
+      assert.match(support.replace(/<wbr\s*\/?>|<\/?span\b[^>]*>/g, ""), /id="faq-start"[\s\S]*?<p>[^<]*<a href="#\/start"[^>]*>[^<]+<\/a>[^<]*<\/p><ol>/);
       for (const html of [start, support, guides]) {
         assert.ok(plain(html).includes(unmark(sharing.steps.join("")) + sharing.accessoryPrompt));
       }
@@ -334,7 +334,7 @@ test("interactive documents and setup use the reviewed bilingual links and butto
         assert.ok(plain(html).includes(copy[lang].comparisonBody));
         assert.ok(html.includes("https://help.openai.com/en/articles/20001274-chatgpt-voice"));
       }
-      assert.ok(plain(render(Licenses)).includes(copy[lang].licensesTitle + copy[lang].licensesIntro + copy[lang].licensesSub));
+      assert.ok(plain(render(Licenses)).includes(copy[lang].licensesTitle + copy[lang].licensesIntro));
     }
   } finally { await server.close(); }
 });

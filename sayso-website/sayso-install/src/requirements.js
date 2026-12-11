@@ -1,6 +1,6 @@
 const summaries = {
-  en: "You need an iPhone and a ChatGPT Plus plan (or higher). To have ChatGPT tap for you, add a small accessory and use a computer once to set it up.",
-  zh: "你需要一台 iPhone 和 ChatGPT Plus（或更高）套餐。想让 ChatGPT 帮你点，还需要一个小配件，并用电脑设置一次。",
+  en: "You need an iPhone and ChatGPT Plus or higher. Seeing your screen is free. To have ChatGPT tap for you, you also need an iPhone with USB-C (iPhone 15 or later) and a small accessory that you set up once on a computer. The first setup in ChatGPT takes about 5–10 minutes.",
+  zh: "你需要一台 iPhone 和 ChatGPT Plus 或更高套餐。看屏幕免费。想让 ChatGPT 帮你点，还需要 USB-C 接口的 iPhone（iPhone 15 及以后机型）和一个小配件，并用电脑设置一次。第一次在 ChatGPT 里安装约需 5–10 分钟。",
 };
 
 const usbRequirements = {
@@ -15,7 +15,7 @@ const feeParagraphs = {
     "SaySo Pro is available monthly or annually. To see prices, open Settings in the SaySo app and choose “Subscription plans” under SaySo Pro. Your ChatGPT subscription and accessory are separate purchases.",
   ],
   zh: [
-    "SaySo 免费提供看屏幕功能。SaySo 免费版每月包含 10 次帮你点。",
+    "用 SaySo 让 ChatGPT 看屏幕是免费的，免费版每月还包含 10 次帮你点。",
     "从 ChatGPT 第一次帮你点开始算一次，最长 30 分钟，空闲 15 分钟就结束。之后再用，算新的一次。",
     "SaySo Pro 可按月或按年订阅。查看价格时，请打开 SaySo App 的设置，在 SaySo Pro 下点“订阅方案”。ChatGPT 订阅和配件需要另购。",
   ],
@@ -32,12 +32,12 @@ export const requirements = {
       "Use your own ChatGPT app and account. A work or school account may need an administrator to enable access first."
     ],
     "network": [
-      "Internet, and ChatGPT by voice or text",
-      "You can speak or type a question about the screen you’re sharing, such as “What does this switch do?” ChatGPT usage limits still apply."
+      "Internet and ChatGPT Voice",
+      "Start Voice in ChatGPT, then stay in the app you need help with and ask, such as “What does this switch do?” Typing doesn’t work for this: while you type, ChatGPT sees its own screen. ChatGPT usage limits still apply."
     ],
     "accessory": [
       "A small accessory: M5Stack AtomS3 Lite (C124)",
-      "You only need it for tapping for you. Buy it separately, along with a USB-C data cable."
+      "You only need it for tapping for you. Buy it separately. You’ll need a USB-C data cable. The cable that came with your iPhone works if your computer has a USB-C port; otherwise use a USB-A to USB-C data cable."
     ],
     "computer": [
       "A computer, just once",
@@ -54,7 +54,7 @@ export const requirements = {
     "hardwareSummary": summaries.en,
     "setupSummary": summaries.en,
     "compatibilityNote": summaries.en,
-    "keyboardNote": "Before SaySo types for you, switch your keyboard to English (ABC). For now, it can only type English letters and numbers.",
+    "keyboardNote": "Before SaySo types for you, switch your keyboard to English (ABC). For now, it can only type English letters, numbers and spaces.",
     "screenSummary": summaries.en
   },
   "zh": {
@@ -67,12 +67,12 @@ export const requirements = {
       "用你自己的 ChatGPT App 和账号。工作或学校账号可能要管理员先开通。"
     ],
     "network": [
-      "网络，以及 ChatGPT 语音或打字",
-      "你可以开口或打字询问正在共享的屏幕，比如“这个开关是干什么的？”ChatGPT 的使用额度照常计算。"
+      "网络，以及 ChatGPT 语音",
+      "在 ChatGPT 里开启语音，然后一直停在要帮忙的 App 里提问，比如“这个开关是干什么的？”打字问不行：打字时 ChatGPT 看到的是它自己的界面。ChatGPT 的使用额度照常计算。"
     ],
     "accessory": [
       "小配件 M5Stack AtomS3 Lite（C124）",
-      "只有“帮你点”才需要，另外买，再配一根 USB-C 数据线。"
+      "只有“帮你点”才需要，另外买。需要一根能传数据的 USB-C 线。电脑有 USB-C 口时用 iPhone 自带的线就行；只有 USB-A 口时，用 USB-A 转 USB-C 的数据线。"
     ],
     "computer": [
       "一台电脑（只用一次）",
@@ -89,7 +89,7 @@ export const requirements = {
     "hardwareSummary": summaries.zh,
     "setupSummary": summaries.zh,
     "compatibilityNote": summaries.zh,
-    "keyboardNote": "让 SaySo 帮你打字前，先把键盘切到英文（ABC）。目前只能输入英文字母和数字。",
+    "keyboardNote": "让 SaySo 帮你打字前，先把键盘切到英文（ABC）。目前只能输入英文字母、数字和空格。",
     "screenSummary": summaries.zh
   }
 };

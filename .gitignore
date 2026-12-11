@@ -8,3 +8,9 @@
 *.key
 *.p12
 *.pfx
+
+# Local website release review evidence.
+/docs/screenshots/website-fix-20261201/
+/docs/screenshots/website-t138-20261203/
+/docs/WEBSITE_FIX_20261201_IMPL.md
+/docs/WEBSITE_T138_20261203.md

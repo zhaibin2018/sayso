@@ -1,11 +1,10 @@
-// D144: only the pinned USB 0.6.1 release is offered. Published USB channel; physical acceptance remains separate.
 export const PREVIEW_ONLY = false;
-export const RELEASE_VERSION = "0.6.1";
+export const RELEASE_VERSION = "1.1.1";
 export const RELEASE_SHA256 =
-  "2d7a03b460b5d6e16cfbc288cb18af1a6188b4d5190a2ba594318c7399e02026";
-export const INSTALLER_URL =
-  "https://cdn.jsdelivr.net/npm/esptool-js@0.7.1/+esm";
-export const MD5_URL = "https://cdn.jsdelivr.net/npm/spark-md5@3.0.2/+esm";
+  "2306a08a317b504c2645108fe9db47e270ad235061b5f99b264a22fdf3437287";
+export const INSTALLER_URL = "./vendor/esptool-js-0.7.1.bundle.js";
+export const INSTALLER_INTEGRITY =
+  "sha256-E8tEzCV0sLzdVvN1CdP6x8gY8j4zM/Iul0OsvgeAtTo=";
 
 export async function verifyBundle(manifest, release, bytes) {
   const build = manifest.builds?.[0];

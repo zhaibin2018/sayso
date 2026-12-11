@@ -15,7 +15,7 @@
     {
       "path": "FIRMWARE_STATUS.md",
       "bytes": 393,
-      "sha256": "9378089382af74a12d76c3aeb5ddf8be027398ee27ab90e639143ff5a1b662bc"
+      "sha256": "abed651316963a0b705ace3852e3a3ee5459a3b0bec02087ae898e52ca10f696"
     },
     {
       "path": "INSTALL.md",
@@ -34,8 +34,8 @@
     },
     {
       "path": "THIRD_PARTY.md",
-      "bytes": 1455,
-      "sha256": "6945348772a043e37d802efe41c7d81dc3f8b26a644e28b18f04712354e11cd9"
+      "bytes": 1980,
+      "sha256": "d87f55827b7e0f93dc394fca06c526f92b9722604f319398925d0a22863a24e3"
     },
     {
       "path": "TRADEMARK.md",
@@ -1694,8 +1694,8 @@
     },
     {
       "path": "scripts/check-public-boundaries.mjs",
-      "bytes": 5802,
-      "sha256": "1acbf6da5b1be20c2e555e81cad5d6e5bef5a723e15027bfc2dcca725a418870"
+      "bytes": 6396,
+      "sha256": "91dc59947430b49ddf5c594ff9455be6dfd3ce3781eb8f1e7b2c758f161eb434"
     },
     {
       "path": "scripts/generate-source-manifest.mjs",

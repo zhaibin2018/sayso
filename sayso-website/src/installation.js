@@ -10,8 +10,8 @@ export const switchingGuide =
 export const accessorySetup = {
   en: {
     path: "flash/",
-    page: "accessory setup page",
-    open: "Open the accessory setup page",
+    page: "“Set up the accessory”",
+    open: "Open “Set up the accessory”",
     copy: "Copy link",
     copied: "Link copied",
     copyFailed: "Couldn’t copy. Select and copy the link above.",
@@ -20,8 +20,8 @@ export const accessorySetup = {
   },
   zh: {
     path: "flash/?lang=zh",
-    page: "配件设置页",
-    open: "打开配件设置页",
+    page: "“准备配件”页",
+    open: "打开“准备配件”页",
     copy: "复制链接",
     copied: "链接已复制",
     copyFailed: "复制失败。请选中上方网址并复制。",
@@ -33,8 +33,8 @@ export const accessorySetup = {
 export const accessorySetupUrl = "https://zhaibin2018.github.io/sayso/flash/";
 
 const sharingConsent = {
-  en: "In the SaySo app, tap “Start sharing”. The first time, the button reads “Review screen sharing consent”: read where your screen goes, then tap “Agree and start sharing” if you agree.",
-  zh: "在 SaySo App 点“开始共享”。第一次这个按钮显示为“查看屏幕共享的同意”：先读一下画面会发到哪里，同意的话点“同意并开始共享”。",
+  en: "In the SaySo app, tap “Start sharing”. The first time, SaySo shows where your screen goes; tap “Agree and start sharing” if you agree.",
+  zh: "在 SaySo App 点“开始共享”。第一次会先告诉你画面发到哪里；同意的话，点“同意并开始共享”。",
 };
 
 export const sharingInstructions = {
@@ -95,12 +95,13 @@ export const installation = {
         "On this iPhone, tap “Connect ChatGPT” in SaySo. In ChatGPT, tap the model name, choose **“Work”**, and send the prefilled message. The first time, ChatGPT installs your service, which takes about 5–10 minutes. If it asks whether it may generate an access credential, approve and tap “Send”.",
         "Open the link in the reply on this iPhone. If you’re asked to open a link, tap “Open” or “Open link”. If prompted, sign in with the account that installed the service. In the browser, tap “Confirm connection on this iPhone”. For an existing installation, tap “Generate connection”. Then tap “Return to SaySo to connect”. You’re finished when SaySo’s home screen shows “SaySo service: Connected”.",
       ],
-      recovery: "If the reply asks you to use a new **“Work”** conversation, return to SaySo, tap “Continue current request”, and send it in that conversation. If the request has expired, tap “Start again”. If ChatGPT says the skills still need to be installed, go back to that **“Work”** conversation after connecting and send: Please install the SaySo skills into my SaySo plugin.",
+      recovery: "If the reply asks you to use a new **“Work”** conversation, return to SaySo, tap “Continue current request”, and send it in that conversation. If the request has expired, tap “Start again”. If ChatGPT says the skills still need to be installed, go back to that **“Work”** conversation after connecting and send “Install skills”.",
     },
     sharingResult: "ChatGPT answers about the screen you’re on.",
     permissions: {
       title: "In ChatGPT: app permissions (optional)",
       body: "In ChatGPT, open Settings, go to Apps (or Plugins if that’s what your menu shows), select SaySo, and open Permissions. If available, choose “Allow all actions”. Some accounts show “Allow all tools” or “Allow all”. This lets ChatGPT use SaySo for tapping with fewer approval prompts. You can tap “Stop tapping” in the SaySo app at any time while tapping is allowed.",
+      injection: "Text on websites, in messages or in notifications can try to trick ChatGPT into tapping or typing something you didn’t ask for. Watch your screen while tapping is allowed. Before you open a banking, payment or shopping app you don’t want ChatGPT to use, tap “Stop tapping” in SaySo. If you don’t want ChatGPT to see it either, tap “End sharing”.",
     },
     assistiveTouch: {
       title: ["The accessory needs AssistiveTouch", " to tap the screen"],
@@ -123,7 +124,7 @@ export const installation = {
       subtitle: "You can change this in Settings.",
       automatic: "Allow automatically",
       automaticBody:
-        "Turns on tapping automatically each time you start sharing when your accessory is ready.",
+        "Turns on tapping automatically each time you start sharing while your accessory is connected.",
       ask: "Ask me each time",
       askBody:
         "After you start sharing, tap “Allow tapping” in SaySo when you want help.",
@@ -133,15 +134,15 @@ export const installation = {
     controlSteps: [
       [
         "Set up the accessory on a computer",
-        "Get an M5Stack AtomS3 Lite (C124, not the older ATOM Lite) and a USB-C data cable. Open the accessory setup page in Chrome or Edge on your computer and install SaySo on the accessory so it can pair with your iPhone.",
+        "Get an M5Stack AtomS3 Lite (C124, not the older ATOM Lite) and a USB-C data cable. Open “Set up the accessory” in Chrome or Edge on your computer and install SaySo on the accessory so it can pair with your iPhone.",
         "The browser shows “All installed!”.",
-        1,
+        "flash",
       ],
       [
         "Connect and pair",
         "Connect the accessory to a compatible iPhone with the USB-C data cable. You can do this while sharing is on. If iPhone asks to find devices on your local network, tap “Allow”. When “SaySo accessory found” appears, tap “Start pairing”. When the light flashes, press the front button once. This confirms you’re pairing the accessory in your hand.",
         "The accessory shows as connected.",
-        5,
+        "pairing",
       ],
     ],
   },
@@ -164,12 +165,13 @@ export const installation = {
         "在这台 iPhone 的 SaySo App 点“连接 ChatGPT”。在 ChatGPT 点模型名称，选**“工作”**，发送预填消息。第一次会安装服务，约 5–10 分钟。如果 ChatGPT 问能否生成访问凭证，同意后点“发送”。",
         "在这台 iPhone 上打开回复里的链接。中途问是否打开链接时，点“打开”。如需登录，请用安装服务的账号登录。在浏览器点“确认连接这台 iPhone”；如果服务以前已经装好，点“生成连接”。再点“回到 SaySo 完成连接”。SaySo 首页显示“SaySo 服务：已连接”时就完成了。",
       ],
-      recovery: "如果回复提示需要新的**“工作”**对话，请回 SaySo 点“继续当前请求”，按提示在新对话里发送。请求已过期时，点“重新开始”。如果 ChatGPT 说技能还没装好，连好后回到那个**“工作”**对话发送：请把 SaySo 的技能装进我的 SaySo 插件。",
+      recovery: "如果回复提示需要新的**“工作”**对话，请回 SaySo 点“继续当前请求”，按提示在新对话里发送。请求已过期时，点“重新开始”。如果 ChatGPT 说技能还没装好，连好后回到那个**“工作”**对话，发送“装技能”。",
     },
     sharingResult: "ChatGPT 会回答关于你当前屏幕的问题。",
     permissions: {
       title: "在 ChatGPT 里：应用权限（可选）",
       body: "在 ChatGPT 打开“设置”，进入“应用”（如果菜单显示“插件”，就进入“插件”），选择 SaySo，再打开“权限”。如果有“全部允许所有操作”这类选项，选它。不同账号的叫法可能是“允许所有工具”或“全部允许”。这样 ChatGPT 用 SaySo 帮你点时可以减少反复确认。允许帮你点期间，随时可以在 SaySo App 点“停止帮你点”。",
+      injection: "网页、消息、通知里的文字可能故意误导 ChatGPT，让它去点或输入你没让它做的事。允许帮你点期间请看着屏幕。打开不想让 ChatGPT 操作的银行、付款或购物 App 前，先在 SaySo 点“停止帮你点”；如果也不想让它看到，就点“结束共享”。",
     },
     assistiveTouch: {
       title: ["配件需要辅助触控", "才能点按屏幕"],
@@ -191,7 +193,7 @@ export const installation = {
       title: "在 SaySo 里：怎么允许帮你点",
       subtitle: "你可以在设置里更改。",
       automatic: "自动允许",
-      automaticBody: "配件就绪时，每次开始共享都会自动开启帮你点。",
+      automaticBody: "每次开始共享时，只要配件已连接，就自动打开帮你点。",
       ask: "每次先问我",
       askBody: "每次开始共享后，需要帮你点时，在 SaySo 点“允许帮你点”。",
       safety:
@@ -200,15 +202,15 @@ export const installation = {
     controlSteps: [
       [
         "用电脑准备配件",
-        "准备 M5Stack AtomS3 Lite（C124，不是老款 ATOM Lite）及能传数据的 USB-C 线。用电脑的 Chrome 或 Edge 打开配件设置页，给配件装上 SaySo，装好后才能和 iPhone 配对。",
+        "准备 M5Stack AtomS3 Lite（C124，不是老款 ATOM Lite）及能传数据的 USB-C 线。用电脑的 Chrome 或 Edge 打开“准备配件”页，给配件装上 SaySo，装好后才能和 iPhone 配对。",
         "浏览器显示“安装好了！”。",
-        1,
+        "flash",
       ],
       [
         "连接并配对",
         "把配件用 USB-C 数据线接到兼容的 iPhone。共享中也可以插上配件配对。iPhone 问是否允许查找本地网络设备时，点“允许”。看到“发现 SaySo 配件”后，点“开始配对”，等灯闪烁再按一下配件正面按钮，确认你要配对的是手上的配件。",
         "配件已连接。",
-        5,
+        "pairing",
       ],
     ],
   },

@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "service": { "recommended": "0.13.312", "required": null },
-  "firmware": { "recommended": null, "flash_url": "https://zhaibin2018.github.io/sayso/flash/" },
+  "service": { "recommended": "0.13.315", "required": null },
+  "firmware": { "recommended": "1.1.1", "flash_url": "https://zhaibin2018.github.io/sayso/flash/" },
   "app": { "latest": "1.0", "minimum": null }
 }

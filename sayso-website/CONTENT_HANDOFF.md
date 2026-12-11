@@ -18,7 +18,7 @@ Run `npm run release:check -- --integrated` to inspect the merged package's cont
 
 ## Portrait videos
 
-Scene keys: `bus`, `food`, `subscription`, `setting`. Each object has `mp4`, `webm`, `poster`, `captionsEn` and optionally `captionsZh`. Example shape (paths are illustrative, not supplied media):
+Scene keys: `bus`, `food`, `message`, `setting`. Each object has `mp4`, `webm`, `poster`, `captionsEn` and optionally `captionsZh`. Example shape (paths are illustrative, not supplied media):
 
 ```json
 {"mp4":"media/food.mp4","webm":"media/food.webm","poster":"media/food.jpg","captionsEn":"media/food.en.vtt","captionsZh":null}

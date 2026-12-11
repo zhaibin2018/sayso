@@ -259,7 +259,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-Flash page CDN dependencies (fixed versions)
+Flash page bundled dependencies (fixed versions)
 
 
 ===== esptool-js 0.7.1 (Apache-2.0) =====

@@ -478,3 +478,5 @@ img {
 html:not([data-site-ready]) .flash-chrome #desktop-install {
   display: none;
 }
+/* Landing on the recovery text keeps the "Pair with your iPhone" heading in view. */
+#pair-recovery { scroll-margin-top: min(640px, calc(100vh - 224px)); }

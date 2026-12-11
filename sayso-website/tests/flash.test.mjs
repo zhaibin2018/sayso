@@ -10,6 +10,8 @@ import {
   canInstall,
   PREVIEW_ONLY,
   INSTALLER_URL,
+  INSTALLER_INTEGRITY,
+  RELEASE_SHA256,
 } from "../public/flash/flash-policy.js";
 
 const folder = new URL("../public/flash/firmware/", import.meta.url);
@@ -38,6 +40,10 @@ test("actual production firmware hash, manifest, partition limits and erased NVS
     release.parts.map((p) => p.offset),
     [0, 0x8000, 0x10000],
   );
+  for (const { offset, bytes: length, sha256 } of release.parts) {
+    assert.equal(createHash("sha256").update(bytes.subarray(offset, offset + length)).digest("hex"), sha256);
+  }
+  assert.equal(release.parts[2].sha256, "db8ec3b3b1292d66a98d88fcd37d4bf980ec1bf035c96a2bc93a437307997aa2");
   assert.ok(release.appPartitionFreeBytes > 0);
   assert.deepEqual(bytes.subarray(0x9000, 0x10000), Buffer.alloc(0x7000, 255));
   assert.deepEqual(
@@ -88,7 +94,7 @@ test("D144 only the production release and complete feature set can install", as
     installerLoaded: true,
   };
   assert.equal(PREVIEW_ONLY, false);
-  assert.equal(release.version, "0.6.1");
+  assert.equal(release.version, "1.1.1");
   assert.equal(release.channel, "release");
   assert.deepEqual(release.missingFeatures, []);
   assert.equal(canInstall(release, ready), true);
@@ -105,11 +111,20 @@ test("D144 only the production release and complete feature set can install", as
   ])
     assert.equal(canInstall({ ...release, ...change }, ready), false);
 });
-test("installer has a fixed CDN version and only requests a port from a click handler", async () => {
+test("installer pins the local tool bundle and only requests a port from a click handler", async () => {
   assert.equal(
     INSTALLER_URL,
-    "https://cdn.jsdelivr.net/npm/esptool-js@0.7.1/+esm",
+    "./vendor/esptool-js-0.7.1.bundle.js",
   );
+  const url = new URL(INSTALLER_URL, new URL("../public/flash/", import.meta.url));
+  const toolBytes = await readFile(url);
+  assert.equal(`sha256-${createHash("sha256").update(toolBytes).digest("base64")}`, INSTALLER_INTEGRITY);
+  const tool = await import(url.href);
+  assert.equal(typeof tool.ESPLoader, "function");
+  assert.equal(typeof tool.Transport, "function");
+  assert.equal(tool.md5.ArrayBuffer.hash(new ArrayBuffer(0)), "d41d8cd98f00b204e9800998ecf8427e");
+  const stub = await tool.getStubJsonByChipName("ESP32-S3");
+  assert.ok(stub.decodedText.length && stub.decodedData.length);
   const script = await readFile(
     new URL("../public/flash/flash.js", import.meta.url),
     "utf8",
@@ -144,7 +159,7 @@ test("flash fallbacks match the bilingual step copy, actions and diagram labels"
     assert.ok(fields.length > 30);
     const text = markup => markup.replace(/<[^>]+>/g, "").replaceAll("&amp;", "&");
     for (const [, , key, value] of fields) assert.equal(text(value), t[key], key);
-    const troubleshooting = html.match(/<details open><summary data-copy="help">[\s\S]*?<\/details>/)?.[0];
+    const troubleshooting = html.match(/<details open id="trouble-installing"><summary data-copy="help">[\s\S]*?<\/details>/)?.[0];
     assert.ok(troubleshooting, `${lang}: troubleshooting is open by default`);
     assert.deepEqual(
       [...troubleshooting.matchAll(/data-copy="([^"]+)"/g)].map(([, key]) => key),
@@ -187,7 +202,8 @@ test("flash fallbacks match the bilingual step copy, actions and diagram labels"
     assert.ok(content.indexOf(t.modeConnect) < content.indexOf(t.modeHold) && content.indexOf(t.modeHold) < content.indexOf(t.modeReady));
     assert.equal(html.split("PCI Serial Port").length, 2);
     assert.doesNotMatch(html, /Accessor(y|ies) diagram, not a photo|Diagram based on|非照片|官方结构绘制/i);
-    assert.match(html, /<dd id="version">0\.6\.1<\/dd>[\s\S]*?<code id="sha256">[a-f\d]{64}/);
+    assert.ok(html.includes('<dd id="version">1.1.1</dd>'));
+    assert.ok(html.includes(`<code id="sha256">${RELEASE_SHA256}</code>`));
   }
 });
 

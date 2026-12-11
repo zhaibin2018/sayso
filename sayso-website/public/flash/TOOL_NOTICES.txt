@@ -1,6 +1,6 @@
 
 
-Flash page CDN dependencies (fixed versions)
+Flash page bundled dependencies (fixed versions)
 
 
 ===== esptool-js 0.7.1 (Apache-2.0) =====

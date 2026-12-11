@@ -2,6 +2,9 @@ import { serviceDefinition, sharingInstructions } from "./installation.js";
 // Terminology: see your screen=看屏幕; tapping for you=帮你点; Stop tapping=停止帮你点; End sharing=结束共享.
 import { requirements, requirementGroups } from "./requirements.js";
 
+// Single source for the Terms and Privacy effective date. Change only here if release slips past 2026-12-11.
+export const documentsEffectiveDate = { en: "December 11, 2026", zh: "2026 年 12 月 11 日" };
+
 const appNameNote = "打开 App 要用英文名或拼音，中文 App 名的支持在完善中。";
 const finalTapNote = {
   en: "ChatGPT is told to stop at the final button and let you tap it. It usually does, but this isn’t guaranteed, so check before every tap.",
@@ -29,7 +32,7 @@ export const copy = {
     "terms": "Terms",
     "termsDocument": {
       title: "Terms and important notices",
-      effectiveDate: "Effective date: December 12, 2026",
+      effectiveDate: `Effective date: ${documentsEffectiveDate.en}`,
       intro: "SaySo lets ChatGPT see your shared iPhone screen and, with an accessory, tap for you. Please read these notices before you use it. SaySo is an independent tool made by an individual developer. It is not affiliated with OpenAI, M5Stack or Apple.",
       resources: "Related links",
       openaiTerms: "OpenAI Terms of Use",
@@ -67,7 +70,7 @@ export const copy = {
     "headline": "Let ChatGPT see your iPhone screen.",
     "subtitle": "Add a small accessory, and it can tap for you too.",
     "finalTapNote": finalTapNote.en,
-    "comparisonTitle": "How is this different from ChatGPT’s built-in screen sharing?",
+    "comparisonTitle": "What does SaySo add?",
     "comparisonDisclaimer": "SaySo is an independent third-party tool and is not affiliated with OpenAI.",
     "feesTitle": "Costs and free sessions",
     "download": "Download SaySo",
@@ -88,7 +91,7 @@ export const copy = {
         "Accessory required"
       ],
       [
-        "Cancel a subscription",
+        "Reply to a message",
         "Accessory required"
       ],
       [
@@ -105,10 +108,10 @@ export const copy = {
     "unmute": "Unmute video",
     "mediaError": "This video could not be loaded. Try again or choose another scene.",
     "retry": "Try again",
-    "privacyShort": `${serviceDefinition.en} When you start sharing, screen images go to your SaySo service and ChatGPT.`,
+    "privacyShort": `${serviceDefinition.en} Your screen goes to your own private service in your ChatGPT account, hosted by OpenAI, and to ChatGPT itself — it isn’t sent to the developer or through any server the developer runs.`,
     "privacyLink": "Where do your screen images go?",
     "disclaimer": "SaySo is an independent tool that works with ChatGPT. It is not affiliated with OpenAI, M5Stack or Apple.",
-    "flashDisclaimer": "SaySo is an independent tool that works with ChatGPT. It is not affiliated with OpenAI or M5Stack.",
+    "flashDisclaimer": "SaySo is an independent tool that works with ChatGPT. It is not affiliated with OpenAI, M5Stack or Apple.",
     "betaJoin": "Join the beta on TestFlight",
     "betaPending": "Beta sign-up opens soon",
     "beforeSub": "Helping a family member set up? Use their own iPhone and ChatGPT account.",
@@ -127,8 +130,16 @@ export const copy = {
     "guidesSub": "First time? Start with Connect ChatGPT in SaySo.",
     "guideSections": [
       [
+        "Talk, and stay in your app",
+        "Start Voice in ChatGPT, then stay in the app you need help with and ask, such as “What does this switch do?” Typing doesn’t work for this: while you type, ChatGPT sees its own screen."
+      ],
+      [
         "You can stop at any time",
-        "Want it to stop? Open SaySo and tap Stop tapping. It works straight away, without waiting for ChatGPT. When you’re done, tap “End sharing” on the SaySo home screen. You can always stop, even after your free sessions run out."
+        "Want it to stop? Open SaySo and tap “Stop tapping”. It works straight away, even without an internet connection, and doesn’t wait for ChatGPT. When you’re done, tap “End sharing” on the SaySo home screen. You can always stop, even after your free sessions run out."
+      ],
+      [
+        "Watch for tricks on screen",
+        "Text on websites, in messages or in notifications can try to trick ChatGPT into tapping or typing something you didn’t ask for. Watch your screen while tapping is allowed. Before you open a banking, payment or shopping app you don’t want ChatGPT to use, tap “Stop tapping” in SaySo. If you don’t want ChatGPT to see it either, tap “End sharing”."
       ],
       [
         sharingInstructions.en.title,
@@ -174,7 +185,7 @@ export const copy = {
       ],
       [
         "Some screens stay hidden",
-        "Banking and payment apps, identity apps such as Singpass, company-managed apps and protected videos may hide their screens. Some identity apps show a message that screen recording isn’t allowed. SaySo will tell you when ChatGPT can’t see a protected screen and won’t try to bypass the protection."
+        "Banking and payment apps, identity apps such as Singpass, company-managed apps and protected videos may hide their screens. Their notifications can still appear on the shared screen. Some identity apps show a message that screen recording isn’t allowed. SaySo will tell you when ChatGPT can’t see a protected screen and won’t try to bypass the protection. SaySo hides its own screen from ChatGPT. It also hides Apple purchase, subscription and Apple ID pages. Switch to the app you want help with before you ask."
       ],
       [
         "Hold your phone upright",
@@ -186,10 +197,10 @@ export const copy = {
       ]
     ],
     "officialDocs": "Official ChatGPT documentation",
-    "firmwareTitle": "Install SaySo on the accessory",
+    "firmwareTitle": "Set up the accessory",
     "firmwareSub": "Install SaySo on the accessory for free using your computer. You only need to do this once.",
     "installer": "Start installing",
-    "firmwareBody": "Check phone compatibility first so you can pair after installation. Open the accessory setup page in Chrome or Edge on your computer.",
+    "firmwareBody": "Check that your phone is on the compatibility list first, so you can pair after installing. Then click “Start installing” in Chrome or Edge on your computer.",
     "compatTitle": "Compatibility list",
     "compatColumns": [
       "Use",
@@ -199,7 +210,7 @@ export const copy = {
     "screenMode": "Let ChatGPT see your screen",
     "controlMode": "Tapping",
     "buyTitle": "Get the right accessory",
-    "buyIntro": "For tapping, you’ll need a USB-C iPhone (iPhone 15 or later) and the SaySo accessory. The USB-C cable that came with your iPhone is fine.",
+    "buyIntro": "For tapping, you’ll need a USB-C iPhone (iPhone 15 or later) and the SaySo accessory. You’ll also need a USB-C data cable. The cable that came with your iPhone works if your computer has a USB-C port; otherwise use a USB-A to USB-C data cable.",
     "buyModel": "Look for: AtomS3 Lite (C124)",
     "buySub": "It’s a small white square with no screen. Similar-looking products won’t work: AtomS3 (with a screen), ATOM Lite (C008, the older one) and AtomS3R. If the model isn’t C124, don’t buy it.",
     "buyGroupOfficial": "Official store",
@@ -219,7 +230,7 @@ export const copy = {
     "vendor": "Visit product page",
     "buyNote": "The board itself usually costs about US$8–15. Prices and stock change, so check the shop’s page. DigiKey mainly serves engineers, so shipping one board can cost more than the board. Check the total with shipping and tax before you order.",
     "privacyTitle": "Privacy policy",
-    "privacySub": "Effective date: November 29, 2026",
+    "privacySub": `Effective date: ${documentsEffectiveDate.en}`,
     "draft": "This is a draft and has not been officially published. Items marked “Planned” have not been implemented yet.",
     "publisherLabel": "Publisher: ",
     "publisherPending": "BIN ZHAI",
@@ -250,7 +261,7 @@ export const copy = {
             {
               "type": "ul",
               "items": [
-                "Everything visible on screen, including other apps and notifications, which may contain personal information;",
+                "Everything visible on screen, including other apps, notifications (banners and Notification Center), Control Center and the app switcher. This may include personal information, such as messages from other people or bank alerts;",
                 "Text recognized from the screen;",
                 "Text you ask it to type;",
                 "Records needed to run the service: device names, phone and accessory connection information, each action and its result, errors and timing;",
@@ -385,9 +396,9 @@ export const copy = {
                 "Before sharing starts, you will see who receives the screen; if the recipients change, you will be asked again;",
                 "You can review or withdraw consent in Settings; withdrawing it ends sharing first;",
                 "You choose separately whether to allow tapping. Tapping permission applies to the current share and ends with it. If you choose “Allow automatically”, SaySo can restore permission during the same share after a recoverable interruption once it checks the accessory again.",
-                "Close anything you do not want it to see, or end sharing first;",
+                "Close anything you do not want it to see, or end sharing first. Notifications can appear at any time while sharing; for fewer, turn on a Focus such as Do Not Disturb before you share, and don’t open Notification Center;",
                 "Enter card numbers, passwords and verification codes yourself. Some apps automatically hide sensitive screens, but not all do;",
-                "If we add new uses of data, we will update this policy."
+                "If we change this policy, we’ll post the new version on this page and update the effective date. For significant changes, such as a new use of your data, we’ll also tell you in the app or on this website before they take effect."
               ]
             }
           ]
@@ -399,7 +410,7 @@ export const copy = {
           "blocks": [
             {
               "type": "p",
-              "text": "This website only remembers language and light or dark theme settings in your browser; clearing site data resets them. GitHub Pages hosts the website, and GitHub logs visitor IP addresses for security. This website does not receive your iPhone screen."
+              "text": "This website only remembers language and light or dark theme settings in your browser; clearing site data resets them. GitHub Pages hosts the website, and GitHub logs visitor IP addresses for security. This website does not receive your iPhone screen. The SaySo app also reads a small update file from this website to show update notices. That request doesn’t include your screen, your account or any identifier, but GitHub may log the IP address it comes from."
             }
           ]
         }
@@ -422,7 +433,9 @@ export const copy = {
     "supportPrivacyLink": "Read the privacy policy and deletion limits",
     "supportItems": [
       [
-        "How do I join the beta?"
+        "How do I join the beta?",
+        null,
+        "beta"
       ],
       [
         "What do I need?",
@@ -441,7 +454,8 @@ export const copy = {
               "link": { "before": "See ", "route": "firmware", "label": "Set up the accessory", "after": " for setup." }
             }
           ]
-        }
+        },
+        "need"
       ],
       [
         "How do I get started?",
@@ -469,29 +483,20 @@ export const copy = {
               "text": sharingInstructions.en.end
             }
           ]
-        }
+        },
+        "start"
       ],
       [
-        "How do I make it stop?",
+        "Setting up the service in ChatGPT?",
         {
           "blocks": [
             {
               "type": "p",
-              "text": "Open SaySo and tap “Stop tapping”. It takes effect immediately without waiting for ChatGPT, even while ChatGPT is waiting for your permission. Screen sharing continues."
+              "text": "Use a Work conversation. The first setup takes about 5–10 minutes. If the link expires, return to SaySo and tap “Start again”."
             }
           ]
-        }
-      ],
-      [
-        "How do I end sharing?",
-        {
-          "blocks": [
-            {
-              "type": "p",
-              "text": "Tap “End sharing” on SaySo’s home screen and look for “Sharing ended”. You can also check that the red screen-recording indicator at the top of the screen has disappeared. If it is still there, stop recording in Control Center. Tapping “Stop tapping” alone does not end sharing."
-            }
-          ]
-        }
+        },
+        "setup"
       ],
       [
         "Can’t connect to ChatGPT or your SaySo service?",
@@ -506,7 +511,48 @@ export const copy = {
               "text": serviceDefinition.en
             }
           ]
-        }
+        },
+        "connect"
+      ],
+      [
+        "Home says “Can’t reach SaySo”, but Service connection says “Service connected”?",
+        {
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Do this only if you deleted your SaySo service in ChatGPT, or it was turned off. Otherwise, check your internet connection and tap “Try again”. If you’re sharing, tap “End sharing” first. Open SaySo → Settings → “Service connection”, tap “Disconnect SaySo service”, and confirm. It works even if the service doesn’t respond. Then tap “Connect ChatGPT” to install it again."
+            }
+          ]
+        },
+        "service-deleted"
+      ],
+      [
+        "How do I make it stop?",
+        {
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Open SaySo and tap “Stop tapping”. It takes effect immediately without waiting for ChatGPT, even while ChatGPT is waiting for your permission. It works even without an internet connection. Screen sharing continues."
+            },
+            {
+              "type": "p",
+              "text": "Text on websites, in messages or in notifications can try to trick ChatGPT into tapping or typing something you didn’t ask for. Watch your screen while tapping is allowed. Before you open a banking, payment or shopping app you don’t want ChatGPT to use, tap “Stop tapping” in SaySo. If you don’t want ChatGPT to see it either, tap “End sharing”."
+            }
+          ]
+        },
+        "stop"
+      ],
+      [
+        "How do I end sharing?",
+        {
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Tap “End sharing” on SaySo’s home screen and look for “Sharing ended”. You can also check that the red screen-recording indicator at the top of the screen has disappeared. If it is still there, stop recording in Control Center. Tapping “Stop tapping” alone does not end sharing."
+            }
+          ]
+        },
+        "end-sharing"
       ],
       [
         "Does ChatGPT say it can’t see your screen?",
@@ -514,10 +560,23 @@ export const copy = {
           "blocks": [
             {
               "type": "p",
-              "text": "Check that SaySo’s home screen shows Screen sharing: On. Connecting to ChatGPT doesn’t share your screen automatically; you need to tap “Start sharing”. If sharing is on and ChatGPT still says it can’t see your screen, ask it to look again."
+              "text": "Check that SaySo’s home screen shows “Screen sharing: On”. Connecting to ChatGPT doesn’t share your screen automatically; you need to tap “Start sharing”. If sharing is on, use Voice and stay in the app you’re asking about. If you type in ChatGPT, or if SaySo is on screen, ChatGPT can’t see that app (SaySo hides its own screen). If ChatGPT still says it can’t see your screen, ask it to look again."
             }
           ]
-        }
+        },
+        "see-screen"
+      ],
+      [
+        "ChatGPT won’t tap?",
+        {
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Check these in order: SaySo’s home screen shows the accessory as connected; tapping is allowed (if SaySo shows “Allow tapping”, tap it); AssistiveTouch is on; your phone is upright; you’re in the app you want help with, not in SaySo. If SaySo says you’ve used this month’s free tapping sessions, seeing your screen still works."
+            }
+          ]
+        },
+        "tapping"
       ],
       [
         "Accessory not recognized?",
@@ -525,14 +584,43 @@ export const copy = {
           "blocks": [
             {
               "type": "p",
-              "text": "Try a USB-C data cable and unlock the phone so SaySo can detect the accessory. In SaySo, open Settings → SaySo accessory and tap “Check connection”. Once the accessory is connected, tap “Allow tapping”."
+              "text": "Try a USB-C data cable and unlock the phone so SaySo can detect the accessory. In SaySo, open Settings → “SaySo accessory” and tap “Check connection”. Once the accessory is connected, tap “Allow tapping”."
             },
             {
               "type": "p",
               "link": { "before": "See ", "route": "firmware", "label": "Set up the accessory", "after": "." }
             }
           ]
-        }
+        },
+        "accessory"
+      ],
+      [
+        "Accessory won’t pair?",
+        {
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Unlock your iPhone and keep SaySo open. If you tapped “Don’t Allow” when iPhone asked about local network access, allow it again for SaySo in iPhone Settings. When the light flashes, press the front button once."
+            },
+            {
+              "type": "p",
+              "link": { "before": "If SaySo shows “Paired with another iPhone”, see ", "route": "firmware", "flashHash": "pair-recovery", "label": "Pair with your iPhone", "after": "." }
+            }
+          ]
+        },
+        "pairing"
+      ],
+      [
+        "Used this month’s free tapping sessions?",
+        {
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Seeing your screen and stopping still work. Your free sessions renew next month, or SaySo Pro removes the limit. In the SaySo app, open Settings and choose “Subscription plans” under SaySo Pro."
+            }
+          ]
+        },
+        "free-sessions"
       ],
       [
         "How do I delete data?",
@@ -541,7 +629,7 @@ export const copy = {
             {
               "type": "privacy-reference",
               "parts": [
-                "First tap “End sharing” in SaySo, then open Settings and choose what you need: Clear local diagnostic records, Disconnect SaySo service or Remove accessory. Delete ChatGPT content using ChatGPT’s data controls. Not all data can be deleted yet; see ",
+                "First tap “End sharing” in SaySo, then open Settings and choose what you need: “Clear local diagnostic records”, “Disconnect SaySo service” or “Remove accessory”. Delete ChatGPT content using ChatGPT’s data controls. Not all data can be deleted yet; see ",
                 { "section": 5, "label": "section 5" },
                 " and ",
                 { "section": 6, "label": "section 6" },
@@ -549,7 +637,8 @@ export const copy = {
               ]
             }
           ]
-        }
+        },
+        "delete"
       ],
       [
         "Unsure whether a payment, message or deletion went through?",
@@ -564,7 +653,8 @@ export const copy = {
               "text": finalTapNote.en
             }
           ]
-        }
+        },
+        "uncertain"
       ]
     ],
     "licensesTitle": "Source available",
@@ -586,9 +676,9 @@ export const copy = {
         "Help me order from my usual place.",
         "It opens the food app and helps you choose dishes."
       ],
-      "subscription": [
-        "Help me cancel this subscription.",
-        "It finds the subscription page."
+      "message": [
+        "Reply to Sam: running 10 minutes late.",
+        "It types the reply and stops before Send."
       ],
       "setting": [
         "What does this switch do?",
@@ -609,10 +699,15 @@ export const copy = {
         "Help me choose dinner.",
         "Stop at the final order button. I’ll tap it myself."
       ],
+      "message": [
+        "Messages",
+        "Reply to Sam: running 10 minutes late.",
+        "Write it, but stop before Send. I’ll send it myself."
+      ],
       "subscription": [
         "Subscriptions",
-        "Help me find this subscription.",
-        "Take me to the cancellation confirmation."
+        "Help me cancel my streaming plan on its website.",
+        "Stop before the final cancel button. I’ll tap it myself."
       ],
       "setting": [
         "Settings",
@@ -623,15 +718,15 @@ export const copy = {
     "trySaying": "Try saying",
     "needHelp": "Need help?",
     "viewSupport": "See the support page",
-    "requirementsKeyboard": "Switch to the English keyboard before typing.",
+    "requirementsKeyboard": requirements.en.keyboardNote,
     "trademarkNotice": "SaySo trademark notice",
     "thirdPartyNotices": "Third-party notices",
     "compatUnverified": "Trying another USB-C iPhone? Tell us how it works.",
-    "comparisonBody": "With SaySo, ChatGPT can see your iPhone screen while you use other apps. With the accessory, it can also tap, type or scroll for you.",
+    "comparisonBody": "With the SaySo accessory, ChatGPT can also tap, type or scroll for you, and you can stop it in SaySo at any time.",
     "licensesIntro": "You can read SaySo’s source code.",
     "publisherType": "Individual developer ",
     "publisherContact": ". Contact: ",
-    "privacyIntro": `${serviceDefinition.en} This policy covers SaySo in the United States, Canada, Singapore, Malaysia, Australia, New Zealand and Taiwan. When you share your iPhone screen, images go to your SaySo service and ChatGPT. The developer has no servers of their own and cannot see your screen.`,
+    "privacyIntro": `${serviceDefinition.en} This policy covers SaySo in the United States, Canada, Singapore, Malaysia, Australia, New Zealand and Taiwan. Your screen goes to your own private service in your ChatGPT account, hosted by OpenAI, and to ChatGPT itself — it isn’t sent to the developer or through any server the developer runs.`,
     "supportContactTitle": "Contact us",
     "supportContactBody": {
       "blocks": [
@@ -652,7 +747,7 @@ export const copy = {
     "terms": "条款",
     "termsDocument": {
       title: "使用条款与重要提示",
-      effectiveDate: "生效日期：2026 年 12 月 12 日",
+      effectiveDate: `生效日期：${documentsEffectiveDate.zh}`,
       intro: "SaySo 让 ChatGPT 看到你共享的 iPhone 屏幕，接上配件后还能帮你点。使用前请先读一读这些提示。SaySo 是个人开发者独立开发的工具，和 OpenAI、M5Stack、Apple 没有关联。",
       resources: "相关链接",
       openaiTerms: "OpenAI 使用条款",
@@ -690,7 +785,7 @@ export const copy = {
     "headline": "让 ChatGPT 看你的 iPhone 屏幕。",
     "subtitle": "加个小配件，还能帮你点。",
     "finalTapNote": finalTapNote.zh,
-    "comparisonTitle": "和 ChatGPT 自带共享有什么不同？",
+    "comparisonTitle": "SaySo 多了什么？",
     "comparisonDisclaimer": "SaySo 是独立的第三方工具，与 OpenAI 无关联。",
     "feesTitle": "费用和次数",
     "appNameNote": appNameNote,
@@ -712,7 +807,7 @@ export const copy = {
         "需要配件"
       ],
       [
-        "取消订阅",
+        "回复消息",
         "需要配件"
       ],
       [
@@ -729,10 +824,10 @@ export const copy = {
     "unmute": "打开声音",
     "mediaError": "视频加载失败，请重试或选择其他场景。",
     "retry": "重试",
-    "privacyShort": `${serviceDefinition.zh}开始共享后，屏幕画面会发到你的 SaySo 服务和 ChatGPT。`,
+    "privacyShort": `${serviceDefinition.zh}画面发到你自己 ChatGPT 账号里、由 OpenAI 托管的私人服务和 ChatGPT 本身，不会发给开发者，也不经过开发者运营的服务器。`,
     "privacyLink": "画面去了哪里？",
     "disclaimer": "SaySo 配合 ChatGPT 使用，是独立开发的工具，和 OpenAI、M5Stack、Apple 没有关联。",
-    "flashDisclaimer": "SaySo 配合 ChatGPT 使用，是独立开发的工具，和 OpenAI、M5Stack 没有关联。",
+    "flashDisclaimer": "SaySo 配合 ChatGPT 使用，是独立开发的工具，和 OpenAI、M5Stack、Apple 没有关联。",
     "betaJoin": "在 TestFlight 参加公测",
     "betaPending": "公测报名即将开放",
     "beforeSub": "帮家人设置？请用对方自己的 iPhone 和 ChatGPT 账号。",
@@ -751,8 +846,16 @@ export const copy = {
     "guidesSub": "第一次用，从 SaySo 里的“连接 ChatGPT”开始。",
     "guideSections": [
       [
+        "开口说，人留在 App 里",
+        "在 ChatGPT 里开启语音，然后一直停在要帮忙的 App 里提问，比如“这个开关是干什么的？”打字问不行：打字时 ChatGPT 看到的是它自己的界面。"
+      ],
+      [
         "随时都能停",
-        "想让它停下来，打开 SaySo 点“停止帮你点”，马上生效，不用等 ChatGPT。用完后，在 SaySo 首页点“结束共享”。免费次数用完了也照样能停。"
+        "想让它停下来，打开 SaySo 点“停止帮你点”，马上生效，没有网络也行，不用等 ChatGPT。用完后，在 SaySo 首页点“结束共享”。免费次数用完了也照样能停。"
+      ],
+      [
+        "小心屏幕上的诱导文字",
+        "网页、消息、通知里的文字可能故意误导 ChatGPT，让它去点或输入你没让它做的事。允许帮你点期间请看着屏幕。打开不想让 ChatGPT 操作的银行、付款或购物 App 前，先在 SaySo 点“停止帮你点”；如果也不想让它看到，就点“结束共享”。"
       ],
       [
         sharingInstructions.zh.title,
@@ -798,7 +901,7 @@ export const copy = {
       ],
       [
         "有些画面它看不到",
-        "银行、支付、Singpass 等身份认证 App、公司管理的 App 和受保护的视频可能会隐藏画面。有些身份认证 App 会提示不允许录屏。ChatGPT 看不到受保护的画面时，SaySo 会告诉你，并尊重该应用的保护。"
+        "银行、支付、Singpass 等身份认证 App、公司管理的 App 和受保护的视频可能会隐藏画面。这些 App 的通知仍可能出现在共享画面里。有些身份认证 App 会提示不允许录屏。ChatGPT 看不到受保护的画面时，SaySo 会告诉你，并尊重该应用的保护。SaySo 会对 ChatGPT 隐藏自己的画面。Apple 的购买、订阅和 Apple ID 页面也会隐藏。提问前先切到要帮忙的 App。"
       ],
       [
         "请竖着拿手机",
@@ -815,10 +918,10 @@ export const copy = {
       ]
     ],
     "officialDocs": "ChatGPT 官方说明",
-    "firmwareTitle": "给配件装上 SaySo",
+    "firmwareTitle": "准备配件",
     "firmwareSub": "用电脑免费给配件装上 SaySo，只需一次。",
     "installer": "开始安装",
-    "firmwareBody": "先核对手机兼容性，确认装好后能配对。再用电脑的 Chrome 或 Edge 打开配件设置页。",
+    "firmwareBody": "先确认手机在兼容列表里，装好后才能配对。然后在电脑上用 Chrome 或 Edge 点“开始安装”。",
     "compatTitle": "兼容列表",
     "compatColumns": [
       "用途",
@@ -828,7 +931,7 @@ export const copy = {
     "screenMode": "让 ChatGPT 看屏幕",
     "controlMode": "帮你点",
     "buyTitle": "买对配件",
-    "buyIntro": "想让 ChatGPT 帮你点，需要 USB-C 接口的 iPhone（iPhone 15 及以后机型）和 SaySo 配件。iPhone 自带的 USB-C 线就可以。",
+    "buyIntro": "想让 ChatGPT 帮你点，需要 USB-C 接口的 iPhone（iPhone 15 及以后机型）和 SaySo 配件。还需要一根能传数据的 USB-C 线。电脑有 USB-C 口时用 iPhone 自带的线就行；只有 USB-A 口时，用 USB-A 转 USB-C 的数据线。",
     "buyModel": "认准：AtomS3 Lite（C124）",
     "buySub": "它是一块没有屏幕的白色小方块。外形相似的几款都不能用：AtomS3（带屏幕）、老款 ATOM Lite（型号 C008）和 AtomS3R。型号不是 C124 就别买。",
     "buyGroupOfficial": "官方店",
@@ -848,7 +951,7 @@ export const copy = {
     "vendor": "查看商品",
     "buyNote": "板子本身一般约 8–15 美元。价格和库存会变，以商家页面为准。DigiKey 主要面向工程师，只买一个时运费可能比板子还贵。下单前看清含运费和税的总价。",
     "privacyTitle": "隐私政策",
-    "privacySub": "生效日期：2026 年 11 月 29 日",
+    "privacySub": `生效日期：${documentsEffectiveDate.zh}`,
     "draft": "这是草稿，还没正式发布。标着“计划中”的内容还没做到。",
     "publisherLabel": "发布者：",
     "publisherPending": "BIN ZHAI",
@@ -879,7 +982,7 @@ export const copy = {
             {
               "type": "ul",
               "items": [
-                "屏幕上能看到的一切，包括别的 App 和弹出的通知，其中可能有个人信息；",
+                "屏幕上能看到的一切，包括别的 App、通知（横幅和通知中心）、控制中心和 App 切换器，其中可能有个人信息，例如别人发来的消息或银行提醒；",
                 "从画面里识别出的文字；",
                 "你让它输入的文字；",
                 "让服务运转需要的记录：设备名称、手机和配件的连接信息、每一步操作和结果、错误和耗时；",
@@ -1014,9 +1117,9 @@ export const copy = {
                 "开始共享前，你会看到画面发给谁；接收方变了，会重新问你；",
                 "在设置里可以查看或撤回同意，撤回会先结束共享；",
                 "是否允许帮你点由你另行选择。许可只在本次共享中有效，共享结束时收回。如果你选择“自动允许”，共享遇到可恢复的中断时，SaySo 会重新检查配件，再恢复许可。",
-                "不想让它看到的内容，先关掉，或先结束共享；",
+                "不想让它看到的内容，先关掉，或先结束共享。共享期间通知随时可能弹出；想少一些，开始共享前打开专注模式（比如勿扰模式），共享时不要拉开通知中心；",
                 "卡号、密码、验证码请自己输入。有些 App 会自动隐藏敏感画面，但不是所有 App 都会；",
-                "如果增加新的数据用途，我们会更新这份政策。"
+                "本政策如有修改，我们会在本页发布新版本并更新生效日期。重大修改（例如数据的新用途），我们还会在生效前通过 App 或本网站告诉你。"
               ]
             }
           ]
@@ -1028,7 +1131,7 @@ export const copy = {
           "blocks": [
             {
               "type": "p",
-              "text": "本网站只在你的浏览器里记住语言和深浅色设置，清除网站数据就会重置。网站由 GitHub Pages 托管，GitHub 会出于安全记录访问者的 IP 地址。网站不接收你的 iPhone 画面。"
+              "text": "本网站只在你的浏览器里记住语言和深浅色设置，清除网站数据就会重置。网站由 GitHub Pages 托管，GitHub 会出于安全记录访问者的 IP 地址。网站不接收你的 iPhone 画面。SaySo App 还会从本网站读取一个小的更新文件，用来显示更新提示。这个请求不包含你的画面、账号或任何标识，但 GitHub 可能会记录请求来源的 IP 地址。"
             }
           ]
         }
@@ -1051,7 +1154,9 @@ export const copy = {
     "supportPrivacyLink": "查看隐私政策与删除范围",
     "supportItems": [
       [
-        "怎么参加测试？"
+        "怎么参加测试？",
+        null,
+        "beta"
       ],
       [
         "需要什么？",
@@ -1070,7 +1175,8 @@ export const copy = {
               "link": { "before": "安装方法见“", "route": "firmware", "label": "准备配件", "after": "”。" }
             }
           ]
-        }
+        },
+        "need"
       ],
       [
         "怎么开始？",
@@ -1098,29 +1204,20 @@ export const copy = {
               "text": sharingInstructions.zh.end
             }
           ]
-        }
+        },
+        "start"
       ],
       [
-        "怎么让它停下？",
+        "在 ChatGPT 里装服务？",
         {
           "blocks": [
             {
               "type": "p",
-              "text": "打开 SaySo 点“停止帮你点”，马上生效，不用等 ChatGPT；就算 ChatGPT 正在等你确认，也能停。屏幕还会继续共享。"
+              "text": "用“工作”对话。第一次约 5–10 分钟。链接过期就回 SaySo 点“重新开始”。"
             }
           ]
-        }
-      ],
-      [
-        "怎么结束共享？",
-        {
-          "blocks": [
-            {
-              "type": "p",
-              "text": "在 SaySo 首页点“结束共享”，确认看到“共享已结束”。还可以检查屏幕顶部的红色录屏标志是否消失。如果还在，从控制中心点录屏按钮停止。只点“停止帮你点”不会结束共享。"
-            }
-          ]
-        }
+        },
+        "setup"
       ],
       [
         "连不上 ChatGPT 或 SaySo 服务？",
@@ -1135,7 +1232,48 @@ export const copy = {
               "text": serviceDefinition.zh
             }
           ]
-        }
+        },
+        "connect"
+      ],
+      [
+        "首页显示“SaySo 服务连不上”，服务连接页却显示“服务已连接”？",
+        {
+          "blocks": [
+            {
+              "type": "p",
+              "text": "只有在 ChatGPT 里删掉或停用了 SaySo 服务时，才这样做。否则请先检查网络，再点“再试一次”。如果正在共享，先点“结束共享”。打开 SaySo → 设置 → “服务连接”，点“断开 SaySo 服务”并确认。服务没有回应也能断开。然后点“连接 ChatGPT”，重新安装。"
+            }
+          ]
+        },
+        "service-deleted"
+      ],
+      [
+        "怎么让它停下？",
+        {
+          "blocks": [
+            {
+              "type": "p",
+              "text": "打开 SaySo 点“停止帮你点”，马上生效，不用等 ChatGPT；就算 ChatGPT 正在等你确认，也能停。没有网络也能停。屏幕还会继续共享。"
+            },
+            {
+              "type": "p",
+              "text": "网页、消息、通知里的文字可能故意误导 ChatGPT，让它去点或输入你没让它做的事。允许帮你点期间请看着屏幕。打开不想让 ChatGPT 操作的银行、付款或购物 App 前，先在 SaySo 点“停止帮你点”；如果也不想让它看到，就点“结束共享”。"
+            }
+          ]
+        },
+        "stop"
+      ],
+      [
+        "怎么结束共享？",
+        {
+          "blocks": [
+            {
+              "type": "p",
+              "text": "在 SaySo 首页点“结束共享”，确认看到“共享已结束”。还可以检查屏幕顶部的红色录屏标志是否消失。如果还在，从控制中心点录屏按钮停止。只点“停止帮你点”不会结束共享。"
+            }
+          ]
+        },
+        "end-sharing"
       ],
       [
         "ChatGPT 说看不到屏幕？",
@@ -1143,10 +1281,23 @@ export const copy = {
           "blocks": [
             {
               "type": "p",
-              "text": "看看 SaySo 首页的“屏幕共享”是不是显示“共享中”。连上 ChatGPT 不会自动共享，要你点一下“开始共享”。如果已经在共享，ChatGPT 仍说看不到，请让它再看一次。"
+              "text": "看看 SaySo 首页的“屏幕共享”是不是显示“共享中”。连上 ChatGPT 不会自动共享，要你点一下“开始共享”。如果已经在共享，请用语音提问，并停在你要问的 App 里。在 ChatGPT 里打字时，或者 SaySo 在前台时，ChatGPT 看不到那个 App（SaySo 会隐藏自己的画面）。如果 ChatGPT 仍说看不到，请让它再看一次。"
             }
           ]
-        }
+        },
+        "see-screen"
+      ],
+      [
+        "ChatGPT 不帮你点？",
+        {
+          "blocks": [
+            {
+              "type": "p",
+              "text": "按顺序检查：SaySo 首页显示配件已连接；已经允许帮你点（看到“允许帮你点”就先点它）；辅助触控已打开；手机竖着拿；你停在要帮忙的 App 里，而不是 SaySo 里。SaySo 提示本月免费次数已用完时，看屏幕照常能用。"
+            }
+          ]
+        },
+        "tapping"
       ],
       [
         "配件认不出来？",
@@ -1161,7 +1312,36 @@ export const copy = {
               "link": { "before": "请查看“", "route": "firmware", "label": "准备配件", "after": "”。" }
             }
           ]
-        }
+        },
+        "accessory"
+      ],
+      [
+        "配件配不上？",
+        {
+          "blocks": [
+            {
+              "type": "p",
+              "text": "解锁 iPhone 并保持 SaySo 打开。如果之前在本地网络权限上点了“不允许”，到 iPhone 设置里重新允许 SaySo。灯闪时按一下正面按钮。"
+            },
+            {
+              "type": "p",
+              "link": { "before": "SaySo 提示“配件已和另一台 iPhone 配对”时，请查看“", "route": "firmware", "flashHash": "pair-recovery", "label": "和 iPhone 配对", "after": "”。" }
+            }
+          ]
+        },
+        "pairing"
+      ],
+      [
+        "本月免费帮你点用完了？",
+        {
+          "blocks": [
+            {
+              "type": "p",
+              "text": "看屏幕和停止照常能用。免费次数下个月恢复，或者用 SaySo Pro 不限次。请打开 SaySo App 的设置，在 SaySo Pro 下点“订阅方案”。"
+            }
+          ]
+        },
+        "free-sessions"
       ],
       [
         "怎么删除数据？",
@@ -1170,7 +1350,7 @@ export const copy = {
             {
               "type": "privacy-reference",
               "parts": [
-                "先在 SaySo 点“结束共享”，再到设置里按需要选：清除本机诊断记录、断开 SaySo 服务、移除配件。ChatGPT 里的内容在 ChatGPT 的数据管理里删。现在还删不到全部数据，详见隐私政策",
+                "先在 SaySo 点“结束共享”，再到设置里按需要选：“清除本机诊断记录”、“断开 SaySo 服务”、“移除配件”。ChatGPT 里的内容在 ChatGPT 的数据管理里删。现在还删不到全部数据，详见隐私政策",
                 { "section": 5, "label": "第 5 节" },
                 "、",
                 { "section": 6, "label": "第 6 节" },
@@ -1178,7 +1358,8 @@ export const copy = {
               ]
             }
           ]
-        }
+        },
+        "delete"
       ],
       [
         "不确定付款、发送或删除是否成功？",
@@ -1193,7 +1374,8 @@ export const copy = {
               "text": finalTapNote.zh
             }
           ]
-        }
+        },
+        "uncertain"
       ]
     ],
     "licensesTitle": "源码公开",
@@ -1215,9 +1397,9 @@ export const copy = {
         "帮我点常吃的那家。",
         "它打开外卖 App，帮你选好菜。"
       ],
-      "subscription": [
-        "帮我取消这个订阅。",
-        "它找到订阅页面。"
+      "message": [
+        "用英文帮我回 Sam，说我晚 10 分钟到。",
+        "它打好英文回复，停在发送前。"
       ],
       "setting": [
         "这个开关是干什么的？",
@@ -1238,10 +1420,15 @@ export const copy = {
         "帮我选晚饭。",
         "到最后下单那一步停下，我自己点。"
       ],
+      "message": [
+        "消息",
+        "用英文帮我回 Sam，说我晚 10 分钟到。",
+        "写好就停，发送我自己点。"
+      ],
       "subscription": [
         "订阅",
-        "帮我找到这个订阅。",
-        "带我到取消确认那一步。"
+        "帮我在网站上取消视频会员。",
+        "停在最后的取消按钮前，我自己点。"
       ],
       "setting": [
         "设置",
@@ -1252,15 +1439,15 @@ export const copy = {
     "trySaying": "可以这样说",
     "needHelp": "遇到问题？",
     "viewSupport": "查看支持页",
-    "requirementsKeyboard": "打字前先切到英文键盘。",
+    "requirementsKeyboard": requirements.zh.keyboardNote,
     "trademarkNotice": "SaySo 商标说明",
     "thirdPartyNotices": "第三方许可说明",
     "compatUnverified": "其他 USB-C iPhone 欢迎试用并告诉我们结果。",
-    "comparisonBody": "用 SaySo 时，即使你切到别的 App，ChatGPT 也能看你的 iPhone 屏幕。连上配件后，还能帮你点、打字或滑动。",
+    "comparisonBody": "接上 SaySo 配件，ChatGPT 还能帮你点、打字和滑动，你随时可以在 SaySo 里让它停。",
     "licensesIntro": "你可以阅读 SaySo 的源代码。",
     "publisherType": "个人开发者 ",
     "publisherContact": "。联系：",
-    "privacyIntro": `${serviceDefinition.zh}本政策适用于在美国、加拿大、新加坡、马来西亚、澳大利亚、新西兰和台湾使用的 SaySo。共享 iPhone 屏幕时，画面会发到你的 SaySo 服务和 ChatGPT。开发者没有自己的服务器，看不到你的画面。`,
+    "privacyIntro": `${serviceDefinition.zh}本政策适用于在美国、加拿大、新加坡、马来西亚、澳大利亚、新西兰和台湾使用的 SaySo。共享 iPhone 屏幕时，画面发到你自己 ChatGPT 账号里、由 OpenAI 托管的私人服务和 ChatGPT 本身，不会发给开发者，也不经过开发者运营的服务器。`,
     "supportContactTitle": "联系我们",
     "supportContactBody": {
       "blocks": [

@@ -13,6 +13,8 @@ export const installHelp = {
   },
 };
 
+import { RELEASE_VERSION } from "./flash-policy.js";
+
 export const flashCopy = {
   en: {
     title: "Set up the accessory",
@@ -43,9 +45,13 @@ export const flashCopy = {
     pickerCaption:
       "Example serial port chooser. Port names and numbers vary by computer.",
     portHelp:
-      "The list won’t say “SaySo”. Choose the item that appeared when you connected the accessory. On Windows it’s usually USB JTAG/serial debug unit (COM…) or USB Serial Device (COM…); on a Mac it’s usually USB JTAG/serial debug unit or a name with usbmodem. Don’t choose PCI Serial Port, which is a built-in port on your computer. If you don’t see the accessory, cancel, try another data cable or USB port, then repeat step 2.",
+      "The list won’t say “SaySo”. Choose the item that appeared when you connected the accessory.",
+    portHelp2:
+      "On Windows it’s usually USB JTAG/serial debug unit (COM…) or USB Serial Device (COM…); on a Mac it’s usually USB JTAG/serial debug unit or a name with usbmodem. Don’t choose PCI Serial Port, which is a built-in port on your computer. If you don’t see the accessory, cancel, try another data cable or USB port, then repeat step 2.",
     confirmCaption:
       "Installing the accessory software erases all data on this accessory. Installation starts when you confirm. Connect the accessory to your iPhone after it finishes.",
+    confirmShot:
+      "You’ll see this confirmation window before anything is erased.",
     progressCaption:
       "Installation and checking usually take 1–2 minutes. Keep the cable connected and the page open so installation can finish.",
     successCaption:
@@ -63,7 +69,7 @@ export const flashCopy = {
     official: "M5Stack download mode guide",
     details: "Version and verification",
     version: "Accessory software version",
-    acceptance: "Connect the accessory to your iPhone. In the SaySo app, open Settings → “SaySo accessory” and look for “Accessory software version”. If it shows 0.6.1, you can skip reinstalling.",
+    acceptance: `Connect the accessory to your iPhone. In the SaySo app, open Settings → “SaySo accessory” and look for “Accessory software version”. If it shows ${RELEASE_VERSION}, you can skip reinstalling.`,
     back: "Get started",
     support: "Troubleshooting",
     privacy: "Privacy",
@@ -72,7 +78,7 @@ export const flashCopy = {
     checking: "Checking the installation file…",
     verified: "Installation file verified.",
     failed: installHelp.en.fileCheck,
-    cdnFailed:
+    toolFailed:
       "The installation tool couldn’t load. Check your connection and reload to try again.",
     handoffTitle: "Continue on a computer",
     handoffBody:
@@ -114,8 +120,11 @@ export const flashCopy = {
       "点“开始安装”打开端口选择窗口，选中刚接入的配件，再点“连接”，让安装工具访问配件。",
     pickerCaption: "串口选择示意图。名称和端口号因电脑而异。",
     portHelp:
-      "列表里不会显示“SaySo”，找刚接入配件后出现的那一项：Windows 上通常叫 USB JTAG/serial debug unit (COM…)，也可能叫 USB 串行设备 (COM…)；Mac 上通常叫 USB JTAG/serial debug unit，或名字里带 usbmodem。不要选 PCI Serial Port，那是电脑内置的端口。如果没看到，先取消，换一根数据线或换一个 USB 口，再重做第 2 步。",
+      "列表里不会显示“SaySo”，请选刚接入配件后出现的那一项。",
+    portHelp2:
+      "Windows 上通常叫 USB JTAG/serial debug unit (COM…)，也可能叫 USB 串行设备 (COM…)；Mac 上通常叫 USB JTAG/serial debug unit，或名字里带 usbmodem。不要选 PCI Serial Port，那是电脑内置的端口。如果没看到，先取消，换一根数据线或换一个 USB 口，再重做第 2 步。",
     confirmCaption: "安装配件软件会清空此配件的所有数据。确认后开始安装。安装完成后，再把配件接到 iPhone。",
+    confirmShot: "清空配件之前，你会先看到这个确认窗口。",
     progressCaption:
       "安装和核对通常需要 1–2 分钟。保持数据线连接和网页打开，让安装能够完成。",
     successCaption: "显示“安装好了！”，表示配件可以配对了。",
@@ -132,7 +141,7 @@ export const flashCopy = {
     official: "M5Stack 官方下载模式说明",
     details: "版本和校验",
     version: "配件程序版本",
-    acceptance: "把配件接到 iPhone，在 SaySo App 打开“设置 → SaySo 配件”，查看“配件程序版本”。如果显示 0.6.1，可以跳过重装。",
+    acceptance: `把配件接到 iPhone，在 SaySo App 打开“设置 → SaySo 配件”，查看“配件程序版本”。如果显示 ${RELEASE_VERSION}，可以跳过重装。`,
     back: "开始使用",
     support: "遇到问题",
     privacy: "隐私",
@@ -141,7 +150,7 @@ export const flashCopy = {
     checking: "正在核对安装文件…",
     verified: "安装文件核对通过。",
     failed: installHelp.zh.fileCheck,
-    cdnFailed: "安装工具未能加载。请检查网络，再刷新页面重试。",
+    toolFailed: "安装工具未能加载。请检查网络，再刷新页面重试。",
     handoffTitle: "在电脑上继续",
     handoffBody:
       "点“复制链接，在电脑上打开”，再在电脑的 Chrome 或 Edge 中打开链接。安装工具需要能通过 USB 连接配件的浏览器。",

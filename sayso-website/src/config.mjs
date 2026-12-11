@@ -1,4 +1,4 @@
-export const sceneIds = ["bus", "food", "subscription", "setting"];
+export const sceneIds = ["bus", "food", "message", "setting"];
 export function installerPath(value) {
   return ["./flash/", "./accessory-install/", "./accessory-install/index.html"].includes(value)
     ? "./flash/"
@@ -142,7 +142,7 @@ export function releaseGaps(raw) {
     for (const step of [1, 2, 3])
       if (!c.screenshots.some((s) => s.step === step && s.locale === lang))
         gaps.push(`screenshot ${lang}/${step}`);
-  for (const id of ["bus", "food", "subscription"])
+  for (const id of ["bus", "food", "message"])
     if (!c.videos[id]?.webm)
       gaps.push(`video ${id}: MP4, WebM, poster, English WebVTT`);
   if (!c.releaseReady) gaps.push("releaseReady approval");

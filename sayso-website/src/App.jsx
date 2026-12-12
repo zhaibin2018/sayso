@@ -732,7 +732,7 @@ function DocumentBody({ body, privacyUrl, sectionHref, flashHref }) {
       ? <>{prose(block.link.before)}{block.link.flashHash && flashHref
         ? <a className="text-link" href={flashHref(block.link.flashHash)}><span className="link-label">{prose(block.link.label)}</span></a>
         : <Link to={block.link.route} arrow={false}>{block.link.label}</Link>}{prose(block.link.after)}</>
-      : <DocumentText text={block.text} />}</p>;
+      : <DocumentText text={block.text} sectionHref={sectionHref} />}</p>;
     const Tag = block.type === "ol" ? "ol" : "ul";
     return <Tag key={i}>{block.items.map(item => <li key={item}><DocumentText text={item} sectionHref={sectionHref} /></li>)}</Tag>;
   });

@@ -2,8 +2,8 @@ import { serviceDefinition, sharingInstructions } from "./installation.js";
 // Terminology: see your screen=看屏幕; tapping for you=帮你点; Stop tapping=停止帮你点; End sharing=结束共享.
 import { requirements, requirementGroups } from "./requirements.js";
 
-// Single source for the Terms and Privacy effective date. Change only here if release slips past 2026-12-11.
-export const documentsEffectiveDate = { en: "December 11, 2026", zh: "2026 年 12 月 11 日" };
+// Single source for the Terms and Privacy effective date. Change only here if release slips past 2026-12-12.
+export const documentsEffectiveDate = { en: "December 12, 2026", zh: "2026 年 12 月 12 日" };
 
 const appNameNote = "打开 App 要用英文名或拼音，中文 App 名的支持在完善中。";
 const finalTapNote = {
@@ -52,7 +52,7 @@ export const copy = {
         ["3. Do the last step yourself", "For anything that pays, places an order, transfers money, sends a message, deletes something, or changes account or security settings, tap the final button yourself. SaySo and ChatGPT are instructed to stop and let you confirm before these steps, but we can’t guarantee they always will. Enter card numbers, passwords and verification codes yourself."],
         ["4. When not to use SaySo", "In an emergency, contact emergency services yourself. Don’t use SaySo for medical decisions, while driving, or for anything where a mistake could put someone’s safety at risk. Don’t use it for actions with serious legal or financial consequences."],
         ["5. Your responsibility", "You’re responsible for how you use SaySo and for what you ask ChatGPT to do on your phone, including the steps you confirm. Follow the rules of the apps and websites you use with it. Some apps don’t allow automated use, so check before you use SaySo with them. This doesn’t limit the rights described in section 8."],
-        ["6. Third-party services", "ChatGPT and other OpenAI services, Apple and M5Stack each have their own terms, which apply when you use their products. Your SaySo service runs in your own ChatGPT account, so its availability, any costs and how its data is kept follow OpenAI’s rules. If OpenAI changes or stops a feature SaySo relies on, SaySo may stop working. Apple handles SaySo Pro payments, renewals and refunds, and any ChatGPT plan is billed separately by OpenAI."],
+        ["6. Third-party services", "ChatGPT and other OpenAI services, Apple and M5Stack each have their own terms, which apply when you use their products. Your SaySo service runs in your own ChatGPT account. Its availability, any costs and how the hosting platform keeps data follow OpenAI’s rules. For how the SaySo service itself cleans up data, see section 4 of the privacy policy. If OpenAI changes or stops a feature SaySo relies on, SaySo may stop working. Apple handles SaySo Pro payments, renewals and refunds, and any ChatGPT plan is billed separately by OpenAI."],
         ["7. The accessory and its firmware", "To let ChatGPT tap for you, you need an M5Stack AtomS3 Lite (C124), which you buy separately from a third party. You install the SaySo firmware on it from a browser on a computer, following the steps on this website, at your own risk. If you modify the accessory or install unofficial firmware, SaySo may not work or may act unexpectedly, and you’re responsible for the results."],
         ["8. Provided “as is”", "To the fullest extent the law allows, SaySo is provided “as is” and “as available”. We don’t promise that it will always be available, work without interruption or be free of errors. To the extent the law allows, we aren’t liable for indirect or consequential losses, such as lost profits or lost data. Nothing in these terms limits liability that the law doesn’t allow us to limit, such as for death or personal injury caused by negligence, or for fraud. Nothing in these terms limits rights you have under the consumer laws where you live that can’t be excluded, such as the consumer guarantees in Australia and New Zealand."],
         ["9. Changes and contact", `We may update these terms. The effective date at the top shows when they last changed. If we make a significant change, we’ll tell you in the app or on this website at least 30 days before it takes effect. If you don’t agree, you can stop using SaySo and cancel SaySo Pro in your Apple Account settings. If you keep using SaySo after a change takes effect, the updated terms apply. Questions: ${supportEmail}. Please don’t send passwords, pairing codes or private information shown in screenshots.`],
@@ -313,20 +313,28 @@ export const copy = {
           "blocks": [
             {
               "type": "p",
-              "text": "Shared screen images can no longer be read after 30 seconds. Some service records are usually removed or reduced after 1 to 7 days. We’re working to make cleanup more reliable."
+              "text": "SaySo normally stops letting ChatGPT read a shared screen image about 30 seconds after it reaches your SaySo service. If your screen stays the same while you share, ChatGPT may be able to read that image for longer. Some service records become eligible for removal or reduction after 1 to 7 days. They are processed when cleanup runs."
             },
             {
               "type": "p",
-              "text": "Only the latest screen image is kept for each phone. Recognized text can no longer be read after 15 seconds. Cleanup runs when a new screen replaces the image, the image expires or sharing ends."
+              "text": "Normally, the service keeps only the latest screen image for each phone. Recognized text can no longer be read after 15 seconds. When a new image replaces an older one, SaySo tries to delete the older image. After you end a share, its images may still be waiting for cleanup. The standard setup has no scheduled cleanup. Your service usually cleans up while you share your screen or while ChatGPT uses SaySo. If you stop using SaySo, the last image may stay in your private SaySo service indefinitely."
+            },
+            {
+              "type": "p",
+              "text": "Once an image expires, it can no longer be read through SaySo. Until it’s deleted, the image file is still in your private service. People or systems with direct access to that storage, such as OpenAI as the host, may still be able to retrieve it."
+            },
+            {
+              "type": "p",
+              "text": "To remove your private SaySo service, first end sharing in SaySo, then tap “Disconnect SaySo service” in Settings and delete your private SaySo service in ChatGPT. When you disconnect, the service tries to delete this phone’s screenshots and some records. We haven’t verified how or when the host clears that service’s data and backups after you delete it (see [section 6](#section-6)). Use ChatGPT’s data controls for anything already in a conversation. See [section 5](#section-5) and [section 6](#section-6)."
             },
             {
               "type": "ul",
               "items": [
-                "Cleanup can be delayed. If cleanup fails, data can remain longer, and there is currently no guaranteed maximum retention time.",
+                "Cleanup can be delayed or fail, and there is currently no guaranteed maximum retention time.",
                 "Released versions of the SaySo app (including the TestFlight beta) and the SaySo service installed from the standard package do not turn on diagnostic features that save extra screen images or action records. Those features exist only in internal development builds.",
-                "Text you ask it to type: the original text is deleted when that action finishes; if the action never finishes (times out), deletion waits for periodic background cleanup;",
+                "Text you ask SaySo to type: the original text is deleted when the action finishes. If the action times out, the text stays until cleanup runs.",
                 "Older versions could save a short message with a screen-viewing request. The request expires after two minutes. Its message becomes eligible for cleanup 24 hours after it expires.",
-                "Service cleanup does not always run on schedule. Some records, including action, pairing and device information, may contain content and have no fixed deletion time.",
+                "Some service records, including action, pairing and device information, may contain content and have no fixed deletion time.",
                 "Diagnostic records on your phone: rotate by count and size, with no guarantee of deletion within 24 hours."
               ]
             }
@@ -341,7 +349,7 @@ export const copy = {
               "type": "ul",
               "items": [
                 "**Stop tapping**: tap “Stop tapping” in SaySo. It takes effect immediately on the phone. Screen sharing continues, and tapping stays off for this share unless you allow it again.",
-                "**End sharing**: tap “End sharing”. Screens stop uploading, and SaySo tries to clear this session’s screens; this does not delete all data;",
+                "**End sharing**. Tap “End sharing”. Screens stop uploading, and once your service gets the request, ChatGPT can no longer read this session’s screens. The images wait for a later cleanup (see [section 4](#section-4)). This does not delete all data.",
                 "**End sharing when idle**: by default, SaySo automatically ends screen sharing after 15 minutes without SaySo activity in ChatGPT. You can change the idle setting in the SaySo app.",
                 "**Clear phone diagnostics**: end sharing first, then open Settings → Manage data and tap “Clear local diagnostic records”;",
                 "**Disconnect the service**: end sharing first, then go to Settings → “Disconnect SaySo service”. Connection information on the phone is deleted, and the service is asked to revoke this phone and clear some records and screenshots. If service cleanup fails, the phone still disconnects, with no option to retry afterward. You can delete your private SaySo service in ChatGPT. [See section 6](#section-6).",
@@ -623,6 +631,30 @@ export const copy = {
         "free-sessions"
       ],
       [
+        "How long are my screen images kept?",
+        {
+          "blocks": [
+            {
+              "type": "p",
+              "text": "While you share, ChatGPT can see your current screen through the private SaySo service in your own ChatGPT account. Your screen images aren’t sent to the developer. SaySo normally stops letting ChatGPT read an image about 30 seconds after receiving it. If your screen stays the same while you share, the same image may be readable for longer."
+            },
+            {
+              "type": "p",
+              "text": "Once an image expires, it can no longer be read through SaySo. The file may remain in your private service, where people or systems with direct storage access, such as OpenAI as the host, may still be able to retrieve it. After you end sharing, the files may still be waiting for cleanup. If cleanup doesn’t finish and you stop using SaySo, the last image can stay indefinitely, with no guaranteed maximum retention time."
+            },
+            {
+              "type": "privacy-reference",
+              "parts": [
+                "End sharing before opening anything private. When you’re done, tap “End sharing” while online so your service knows to stop ChatGPT from reading this session’s screens. To remove your private service, end sharing, tap “Disconnect SaySo service” in SaySo Settings, then delete your private SaySo service in ChatGPT. Use ChatGPT’s data controls for anything already in a conversation. See ",
+                { "section": 4, "label": "sections 4–6" },
+                " of the privacy policy."
+              ]
+            }
+          ]
+        },
+        "retention"
+      ],
+      [
         "How do I delete data?",
         {
           "blocks": [
@@ -767,7 +799,7 @@ export const copy = {
         ["3. 最后一步你自己来", "付款、下单、转账、发消息、删除，或者修改账号和安全设置，最后那一下请你自己点。SaySo 和 ChatGPT 被要求在这些步骤前停下来等你确认，但我们没法保证每次都会停。卡号、密码和验证码请自己输入。"],
         ["4. 这些场合不要用", "遇到紧急情况，请自己直接拨打紧急求助电话。不要用 SaySo 做看病用药的决定，开车时不要用，出错可能危及安全的事也不要用。法律或财务上后果重大的操作，也不要交给它。"],
         ["5. 你的责任", "你怎么用 SaySo、让 ChatGPT 在你手机上做什么（包括你确认的每一步），由你负责。请遵守你用 SaySo 操作的各个 App 和网站的规则。有些 App 不允许自动操作，用之前请先确认。这不影响第 8 节所说的权利。"],
-        ["6. 第三方服务", "ChatGPT 等 OpenAI 服务、Apple、M5Stack 各有自己的条款，用到它们的产品时按各自的条款执行。你的 SaySo 服务运行在你自己的 ChatGPT 账号里，能不能用、要不要付费、数据怎么保存，都按 OpenAI 的规则来。OpenAI 如果调整或停用 SaySo 依赖的功能，SaySo 可能就用不了了。SaySo Pro 的付款、续费和退款由苹果处理，ChatGPT 的套餐由 OpenAI 另外收费。"],
+        ["6. 第三方服务", "ChatGPT 等 OpenAI 服务、Apple、M5Stack 各有自己的条款，用到它们的产品时按各自的条款执行。你的 SaySo 服务运行在你自己的 ChatGPT 账号里。它能不能用、有没有费用，以及托管平台怎样保存数据，按 OpenAI 的规则。SaySo 服务自己怎样清理数据，见隐私政策第 4 节。OpenAI 如果调整或停用 SaySo 依赖的功能，SaySo 可能就用不了了。SaySo Pro 的付款、续费和退款由苹果处理，ChatGPT 的套餐由 OpenAI 另外收费。"],
         ["7. 配件和刷机", "要让 ChatGPT 帮你点，需要一个 M5Stack AtomS3 Lite（C124），由你另外向第三方购买。你按本网站的步骤，在电脑上用浏览器给它刷入 SaySo 固件，刷机风险由你自己承担。如果改装配件或刷入非官方固件，SaySo 可能用不了或做出意外操作，后果由你自己负责。"],
         ["8. 按现状提供", "在法律允许的最大范围内，SaySo 按“现状”和“现有可用状态”提供。我们不保证它始终可用、不中断或没有错误。在法律允许的范围内，对间接损失或后果性损失（比如利润损失、数据丢失），我们不承担责任。法律不允许限制的责任（比如因过失造成的人身伤亡，或欺诈），本条款不作限制。你所在地消费者法律赋予、不能排除的权利（比如澳大利亚和新西兰的消费者保障），不受本条款影响。"],
         ["9. 更新和联系", `本条款可能会更新。页面顶部的生效日期就是最近一次修改的日期。如有重大修改，我们会在生效至少 30 天前通过 App 或本网站告诉你。你不同意的，可以停止使用 SaySo，并在 Apple 账户设置里取消 SaySo Pro。修改生效后你继续使用 SaySo，就适用新版本。有问题请写信到 ${supportEmail}。请不要发送密码、配对码或截图里的隐私信息。`],
@@ -1034,20 +1066,28 @@ export const copy = {
           "blocks": [
             {
               "type": "p",
-              "text": "共享画面 30 秒后就读不到了。部分服务记录通常会在 1 到 7 天后清理或精简。我们正在改进清理流程。"
+              "text": "共享画面到了你的 SaySo 服务后，通常约 30 秒就无法再通过 SaySo 读取。如果共享时屏幕一直没变，同一张画面可能读得更久。部分服务记录满 1 到 7 天后会纳入清理或精简，实际处理要等清理运行。"
             },
             {
               "type": "p",
-              "text": "每台手机只保留最新一张画面。识别出的文字 15 秒后就读不到了。换了新画面、画面到期或结束共享时会清理。"
+              "text": "通常，每台手机只保留最新一张画面。识别出的文字 15 秒后就读不到了。换了新画面时，SaySo 会尝试删除旧画面。结束共享后，这次共享的画面也要等服务清理。标准安装没有定时清理。服务通常会在你共享屏幕或 ChatGPT 使用 SaySo 时顺带清理。如果你不再使用 SaySo，最后一张画面可能一直留在你的私人 SaySo 服务里。"
+            },
+            {
+              "type": "p",
+              "text": "画面过了读取期限，就不能再通过 SaySo 读到。只要还没删掉，图片文件就仍在你的私人服务里。能直接访问该服务存储的人或系统，例如托管方 OpenAI，仍可能取到这张图。"
+            },
+            {
+              "type": "p",
+              "text": "要移除私人 SaySo 服务，先在 SaySo 里结束共享，再到设置点“断开 SaySo 服务”，然后在 ChatGPT 里删除你的私人 SaySo 服务。断开连接时，服务只会尝试删除这台手机的截图和部分记录。删除私人服务后，托管方怎样、多久清除其中的数据和备份，我们没有核实（见[第 6 节](#section-6)）。已进入 ChatGPT 对话的内容请用 ChatGPT 的数据管理处理。详见[第 5 节](#section-5)和[第 6 节](#section-6)。"
             },
             {
               "type": "ul",
               "items": [
-                "清理可能延迟。如果清理失败，数据可能留得更久，目前没有保证的最长期限。",
+                "清理可能延迟或失败，目前没有保证的最长保存期。",
                 "SaySo App 的发布版本（包括 TestFlight 公测版）和用标准安装包装好的 SaySo 服务，都不开启会额外保存画面或操作记录的诊断功能。这类功能只在内部开发版本里有。",
-                "你让它输入的文字：这一步完成后就删掉原文；如果这一步一直没完成（超时），要等后台的定期清理才删；",
-                "旧版的看屏幕请求可以附带一段简短留言。请求两分钟后失效，失效满 24 小时后，留言会纳入定期清理。",
-                "服务清理有时会延迟。部分记录（例如操作、配对和设备信息）可能仍有内容，也没有固定的删除时间。",
+                "你让它输入的文字：这一步完成后会删除原文。如果这一步超时，原文要等清理时才会删除。",
+                "旧版的看屏幕请求可以附带一段简短留言。请求两分钟后失效。失效满 24 小时后，留言会纳入清理。",
+                "部分服务记录（例如操作、配对和设备信息）可能仍含内容，也没有固定的删除时间。",
                 "手机上的诊断记录：按数量和大小轮换，还不能保证 24 小时内删掉。"
               ]
             }
@@ -1062,7 +1102,7 @@ export const copy = {
               "type": "ul",
               "items": [
                 "**停止帮你点**：在 SaySo 点“停止帮你点”，马上在手机上生效。屏幕会继续共享，你可以在本次共享中再次允许帮你点。",
-                "**结束共享**：点“结束共享”，画面不再上传，并会尝试清掉这次的画面；这不等于删除所有数据；",
+                "**结束共享**。点“结束共享”，画面不再上传。服务收到结束请求后，ChatGPT 就不能再读这次共享的画面。这次的画面要等服务之后清理（见[第 4 节](#section-4)），这不等于删除所有数据。",
                 "**空闲后自动结束共享**：默认在 ChatGPT 里连续 15 分钟没用 SaySo 时，SaySo 会自动结束屏幕共享。你可以在 SaySo App 更改空闲设置。",
                 "**清除手机诊断**：先结束共享，再到设置 → 数据管理，点“清除本机诊断记录”；",
                 "**断开服务**：先结束共享，再到设置 →“断开 SaySo 服务”。手机上的连接信息会删掉，并请服务撤销这台手机、清理部分记录和截图。服务那边清理失败时，手机仍会断开，之后没有重试的入口。你可以在 ChatGPT 里删除你的私人 SaySo 服务，[见第 6 节](#section-6)。",
@@ -1342,6 +1382,30 @@ export const copy = {
           ]
         },
         "free-sessions"
+      ],
+      [
+        "我的画面会存多久？",
+        {
+          "blocks": [
+            {
+              "type": "p",
+              "text": "共享时，ChatGPT 可以通过你自己账号里的私人 SaySo 服务看你当前的屏幕。画面不会发给开发者。SaySo 通常在收到一张图约 30 秒后，就不再让 ChatGPT 读取它。如果共享时画面没变，同一张图可能读得更久。"
+            },
+            {
+              "type": "p",
+              "text": "过期的图不能再通过 SaySo 读到。文件可能仍存在私人服务里，能直接访问存储的人或系统（例如托管方 OpenAI）仍可能取到它。结束共享后，文件还要等服务清理。如果清理没完成，你之后也不再使用 SaySo，最后一张画面可能一直留着，目前没有保证的最长保存期。"
+            },
+            {
+              "type": "privacy-reference",
+              "parts": [
+                "打开私密内容前先结束共享。用完在联网时点“结束共享”，服务收到后 ChatGPT 就不能再读这次的画面。要移除私人服务，结束共享后先在 SaySo 设置里点“断开 SaySo 服务”，再到 ChatGPT 里删除你的私人 SaySo 服务。已进入对话的内容，用 ChatGPT 的数据管理处理。详见隐私政策",
+                { "section": 4, "label": "第 4–6 节" },
+                "。"
+              ]
+            }
+          ]
+        },
+        "retention"
       ],
       [
         "怎么删除数据？",

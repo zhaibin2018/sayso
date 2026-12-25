@@ -41,11 +41,11 @@ if (privateDocsBaseline) {
 }
 
 const firmwareRoot = "sayso-website/public/flash/firmware/";
-const firmwareVersion = "1.1.1";
+const firmwareVersion = "1.2.0";
 const firmwareFile = `sayso-c124-${firmwareVersion}.bin`;
 const firmwareFiles = new Set(["manifest.json", "release.json", firmwareFile].map(name => firmwareRoot + name));
-const firmwareHash = "2306a08a317b504c2645108fe9db47e270ad235061b5f99b264a22fdf3437287";
-const appHash = "db8ec3b3b1292d66a98d88fcd37d4bf980ec1bf035c96a2bc93a437307997aa2";
+const firmwareHash = "a9ec28adcc60eeead30dec010beb47159fd77a3723f9ad1b5133c1f33a8232ee";
+const appHash = "106994e054429e985051e49552190bc45e46628dfe72cdfd8279c7a95de06ff8";
 const bytes = readFileSync(firmwareRoot + firmwareFile);
 const release = JSON.parse(readFileSync(firmwareRoot + "release.json", "utf8"));
 const manifest = JSON.parse(readFileSync(firmwareRoot + "manifest.json", "utf8"));

@@ -2,14 +2,14 @@
   "schema": 1,
   "channel": "release",
   "releaseReady": true,
-  "version": "1.1.1",
-  "runtimeVersion": "1.1.1",
-  "sourceCommit": "3e52746f921421cf7fdb223b0d23b153c496e97e",
+  "version": "1.2.0",
+  "runtimeVersion": "1.2.0",
+  "sourceCommit": "32880a7a9bfbe2a09925fbf8bc300db031823b5f",
   "profile": "c124-production",
   "chipFamily": "ESP32-S3",
-  "file": "sayso-c124-1.1.1.bin",
-  "bytes": 672720,
-  "sha256": "2306a08a317b504c2645108fe9db47e270ad235061b5f99b264a22fdf3437287",
+  "file": "sayso-c124-1.2.0.bin",
+  "bytes": 790528,
+  "sha256": "a9ec28adcc60eeead30dec010beb47159fd77a3723f9ad1b5133c1f33a8232ee",
   "flashOffset": 0,
   "features": [
     "button_pairing",
@@ -18,7 +18,7 @@
     "cancel_current_operation"
   ],
   "missingFeatures": [],
-  "hardwareValidated": true,
+  "hardwareValidated": false,
   "publicationApproved": true,
   "usb": {
     "vid": "0x303a",
@@ -62,35 +62,40 @@
       ]
     ],
     "hid_input_bits": {
-      "3": 40,
-      "2": 40,
       "1": 64,
+      "3": 48,
       "4": 8,
       "5": 16,
       "6": 16
     },
-    "hid_report_sha256": "f4b7f7b460b0c1ecb133248de4345a8387d87cac3228a2055e790cab58687a62",
+    "hid_report_sha256": "8561a8466384e3756590773f23e10d22f430da9284cee4cf8ab6c07a408b7d49",
     "device_sha256": "8374bbe978c6ca6dab91a3bc9b19bccd9c709643dfbdf427fa0176e869244922",
-    "configuration_sha256": "3fce089daa609453c5811a4143fa73f48aeb52929f05c9ffeaa3319b244adeb2"
+    "configuration_sha256": "cd16433dbaeb2de8d77729d427ee35e00f582239a09320043451cd2d4a148b19"
   },
   "parts": [
     {
       "file": "bootloader/bootloader.bin",
       "offset": 0,
-      "bytes": 21056,
-      "sha256": "c608a7b48af9a3879ae64cd60b4f63b486a02f921e468d3a30de01d483594271"
+      "bytes": 21184,
+      "sha256": "136d75f924032a2aea34063290a4ebe060bb50ae59f7d14d68aea5c842259a86"
     },
     {
       "file": "partition_table/partition-table.bin",
       "offset": 32768,
       "bytes": 3072,
-      "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+      "sha256": "456e1ceb0b963c9dec67ab3b7533295ca204932af1073fcd5ddcf54b795b2021"
+    },
+    {
+      "file": "ota_data_initial.bin",
+      "offset": 61440,
+      "bytes": 8192,
+      "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
     },
     {
       "file": "sayso_firmware.bin",
-      "offset": 65536,
-      "bytes": 607184,
-      "sha256": "db8ec3b3b1292d66a98d88fcd37d4bf980ec1bf035c96a2bc93a437307997aa2"
+      "offset": 131072,
+      "bytes": 659456,
+      "sha256": "106994e054429e985051e49552190bc45e46628dfe72cdfd8279c7a95de06ff8"
     }
   ],
   "partitions": [
@@ -102,23 +107,30 @@
       "size": 24576
     },
     {
-      "label": "phy_init",
+      "label": "otadata",
       "type": 1,
-      "subtype": 1,
+      "subtype": 0,
       "offset": 61440,
-      "size": 4096
+      "size": 8192
     },
     {
-      "label": "factory",
+      "label": "ota_0",
       "type": 0,
-      "subtype": 0,
-      "offset": 65536,
-      "size": 1048576
+      "subtype": 16,
+      "offset": 131072,
+      "size": 3145728
+    },
+    {
+      "label": "ota_1",
+      "type": 0,
+      "subtype": 17,
+      "offset": 3276800,
+      "size": 3145728
     }
   ],
-  "appBytes": 607184,
-  "appPartitionFreeBytes": 441392,
+  "appBytes": 659456,
+  "appPartitionFreeBytes": 2486272,
   "identityIncluded": false,
   "nvsErasedPadding": true,
-  "note": "Production image assembled from pinned build artifacts. Hardware acceptance pending."
+  "note": "Signed production image. Hardware acceptance pending."
 }

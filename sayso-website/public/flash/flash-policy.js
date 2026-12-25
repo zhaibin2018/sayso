@@ -1,7 +1,7 @@
 export const PREVIEW_ONLY = false;
-export const RELEASE_VERSION = "1.1.1";
+export const RELEASE_VERSION = "1.2.0";
 export const RELEASE_SHA256 =
-  "2306a08a317b504c2645108fe9db47e270ad235061b5f99b264a22fdf3437287";
+  "a9ec28adcc60eeead30dec010beb47159fd77a3723f9ad1b5133c1f33a8232ee";
 export const INSTALLER_URL = "./vendor/esptool-js-0.7.1.bundle.js";
 export const INSTALLER_INTEGRITY =
   "sha256-E8tEzCV0sLzdVvN1CdP6x8gY8j4zM/Iul0OsvgeAtTo=";

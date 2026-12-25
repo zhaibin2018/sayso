@@ -1,6 +1,6 @@
 {
-  "name": "SaySo · AtomS3 Lite",
-  "version": "1.1.1",
+  "name": "SaySo C124 USB",
+  "version": "1.2.0",
   "new_install_prompt_erase": false,
   "new_install_improv_wait_time": 0,
   "builds": [
@@ -8,7 +8,7 @@
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "sayso-c124-1.1.1.bin",
+          "path": "sayso-c124-1.2.0.bin",
           "offset": 0
         }
       ]

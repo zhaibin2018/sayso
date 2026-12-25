@@ -17,6 +17,8 @@ import {
 } from "../public/flash/flash-policy.js";
 
 const folder = new URL("../public/flash/firmware/", import.meta.url);
+const firmwareVersion = "1.1.1";
+const appHash = "db8ec3b3b1292d66a98d88fcd37d4bf980ec1bf035c96a2bc93a437307997aa2";
 test("preparation warning waits one minute and clears during writing or completion", () => {
   assert.equal(preparationIsSlow("preparing", 1000, 60999), false);
   assert.equal(preparationIsSlow("preparing", 1000, 61000), true);
@@ -38,16 +40,19 @@ test("actual production firmware hash, manifest, partition limits and erased NVS
   const { release, manifest, bytes } = await bundle();
   assert.equal(await verifyBundle(manifest, release, bytes), release.sha256);
   assert.equal(release.usb.pid, "0x4004");
+  // From 1.2.0 the image has two program slots and a blank slot choice at 0xf000.
+  const twoSlots = release.partitions.some((p) => p.label === "otadata");
+  const appOffset = twoSlots ? 0x20000 : 0x10000;
   assert.deepEqual(
     release.parts.map((p) => p.offset),
-    [0, 0x8000, 0x10000],
+    twoSlots ? [0, 0x8000, 0xf000, appOffset] : [0, 0x8000, appOffset],
   );
   for (const { offset, bytes: length, sha256 } of release.parts) {
     assert.equal(createHash("sha256").update(bytes.subarray(offset, offset + length)).digest("hex"), sha256);
   }
-  assert.equal(release.parts[2].sha256, "db8ec3b3b1292d66a98d88fcd37d4bf980ec1bf035c96a2bc93a437307997aa2");
+  assert.equal(release.parts.at(-1).sha256, appHash);
   assert.ok(release.appPartitionFreeBytes > 0);
-  assert.deepEqual(bytes.subarray(0x9000, 0x10000), Buffer.alloc(0x7000, 255));
+  assert.deepEqual(bytes.subarray(0x9000, appOffset), Buffer.alloc(appOffset - 0x9000, 255));
   assert.deepEqual(
     (await readdir(folder)).sort(),
     [release.file, "manifest.json", "release.json"].sort(),
@@ -96,7 +101,7 @@ test("D144 only the production release and complete feature set can install", as
     installerLoaded: true,
   };
   assert.equal(PREVIEW_ONLY, false);
-  assert.equal(release.version, "1.1.1");
+  assert.equal(release.version, firmwareVersion);
   assert.equal(release.channel, "release");
   assert.deepEqual(release.missingFeatures, []);
   assert.equal(canInstall(release, ready), true);
@@ -218,7 +223,7 @@ test("flash fallbacks match the bilingual step copy, actions and folded help", a
     assert.ok(content.indexOf(t.step1Body) < content.indexOf(t.step2Body) && content.indexOf(t.step2Body) < content.indexOf(t.choose));
     assert.equal(html.split("PCI Serial Port").length, 2);
     assert.doesNotMatch(html, /Accessor(y|ies) diagram, not a photo|Diagram based on|非照片|官方结构绘制/i);
-    assert.ok(html.includes('<dd id="version">1.1.1</dd>'));
+    assert.ok(html.includes(`<dd id="version">${firmwareVersion}</dd>`));
     assert.ok(html.includes(`<code id="sha256">${RELEASE_SHA256}</code>`));
   }
 });

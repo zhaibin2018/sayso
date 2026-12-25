@@ -74,17 +74,19 @@ const appHash = "db8ec3b3b1292d66a98d88fcd37d4bf980ec1bf035c96a2bc93a437307997aa
 const bytes = readFileSync(firmwareRoot + firmwareFile);
 const release = JSON.parse(readFileSync(firmwareRoot + "release.json", "utf8"));
 const manifest = JSON.parse(readFileSync(firmwareRoot + "manifest.json", "utf8"));
-const app = release.parts?.find(part => part.offset === 0x10000);
+// From 1.2.0 the image has two program slots and a blank slot choice at 0xf000, so the program starts later.
+const appOffset = release.partitions?.some(part => part.label === "otadata") ? 0x20000 : 0x10000;
+const app = release.parts?.find(part => part.offset === appOffset);
 const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");
 if (
   sha256(bytes) !== firmwareHash || release.sha256 !== firmwareHash ||
-  sha256(bytes.subarray(0x10000)) !== appHash || app?.sha256 !== appHash ||
+  sha256(bytes.subarray(appOffset)) !== appHash || app?.sha256 !== appHash ||
   manifest.version !== firmwareVersion || release.version !== firmwareVersion ||
   release.runtimeVersion !== firmwareVersion || release.file !== firmwareFile ||
   release.profile !== "c124-production" || release.flashOffset !== 0 ||
   release.bytes !== bytes.length || release.identityIncluded !== false ||
   release.nvsErasedPadding !== true ||
-  !bytes.subarray(0x9000, 0x10000).equals(Buffer.alloc(0x7000, 255)) ||
+  !bytes.subarray(0x9000, appOffset).equals(Buffer.alloc(appOffset - 0x9000, 255)) ||
   JSON.stringify(manifest.builds) !== JSON.stringify([{chipFamily:"ESP32-S3",parts:[{path:firmwareFile,offset:0}]}])
 ) throw Error("Pinned virgin USB firmware mismatch");
 const denied=[/https:\/\/sayso\.[a-z0-9]+\.chatgpt\.site/i,/plugin_asdk_app_sites_[0-9a-f]{20,}/,/appgprj_[0-9a-f]{20,}/,/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/,/\bgh[pousr]_[A-Za-z0-9]{36,}/,/\bsk-proj-[A-Za-z0-9_-]{25,}/];

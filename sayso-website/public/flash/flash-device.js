@@ -58,6 +58,7 @@ export async function flashDevice(port, bundle, tool, onState) {
   )
     throw Error("checkFailed");
   const data = new Uint8Array(bytes);
+  const expected = tool.md5.ArrayBuffer.hash(bytes);
   const transport = new tool.Transport(port, false);
   const loader = new tool.ESPLoader({
     transport,
@@ -100,34 +101,17 @@ export async function flashDevice(port, bundle, tool, onState) {
       flashFreq: "keep",
       eraseAll: false,
       compress: true,
-      calculateMD5Hash: (image) =>
-        tool.md5.ArrayBuffer.hash(
-          image.buffer.slice(
-            image.byteOffset,
-            image.byteOffset + image.byteLength,
-          ),
-        ),
       reportProgress: (_index, written, total) =>
         onState({
           phase: "writing",
           percent: Math.min(100, Math.floor((written / total) * 100)),
         }),
     });
-    onState({ phase: "verifying", percent: 0 });
-    const readback = await loader.readFlash(
-      0,
-      data.length,
-      (_chunk, n, total) =>
-        onState({
-          phase: "verifying",
-          percent: Math.min(100, Math.floor((n / total) * 100)),
-        }),
-    );
-    try {
-      await verifyBundle(manifest, release, readback);
-    } catch {
-      throw Error("verifyFailed");
-    }
+    onState({ phase: "verifying" });
+    // The accessory hashes its own flash. Reading everything back instead can stall:
+    // the library waits 100 seconds for lost bytes that are never sent again.
+    const actual = await loader.flashMd5sum(0, data.length).catch(() => {});
+    if (actual !== expected) throw Error("verifyFailed");
     verified = true;
     onState({ phase: "restarting" });
     // Unplugging after success also restarts the accessory if the USB reset is unavailable.
@@ -138,7 +122,7 @@ export async function flashDevice(port, bundle, tool, onState) {
     try {
       await transport.disconnect();
     } catch {
-      // A verified USB device may disappear while hard-resetting. Its readback
+      // A verified USB device may disappear while hard-resetting. Its check
       // has already passed; unplugging is the instructed next step either way.
       if (!verified) failure ??= Error("connectionFailed");
     }

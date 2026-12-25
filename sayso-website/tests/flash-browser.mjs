@@ -63,10 +63,9 @@ function fakeAccessory({ serial, choose }) {
       await stage("writing");
       reportProgress(0, 100, 100);
     }
-    async readFlash(_start, length, progress) {
-      progress(null, length / 2, length);
+    async flashMd5sum() {
       await stage("verifying");
-      return written;
+      return installer.md5.ArrayBuffer.hash(written.slice().buffer);
     }
     after() { return stage("restarting"); }
   };
@@ -74,7 +73,7 @@ function fakeAccessory({ serial, choose }) {
   URL.createObjectURL = (blob) => {
     const real = createObjectURL.call(URL, blob);
     if (blob.type !== "text/javascript") return real;
-    const source = `export * from "${real}"; export const { ESPLoader, Transport } = window.installer;`;
+    const source = `import { md5 } from "${real}"; window.installer.md5 = md5; export * from "${real}"; export const { ESPLoader, Transport } = window.installer;`;
     return createObjectURL.call(URL, new Blob([source], { type: "text/javascript" }));
   };
 }
@@ -345,7 +344,8 @@ for (const lang of ["en", "zh"]) {
     await next(page, "writing");
     await heading(page, t.verifying);
     await page.waitForFunction(() => window.installer.stage === "verifying");
-    assert.equal(await label(page), "50%");
+    assert.equal(await label(page), "");
+    assert.deepEqual(await progress(page), { shown: true, value: null });
     await next(page, "verifying");
     await heading(page, t.restarting);
     assert.equal(await label(page), "");

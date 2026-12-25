@@ -1,12 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
+import { inflateSync } from "node:zlib";
 import { flashDevice } from "../public/flash/flash-device.js";
 import { languageFrom } from "../public/language.js";
 import { assertSecurity as assertInstallerSecurity } from "../sayso-install/src/lib/policy.js";
 import { preferredLanguage } from "../sayso-install/src/site-links.js";
 import { dialogCopy } from "../public/flash/flash-dialog.js";
 const root = new URL("../public/flash/firmware/", import.meta.url);
+const md5 = (bytes) => createHash("md5").update(bytes).digest();
 async function bundle() {
   const release = JSON.parse(await readFile(new URL("release.json", root)));
   const manifest = JSON.parse(await readFile(new URL("manifest.json", root)));
@@ -25,6 +28,7 @@ function fake(bundle, options = {}) {
   let reads = 0;
   let securityReads = 0;
   let spiAttached = false;
+  let flash;
   const tool = {
     Transport: class {
       constructor() {
@@ -90,19 +94,20 @@ function fake(bundle, options = {}) {
         assert.equal(config.flashMode, "keep");
         assert.equal(config.flashFreq, "keep");
         if (options.writeError) throw Error("write");
+        flash = new Uint8Array(config.fileArray[0].data);
+        if (options.badWrite) flash[0] ^= 1;
         config.reportProgress(0, 46, 100);
       }
-      async readFlash() {
-        calls.push("readback");
-        const bytes = new Uint8Array(bundle.bytes.slice(0));
-        if (options.badReadback) bytes[0] ^= 1;
-        return bytes;
+      async flashMd5sum(address, size) {
+        calls.push("check");
+        assert.equal(address, 0);
+        return md5(flash.subarray(0, size)).toString("hex");
       }
       async after() {
         calls.push("restart");
       }
     },
-    md5: { ArrayBuffer: { hash: () => "md5" } },
+    md5: { ArrayBuffer: { hash: (buffer) => md5(new Uint8Array(buffer)).toString("hex") } },
   };
   return { tool, calls };
 }
@@ -127,7 +132,7 @@ test("primary browser language and explicit preference agree across website inst
     Object.keys(dialogCopy.en).sort(),
   );
 });
-test("verified bytes pass ordered ROM checks including SPI attach before erase, write and readback", async () => {
+test("verified bytes pass ordered ROM checks including SPI attach before erase, write and check", async () => {
   const b = await bundle(),
     { tool, calls } = fake(b),
     states = [];
@@ -148,7 +153,7 @@ test("verified bytes pass ordered ROM checks including SPI attach before erase, 
     "stub",
     "erase",
     "write",
-    "readback",
+    "check",
     "restart",
     "disconnect",
   ]);
@@ -186,7 +191,7 @@ test("flash page and signed installer agree on C124 ROM security info", async ()
   assert.doesNotThrow(() => assertInstallerSecurity(boardSecurity));
   const { tool, calls } = fake(b, { security: boardSecurity });
   await flashDevice({}, b, tool, () => {});
-  assert.ok(calls.includes("readback") && calls.includes("restart"));
+  assert.ok(calls.includes("check") && calls.includes("restart"));
 
   const provisionedKeys = [
     [8, 0, 0, 0, 0, 0, 12],
@@ -254,19 +259,106 @@ test("unsupported chip, flash size, changed identity and provisioned security ca
     assert.equal(calls.at(-1), "disconnect");
   }
 });
-test("write failure and bad readback close transport and cannot report completion", async () => {
-  for (const options of [{ writeError: true }, { badReadback: true }]) {
+test("write failure and wrong flash contents close transport and cannot report completion", async () => {
+  for (const [options, message] of [
+    [{ writeError: true }, "write"],
+    [{ badWrite: true }, "verifyFailed"],
+  ]) {
     const b = await bundle(),
       { tool, calls } = fake(b, options);
-    await assert.rejects(flashDevice({}, b, tool, () => {}));
+    await assert.rejects(flashDevice({}, b, tool, () => {}), { message });
     assert.equal(calls.at(-1), "disconnect");
     assert.ok(!calls.includes("restart"));
   }
 });
-test("verified USB reset disconnect is successful; readback is still required", async () => {
+test("verified USB reset disconnect is successful; the check is still required", async () => {
   const b = await bundle(),
     { tool, calls } = fake(b, { disconnectedOnReset: true });
   await flashDevice({}, b, tool, () => {});
-  assert.ok(calls.includes("readback") && calls.includes("restart"));
+  assert.ok(calls.includes("check") && calls.includes("restart"));
   assert.equal(calls.at(-1), "disconnect");
+});
+
+// An ESP32-S3 on a serial port, as the published installer library sees it.
+// Like the real stub, it waits for each READ_FLASH block to be acknowledged and never resends.
+function serialAccessory({ loseEndOfBlock, damage, wrongMd5, silentMd5 } = {}) {
+  const END = 0xc0, ESC = 0xdb;
+  const u32 = (value) => { const b = Buffer.alloc(4); b.writeUInt32LE(value >>> 0); return b; };
+  const frame = (bytes) => Buffer.from([END, ...[...bytes].flatMap((v) => v === END ? [ESC, 0xdc] : v === ESC ? [ESC, 0xdd] : [v]), END]);
+  const unframe = (bytes) => {
+    const out = [];
+    for (let i = 1; i < bytes.length - 1; i++) out.push(bytes[i] !== ESC ? bytes[i] : bytes[++i] === 0xdc ? END : ESC);
+    return Buffer.from(out);
+  };
+  const flash = Buffer.alloc(8 << 20, 0xff);
+  let output, address, packed, stub = false, reading;
+  const send = (bytes) => output.enqueue(new Uint8Array(bytes));
+  const reply = (op, data = [], value = 0) => send(frame(Buffer.concat([Buffer.from([1, op, data.length + 2, 0]), u32(value), Buffer.from(data), Buffer.alloc(stub ? 2 : 4)])));
+  const sendBlock = () => {
+    if (reading.sent === reading.size) return send(frame(md5(flash.subarray(0, reading.size))));
+    const start = reading.sent;
+    reading.sent = Math.min(start + 4096, reading.size);
+    const bytes = frame(flash.subarray(start, reading.sent));
+    send(start / 4096 === loseEndOfBlock ? bytes.subarray(0, -1) : bytes);
+  };
+  const run = (op, data) => {
+    if (op === 0x08) for (let i = 0; i < 8; i++) reply(op, [], 1);
+    else if (op === 0x14) reply(op, Buffer.concat([Buffer.alloc(12), u32(9), u32(0)]));
+    // Registers: the SPI data register holds an 8 MB flash ID; the rest read as zero.
+    else if (op === 0x0a) reply(op, [], data.readUInt32LE(0) === 0x60002058 ? 0x174020 : 0);
+    else if (op === 0x06) { reply(op); stub = true; send(frame(Buffer.from("OHAI"))); }
+    else if (op === 0xd0) { flash.fill(0xff); reply(op); }
+    else if (op === 0x10) { address = data.readUInt32LE(12); packed = []; reply(op); }
+    else if (op === 0x11) { packed.push(data.subarray(16)); reply(op); }
+    else if (op === 0x12) {
+      inflateSync(Buffer.concat(packed)).copy(flash, address);
+      if (damage !== undefined) flash[damage] ^= 1;
+      reply(op);
+    } else if (op === 0x13) {
+      const sum = md5(flash.subarray(data.readUInt32LE(0), data.readUInt32LE(0) + data.readUInt32LE(4)));
+      if (wrongMd5) sum[15] ^= 1;
+      if (!silentMd5) reply(op, sum);
+    } else if (op === 0xd2) { reading = { sent: 0, size: data.readUInt32LE(4) }; reply(op); sendBlock(); }
+    else reply(op);
+  };
+  return {
+    flash,
+    getInfo: () => ({ usbVendorId: 0x303a, usbProductId: 0x1001 }),
+    async open() {
+      this.readable = new ReadableStream({ start(controller) { output = controller; } });
+      this.writable = new WritableStream({
+        write(bytes) {
+          const packet = unframe(bytes);
+          if (packet.length === 4) sendBlock();
+          else run(packet[1], packet.subarray(8));
+        },
+      });
+    },
+    async close() { this.readable = this.writable = null; },
+    async setSignals() {},
+  };
+}
+const library = import("../public/flash/vendor/esptool-js-0.7.1.bundle.js");
+// Reading everything back once stopped at 91% with the published library, then failed after 100 seconds.
+test("bytes lost while reading back cannot stop an installation that was written correctly", { timeout: 60000 }, async () => {
+  const b = await bundle(),
+    port = serialAccessory({ loseEndOfBlock: 177 }),
+    states = [];
+  await flashDevice(port, b, await library, (s) => states.push(s.phase));
+  assert.deepEqual(port.flash.subarray(0, b.bytes.byteLength), Buffer.from(b.bytes));
+  assert.deepEqual([...new Set(states)], ["preparing", "erasing", "writing", "verifying", "restarting"]);
+});
+test("one wrong byte, or a wrong answer from the accessory, says the check didn’t pass", { timeout: 60000 }, async () => {
+  const b = await bundle();
+  for (const options of [{ damage: 0 }, { damage: 0x9000 }, { damage: b.bytes.byteLength - 1 }, { wrongMd5: true }])
+    await assert.rejects(flashDevice(serialAccessory(options), b, await library, () => {}), { message: "verifyFailed" });
+});
+test("an accessory that never answers the check ends the installation within ten seconds", { timeout: 60000 }, async () => {
+  const b = await bundle();
+  let checking;
+  await assert.rejects(
+    flashDevice(serialAccessory({ silentMd5: true }), b, await library, (s) => { if (s.phase === "verifying") checking ??= Date.now(); }),
+    { message: "verifyFailed" },
+  );
+  assert.ok(Date.now() - checking < 10000);
 });

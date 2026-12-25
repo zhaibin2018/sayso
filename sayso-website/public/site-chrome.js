@@ -1,6 +1,7 @@
 import { getLanguage, rememberLanguage } from "./language.js";
 import { getTheme, toggleTheme, watchTheme } from "./site-preferences.js";
 
+// Pages that hold both languages pass renderLanguage. Everywhere else the language links just open the other page.
 export function initSiteChrome(renderLanguage, initialLanguage = getLanguage()) {
   const root = document.documentElement;
   const headers = [...document.querySelectorAll("[data-site-header]")];
@@ -38,8 +39,9 @@ export function initSiteChrome(renderLanguage, initialLanguage = getLanguage()) 
       link.addEventListener("click", (event) => {
         if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)
           return;
-        event.preventDefault();
         const locale = link.dataset.siteLanguage;
+        if (!renderLanguage) return rememberLanguage(locale);
+        event.preventDefault();
         setMenu(false);
         language(locale, true);
         document
@@ -52,11 +54,13 @@ export function initSiteChrome(renderLanguage, initialLanguage = getLanguage()) 
   }
   theme(getTheme());
   watchTheme(theme);
-  language(initialLanguage);
-  window.addEventListener("storage", (event) => {
-    if (event.key === "sayso-language" || event.key === null)
-      language(getLanguage());
-  });
+  if (renderLanguage) {
+    language(initialLanguage);
+    window.addEventListener("storage", (event) => {
+      if (event.key === "sayso-language" || event.key === null)
+        language(getLanguage());
+    });
+  }
   root.dataset.siteReady = "";
   return { setLanguage: (locale) => language(locale, true) };
 }

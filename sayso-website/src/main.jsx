@@ -1,10 +1,10 @@
-import React from "react";
-import { createRoot } from "react-dom/client";
-import { App } from "./App.jsx";
-import "./styles.css";
+import { hydrateRoot } from "react-dom/client";
+import { Page } from "./App.jsx";
+import { initSiteChrome } from "../public/site-chrome.js";
 
-createRoot(document.getElementById("root")).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
+// The home page arrives complete. React only takes over its content, for the scene switch and playback.
+hydrateRoot(
+  document.getElementById("main-content"),
+  <Page {...JSON.parse(document.getElementById("page-data").textContent)} />,
 );
+initSiteChrome();

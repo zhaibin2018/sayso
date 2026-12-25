@@ -1,8 +1,8 @@
 {
   "releaseReady": false,
-  "appStoreUrl": null,
-  "testFlightUrl": "https://testflight.apple.com/join/u2J9sxSv",
-  "appStoreBadge": null,
+  "appStoreUrl": "https://apps.apple.com/app/id6838294498",
+  "appStoreBadge": "assets/app-store-badge/en-us.svg",
+  "appStoreBadgeZh": "assets/app-store-badge/zh-cn.svg",
   "installerUrl": null,
   "installerPath": "./flash/",
   "repositoryUrl": "https://github.com/zhaibin2018/sayso",
@@ -38,18 +38,11 @@
       "verified": true
     }
   ],
-  "screenshots": [],
   "videos": {
-    "bus": null,
-    "food": null,
+    "hero": null,
+    "wallpaper": null,
     "message": null,
-    "setting": null
+    "reviews": null
   },
-  "servicePackage": {
-    "commit": "8a49b8c3dde84d4c1d769c875ef11f944b364739",
-    "label": "v0.13.315-20261211-plugin1.2.68",
-    "archivePath": "release/service/v0.13.315-20261211-plugin1.2.68.zip",
-    "manifestSha256": "4a82a7f82eed49d4bb3da5c32bc8dc33e7dc7746b7bf48a5d57b04580eb6c963",
-    "zipSha256": "ec597225c3bf7a197e7c73ae7101afd87add51cceb4df82fb13ee5e76099a541"
-  }
+  "serviceVersion": "1.0.0"
 }

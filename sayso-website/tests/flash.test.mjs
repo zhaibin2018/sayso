@@ -3,7 +3,9 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile, readdir } from "node:fs/promises";
 import { preparationIsSlow } from "../public/flash/flash-progress.js";
+import { requirements } from "../src/requirements.js";
 import { flashCopy, diagramAlts, installHelp } from "../public/flash/flash-copy.js";
+import { installView } from "../public/flash/flash-art.js";
 import { dialogCopy } from "../public/flash/flash-dialog.js";
 import {
   verifyBundle,
@@ -144,11 +146,11 @@ test("installer pins the local tool bundle and only requests a port from a click
   assert.doesNotMatch(html, /docs\.espressif\.com/);
 });
 
-test("flash fallbacks match the bilingual step copy, actions and diagram labels", async () => {
+test("flash fallbacks match the bilingual step copy, actions and folded help", async () => {
   const read = (file) => readFile(new URL(`../public/flash/${file}`, import.meta.url), "utf8");
   const expectedIntro = {
-    en: "SaySo uses an M5Stack AtomS3 Lite accessory (model C124, not the older ATOM Lite) that you buy separately. Follow the three steps below to install the SaySo accessory software on it. Installation usually takes 1–2 minutes.",
-    zh: "SaySo 用的配件是另外购买的 M5Stack AtomS3 Lite（型号 C124，不是老款 ATOM Lite）。按下面三步给配件装上 SaySo 配件软件，通常需要 1–2 分钟。",
+    en: "Three steps to install the accessory software on your M5Stack AtomS3 Lite (C124). It usually takes 1–2 minutes. The older ATOM Lite won’t work.",
+    zh: "三步，给 M5Stack AtomS3 Lite（C124）装好配件程序，通常 1–2 分钟。老款 ATOM Lite 不能用。",
   };
   for (const [index, lang] of ["en", "zh"].entries()) {
     const t = flashCopy[lang];
@@ -157,24 +159,31 @@ test("flash fallbacks match the bilingual step copy, actions and diagram labels"
     assert.match(html, /<script type="module" src="flash\.js"><\/script>/);
     const fields = [...html.matchAll(/<([\w-]+)\b[^>]* data-copy="([^"]+)"[^>]*>([\s\S]*?)<\/\1>/g)];
     assert.ok(fields.length > 30);
-    const text = markup => markup.replace(/<[^>]+>/g, "").replaceAll("&amp;", "&");
+    const text = markup => markup.replace(/<[^>]+>/g, "").replaceAll("&gt;", ">").replaceAll("&amp;", "&");
     for (const [, , key, value] of fields) assert.equal(text(value), t[key], key);
-    const troubleshooting = html.match(/<details open id="trouble-installing"><summary data-copy="help">[\s\S]*?<\/details>/)?.[0];
-    assert.ok(troubleshooting, `${lang}: troubleshooting is open by default`);
+    const troubleshooting = html.match(/<details id="trouble-installing"><summary data-copy="help">[\s\S]*?<\/details>/)?.[0];
+    assert.ok(troubleshooting, `${lang}: troubleshooting is folded`);
     assert.deepEqual(
       [...troubleshooting.matchAll(/data-copy="([^"]+)"/g)].map(([, key]) => key),
-      ["help", "slow", "stuck", "helpBody", "failedInstall", "official"],
+      ["help", "portHelp", "stuck", "helpBody", "pairRecovery", "pairWithoutOriginal", "official"],
     );
+    assert.match(troubleshooting, /<p id="pair-recovery" data-copy="pairRecovery">/);
+    // The three steps, each with its picture, in the order they are done; then the button, then the iPhone.
+    const visibleOrder = ["stepLabel1", "step1", "step1Body", "stepLabel2", "step2", "step2Body", "stepLabel3", "step3", "choose", "locked", "erase", "after", "done", "assistiveNext"];
+    assert.deepEqual([...html.matchAll(/data-copy="([^"]+)"/g)].map(([, key]) => key).filter((key) => visibleOrder.includes(key)), visibleOrder);
+    const visible = html.replace(/<details\b[\s\S]*?<\/details>/g, "");
+    for (const key of visibleOrder)
+      assert.ok(visible.includes(`data-copy="${key}"`), `${lang}: ${key} is not folded`);
     assert.ok(t.handoffBody.includes(t.copyLink));
-    assert.ok(t.cable.includes(lang === "en"
-      ? "One end must be USB-C for the accessory; the other end must fit your computer."
-      : "配件一端是 USB-C，另一端要能插进你的电脑。"));
-    assert.ok(t.cable.endsWith(installHelp[lang].waitForInstallation));
+    assert.ok(requirements[lang].accessory[1].includes(lang === "en"
+      ? "If your computer only has USB-A ports, use a USB-A to USB-C data cable for setup."
+      : "电脑只有 USB-A 口时，用 USB-A 转 USB-C 的数据线。"));
+    assert.ok(t.step1Body.includes(lang === "en" ? "A charge-only cable won’t work" : "只能充电的线不行"));
     assert.equal(dialogCopy[lang].confirmBody, t.confirmCaption);
     assert.ok(dialogCopy[lang].confirmBody.startsWith(lang === "en"
-      ? "Installing the accessory software erases all data on this accessory."
-      : "安装配件软件会清空此配件的所有数据。"));
-    assert.ok(dialogCopy[lang].confirmBody.endsWith(lang === "en" ? "Connect the accessory to your iPhone after it finishes." : "安装完成后，再把配件接到 iPhone。"));
+      ? "This erases everything on the accessory, including any pairing."
+      : "配件里的旧数据和配对都会清空。"));
+    assert.ok(dialogCopy[lang].confirmBody.endsWith(lang === "en" ? "Connect it to your iPhone after it finishes." : "装好以后，再接到 iPhone。"));
     assert.equal(dialogCopy[lang].install, dialogCopy[lang].confirm);
     for (const error of ["noPort", "wrongDevice"]) {
       assert.ok(dialogCopy[lang][error].includes(lang === "en"
@@ -182,24 +191,31 @@ test("flash fallbacks match the bilingual step copy, actions and diagram labels"
         : "选刚接入配件后出现的那一项（通常叫 USB JTAG/serial debug unit）"));
     }
     assert.equal(dialogCopy[lang].ok, lang === "en" ? "OK" : "知道了");
-    assert.ok(dialogCopy[lang].slow.endsWith(t.slow));
-    assert.ok(dialogCopy[lang].connectionFailed.endsWith(t.helpBody));
+    assert.ok(dialogCopy[lang].slow.endsWith(lang === "en"
+      ? "Try another data cable or USB port, then repeat step 2."
+      : "换一根数据线，或换一个 USB 口，再重做第 2 步。"));
+    assert.ok(dialogCopy[lang].connectionFailed.endsWith(installHelp[lang].serialPort));
+    for (const text of [t.helpBody, installHelp[lang].serialPort]) assert.match(text, /Arduino IDE/);
     assert.equal(dialogCopy[lang].checkFailed, t.failed);
     const [safetyIntro, buyLabel, safetyRetry] = dialogCopy[lang].safetyFailed;
     assert.match(safetyIntro, /AtomS3 Lite[ (（]+C124/);
     assert.equal(buyLabel, lang === "en" ? "Where to buy" : "去哪里买配件");
     assert.match(safetyRetry, lang === "en" ? /If it is a C124, repeat step 2/ : /如果是 C124，请重做第 2 步/);
-    assert.ok(t.pairRecovery.includes(lang === "en" ? "Paired with another iPhone" : "配件已和另一台 iPhone 配对"));
-    assert.equal(t.pairAfterReset, lang === "en"
-      ? "If SaySo asks “Accessory was reset. Pair again?”, tap “Pair again”."
-      : "如果 SaySo 提示“配件已经重置，要重新配对吗？”，请点“重新配对”。");
+    assert.ok(t.pairRecovery.includes(lang === "en" ? "“This accessory is already paired”" : "“这个配件已被配对”"));
+    assert.ok(t.pairRecovery.includes(lang === "en" ? "Remove accessory” in SaySo under Settings > SaySo accessory" : "“设置 → SaySo 配件”点“移除配件”"));
+    assert.ok(t.done.startsWith(lang === "en" ? "End sharing in SaySo first." : "先在 SaySo 里结束共享。"));
     assert.ok(t.acceptance.includes(lang === "en" ? "Accessory software version" : "配件程序版本"));
-    assert.match(html, /href="\.\.\/#\/start\?section=assistive-touch" data-copy="assistiveNext"/);
-    assert.doesNotMatch(html + await read(`images/prepare-${lang}.svg`), /leave unplugged|先别插线|电脑或 iPhone|unplugged from both/i);
-    assert.ok(html.includes(`alt="${diagramAlts.prepare[index]}"`));
-    assert.ok(html.includes(`src="images/pair-iphone-${lang}.svg" width="720" height="320" loading="lazy" alt="${diagramAlts["pair-iphone"][index]}"`));
+    assert.ok(html.includes(`href="../start/${lang === "en" ? "en/" : ""}#assistive-touch" data-copy="assistiveNext"`));
+    assert.doesNotMatch(html, /leave unplugged|先别插|connect the accessory yet|电脑或 iPhone|unplugged from both/i);
+    assert.doesNotMatch(html, /<main>[\s\S]*<img\b[\s\S]*<\/main>/);
+    const scenes = [...html.matchAll(/data-(?:step|film)="([^"]+)"/g)].map(([, name]) => name);
+    assert.deepEqual(scenes, ["connect", "hold", "choose", "phone"]);
+    for (const name of [...scenes, "replay"]) assert.ok(diagramAlts[name][index], `${lang}: ${name}`);
+    const held = lang === "en" ? "at least 2 seconds" : "2 秒以上";
+    for (const copy of [t.step2Body, diagramAlts.hold[index]])
+      assert.ok(copy.replaceAll("\u00a0", " ").includes(held), copy);
     const content = text(html);
-    assert.ok(content.indexOf(t.modeConnect) < content.indexOf(t.modeHold) && content.indexOf(t.modeHold) < content.indexOf(t.modeReady));
+    assert.ok(content.indexOf(t.step1Body) < content.indexOf(t.step2Body) && content.indexOf(t.step2Body) < content.indexOf(t.choose));
     assert.equal(html.split("PCI Serial Port").length, 2);
     assert.doesNotMatch(html, /Accessor(y|ies) diagram, not a photo|Diagram based on|非照片|官方结构绘制/i);
     assert.ok(html.includes('<dd id="version">1.1.1</dd>'));
@@ -207,41 +223,36 @@ test("flash fallbacks match the bilingual step copy, actions and diagram labels"
   }
 });
 
-test("prepare illustrations match the approved T181 source files", async () => {
-  // Keep standalone website checkouts testable when the main design worktree is absent.
-  const designHashes = {
-    en: "9e0eb0ab06c95fb3da3caec04557256f110e410061c8fb2b1345494e402b48b4",
-    zh: "b4c216103b57662fe38c79863a269c966a45c6124e8052b5224a94d12b004e05",
-  };
-  for (const [lang, expectedHash] of Object.entries(designHashes)) {
-    const filename = `prepare-${lang}.svg`;
-    const asset = await readFile(new URL(`../public/flash/images/${filename}`, import.meta.url));
-    const design = await readFile(new URL(`../../../../docs/design/prepare-20261208/${filename}`, import.meta.url))
-      .catch(error => {
-        if (error.code !== "ENOENT") throw error;
-        return null;
-      });
-    if (design) assert.deepEqual(asset, design, filename);
-    const canonical = asset.toString("utf8").replaceAll("\r\n", "\n");
-    assert.equal(createHash("sha256").update(canonical).digest("hex"), expectedHash, filename);
+test("the installation picture only shows what the installer reported", () => {
+  for (const phase of ["confirm", "preparing", "erasing", "restarting", "finished"]) {
+    const view = installView({ phase });
+    assert.equal(view.label, "", phase);
+    assert.equal(view.fill, 0, phase);
+    assert.equal(view.done, phase === "finished" ? 1 : 0, phase);
   }
+  for (const phase of ["writing", "verifying"]) {
+    assert.equal(installView({ phase, percent: 0 }).label, "0%");
+    const view = installView({ phase, percent: 43.9 });
+    assert.equal(view.label, "43%");
+    assert.equal(view.fill, 43.9);
+    assert.equal(view.done, 0);
+  }
+  for (const error of ["connectionFailed", "wrongDevice", "safetyFailed", "checkFailed", "writeFailed", "verifyFailed"]) {
+    const view = installView({ phase: "error", error });
+    assert.deepEqual([view.scene, view.label, view.fill, view.done], ["install", "", null, 0], error);
+    assert.equal(view.gap > 0, error === "writeFailed", error);
+  }
+  assert.equal(installView({ phase: "error", error: "noPort" }).scene, "choose");
 });
 
-test("pairing illustrations match the approved design byte for byte", async () => {
-  // Check the exact source hashes when the website is checked out on its own.
-  const designHashes = {
-    en: "902ff287c8dde91c076fc74bf8644d93b90d8ccfdf5c851b703eb9d7b1182c6e",
-    zh: "a7fd3f803b57ddeeccfeead81028cc2074b1be44c633ca392e392adde29ee2d7",
-  };
-  for (const [lang, expectedHash] of Object.entries(designHashes)) {
-    const filename = `pair-iphone-${lang}.svg`;
-    const asset = await readFile(new URL(`../public/flash/images/${filename}`, import.meta.url));
-    const design = await readFile(new URL(`../../../../docs/design/pair-iphone-20261208/${filename}`, import.meta.url))
-      .catch(error => {
-        if (error.code !== "ENOENT") throw error;
-        return null;
-      });
-    if (design) assert.deepEqual(asset, design, filename);
-    assert.equal(createHash("sha256").update(asset).digest("hex"), expectedHash, filename);
+test("the website no longer says pairing works while sharing", async () => {
+  const website = new URL("../", import.meta.url);
+  for (const folder of ["src/", "public/"]) {
+    const files = await readdir(new URL(folder, website), { recursive: true });
+    for (const file of files.filter((name) => /\.(?:html|js|jsx|mjs|txt|json)$/.test(name))) {
+      const source = await readFile(new URL(folder + file.replaceAll("\\", "/"), website), "utf8");
+      const content = source.replace(/<[^>]+>/g, "");
+      assert.doesNotMatch(content, /共享中也可以|You can do this while sharing is on/, folder + file);
+    }
   }
 });

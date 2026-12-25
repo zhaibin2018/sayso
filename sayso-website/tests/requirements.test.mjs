@@ -10,58 +10,35 @@ test("requirements have matching locale fields and one website/installer source"
   for (const lang of ["en", "zh"]) {
     assert.deepEqual(copy[lang].requirementGroups, requirementGroups(lang));
     assert.deepEqual(requirementGroups(lang).screen, ["phone", "chatgpt", "network"].map(key => requirements[lang][key]));
-    assert.deepEqual(requirementGroups(lang).tapping, ["verified", "accessory", "computer"].map(key => requirements[lang][key]));
-    assert.equal(copy[lang].hardware, requirements[lang].hardwareSummary);
-    assert.equal(copy[lang].free, requirements[lang].fees);
+    assert.deepEqual(requirementGroups(lang).tapping, ["tappingPhone", "accessory", "computer"].map(key => requirements[lang][key]));
+    for (const key of ["account", "keyboardNote"]) assert.equal(copy[lang][key], requirements[lang][key]);
+    // The earlier installer reads these three.
+    assert.equal(requirements[lang].fees, requirements[lang].feeParagraphs.join(lang === "en" ? " " : ""));
+    for (const key of ["compatibilityNote", "screenSummary"]) assert.equal(requirements[lang][key], requirements[lang].account);
   }
 });
 
-import {createServer} from 'vite';
-import react from '@vitejs/plugin-react';
-import React from 'react';
-import {renderToStaticMarkup} from 'react-dom/server';
-import {normalizeConfig} from '../src/config.mjs';
-test("Home, Start, Requirements and accessory setup render the shared localized requirements", async () => {
-  const server = await createServer({ configFile: false, plugins: [react()], server: { middlewareMode: true, watch: null, ws: false },
-    optimizeDeps: { noDiscovery: true, include: [] }, appType: "custom" });
-  try {
-    const { Home, Start, Requirements, Firmware } = await server.ssrLoadModule("/src/App.jsx");
-    const escape = (value) => value.replaceAll("'", "&#x27;").replaceAll("& ", "&amp; ");
+test("Home, Start and Requirements show the shared localized requirements", () => {
+    const read = (file) => readFileSync(file, "utf8").replace(/<wbr\s*\/?>|<\/?span\b[^>]*>/g, "");
+    // Only the content: the footer and the embedded configuration repeat nothing from here.
+    const main = (html) => html.slice(html.indexOf("<main"), html.indexOf("</main>"));
+    const escape = (value) => value.replaceAll("& ", "&amp; ").replaceAll(">", "&gt;");
     for (const lang of ["en", "zh"]) {
-      const props = { t: copy[lang], lang, config: normalizeConfig() };
-      const render = (Component) => renderToStaticMarkup(React.createElement(Component, props))
-        .replace(/<wbr\s*\/?>|<\/?span\b[^>]*>/g, "");
-      const home = render(Home);
-      const start = render(Start);
-      const summary = escape(requirements[lang].hardwareSummary);
-      for (const key of ["setupSummary", "compatibilityNote", "screenSummary"])
-        assert.equal(requirements[lang][key], requirements[lang].hardwareSummary);
-      for (const html of [home, start, render(Requirements)])
-        assert.equal(html.split(summary).length, 2);
-      const homeFees = home.match(/class="pricing-band".*?<\/section>/)?.[0];
-      assert.equal(homeFees?.match(/<p>/g)?.length, 3);
-      for (const paragraph of requirements[lang].feeParagraphs)
-        assert.ok(homeFees.includes(`<p>${escape(paragraph)}</p>`));
-      assert.ok(start.includes(escape(requirements[lang].fees)));
-      for (const html of [home, start]) {
-        assert.match(html, lang === "en" ? /SaySo’s free plan includes 10/ : /免费版每月还包含 10 次/);
-        assert.match(html, lang === "en" ? /“Subscription plans” under SaySo Pro/ : /在 SaySo Pro 下点“订阅方案”/);
-      }
-      const requirementsPage = render(Requirements);
-      assert.ok(requirementsPage.includes(`<p class="requirements-keyboard">${copy[lang].requirementsKeyboard}</p></section>`));
-      assert.ok(requirementsPage.includes(copy[lang].keyboardNote));
-      assert.ok(!requirementsPage.includes(copy[lang].controlCompatibility));
-      assert.equal(requirementsPage.split(copy[lang].usbRequirement).length, 2);
+      const folder = lang === "en" ? "en/" : "";
+      const home = main(read(lang === "en" ? "index.html" : "zh/index.html"));
+      const start = main(read(`public/start/${folder}index.html`));
+      const requirementsPage = main(read(`public/requirements/${folder}index.html`));
+      const buy = main(read(`public/buy/${folder}index.html`));
+      const { account, keyboardNote, feeParagraphs } = requirements[lang];
+      for (const page of [start, requirementsPage, buy]) assert.equal(page.split(escape(account)).length, 2, account);
+      for (const sentence of [keyboardNote, feeParagraphs[0]])
+        assert.equal(home.split(escape(sentence)).length, 2, sentence);
+      const fees = start.match(/class="costs".*?<\/section>/)?.[0];
+      assert.equal(fees?.match(/<p>/g)?.length, 1);
+      assert.match(start, lang === "en" ? /See prices in SaySo under Settings &gt; Subscription plans\./ : /价格在 SaySo 的“设置 → 订阅方案”里看。/);
+      assert.match(fees, lang === "en" ? /10 tapping sessions a month/ : /每月有 10 次“帮你点”/);
+      assert.ok(requirementsPage.includes(`<p class="requirements-keyboard">${keyboardNote}</p></section>`));
       for (const row of requirementRows(lang)) for (const value of row)
-        assert.ok(start.includes(escape(value)), value);
-      const firmware = render(Firmware);
-      const list = firmware.match(/class="accessory-requirements"[\s\S]*?<ul>(.*?)<\/ul>/)?.[1];
-      assert.equal(list?.match(/<li>/g)?.length, 3);
-      const label = lang === "en" ? "Start installing" : "开始安装";
-      assert.match(firmware, new RegExp(`<a class="button-primary" href="[^"]*flash/">${label}</a>`));
-      assert.ok(!home.includes(copy.zh.appNameNote));
-      const demoHeading = home.match(/<h2 id="demo-title">(.*?)<\/h2>/)?.[1].replace(/<[^>]+>/g, "");
-      assert.equal(demoHeading, escape(copy[lang].everyday.join(" ")));
+        assert.ok(requirementsPage.includes(escape(value)), value);
     }
-  } finally { await server.close(); }
 });

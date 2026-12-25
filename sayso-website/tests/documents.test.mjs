@@ -1,113 +1,236 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFile, mkdtemp, mkdir, readdir, rm } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { readFile, readdir } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { pathToFileURL } from "node:url";
+import { runInNewContext } from "node:vm";
 import { createServer } from "vite";
 import react from "@vitejs/plugin-react";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { copy, documentsEffectiveDate } from "../src/copy.js";
-import { accessorySetup, accessorySetupUrl, installation, installationMessage, installationUrl, serviceDefinition, sharingInstructions, switchingGuide } from "../src/installation.js";
+import { copy, documentsEffectiveDate, privacyEffectiveDate } from "../src/copy.js";
+import { documentParts, guidesText, privacyText, supportText, termsText } from "../src/document-text.js";
+import { installation, openAccessoryPage, serviceDefinition, stepLabel } from "../src/installation.js";
+import { requirements } from "../src/requirements.js";
 import { normalizeConfig } from "../src/config.mjs";
-import { renderEntryBeta } from "../scripts/entry-beta.mjs";
-import { assertBetaAnchors } from "../scripts/verify-beta-anchors.mjs";
+import { pagePictures, stillPicture } from "../scripts/still-picture.mjs";
+import { pagePrefix, siteUrl } from "../src/pages.js";
+import { pageProblems, publicPages } from "../scripts/page-checks.mjs";
 const read = (file) => readFile(new URL(`../${file}`, import.meta.url), "utf8");
 const normalizeLines = (value) => value.replace(/\r\n/g, "\n");
+// The generated file behind a public address. The two home pages are the build inputs, the rest is copied as is.
+const pageFile = (address) => (address === "" || address === "zh/" ? "" : "public/") + (address.endsWith(".html") ? address : address + "index.html");
+const readPage = (route, lang) => read(pageFile(route === "home" ? (lang === "en" ? "" : "zh/") : `${route}/${lang === "en" ? "en/" : ""}`));
+const bare = (html) => html.replace(/<wbr\s*\/?>|<\/?span\b[^>]*>/g, "");
+const siteFile = (address) => existsSync(new URL(`../public/${address}`, import.meta.url));
+async function withPages(run) {
+  const server = await createServer({ configFile: false, plugins: [react()], server: { middlewareMode: true, watch: null, ws: false },
+    optimizeDeps: { noDiscovery: true, include: [] }, appType: "custom" });
+  try {
+    const { Page } = await server.ssrLoadModule("/src/App.jsx");
+    const { SiteFooter } = await server.ssrLoadModule("/src/SiteChrome.jsx");
+    await run((page, lang, config) => renderToStaticMarkup(createElement(Page, { page, lang, config: normalizeConfig(config), pictures: pagePictures(page, lang, pagePrefix(page, lang)) })),
+      (lang, prefix) => renderToStaticMarkup(createElement(SiteFooter, { lang, prefix })));
+  } finally { await server.close(); }
+}
 const plain = (html) => normalizeLines(html).replace(/<[^>]*>/g, "").replaceAll("&amp;", "&").replaceAll("&#x27;", "'").replaceAll("&quot;", '"').replaceAll("&lt;", "<").replaceAll("&gt;", ">");
 const unmark = (value) => value.replaceAll("**", "");
 const legacySharingLabels = /Start\s+Broadcast|开始直播|broadcast\s+window|打开系统广播窗口/i;
 function strings(value) {
-  if (typeof value === "string") return [value.replaceAll("**", "").replace(/\[([^\]]+)\]\(#section-\d+\)/g, "$1")];
+  if (typeof value === "string") return [value.replaceAll("**", "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")];
   if (Array.isArray(value)) return value.flatMap(strings);
-  if (value?.blocks) return value.blocks.flatMap((b) => strings(b.text || b.items || b.link));
-  if (value?.route) return [value.before + value.label + value.after];
-  return [];
+  return Object.values(value ?? {}).flatMap(strings);
 }
-test("both readable policy/support locales retain all approved paragraphs and FAQ answers", async () => {
-  const config = normalizeConfig(JSON.parse(await read("public/site-config.json")));
+// Every word of a text page, in reading order.
+const documentStrings = (text, shown) => {
+  const { intro, sections } = documentParts(text, shown);
+  const words = (blocks) => blocks.flatMap((block) => strings(block.text ?? block.items));
+  return [...words(intro), ...sections.flatMap(({ title, blocks }) => [title, ...words(blocks)])];
+};
+function assertInOrder(content, words, name) {
+  let from = 0;
+  for (const text of words) {
+    const at = content.indexOf(text, from);
+    assert.ok(at >= from, `${name}: ${text}`);
+    from = at + text.length;
+  }
+}
+test("all 20 public pages read without scripts, name themselves and link to each other", async () => {
+  const html = Object.fromEntries(await Promise.all(Object.keys(publicPages).map(async (address) => [address, await read(pageFile(address))])));
+  assert.equal(Object.keys(html).length, 20);
+  assert.deepEqual(pageProblems(html, siteUrl, siteFile), []);
+  const listed = [...(await read("public/sitemap.xml")).matchAll(/<loc>([^<]*)<\/loc>/g)].map(([, url]) => url);
+  assert.deepEqual(listed.toSorted(), Object.keys(html).map((address) => siteUrl + address).toSorted());
+
+  // The checks themselves have to catch the three mistakes they exist for.
+  const broken = (address, from, to) => {
+    assert.ok(html[address].includes(from), from);
+    return pageProblems({ ...html, [address]: html[address].replace(from, to) }, siteUrl, siteFile).join("\n");
+  };
+  const title = html["buy/en/"].match(/<title>[^<]*<\/title>/)[0];
+  assert.match(broken("start/en/", /<title>[^<]*<\/title>/.exec(html["start/en/"])[0], title), /same title/);
+  assert.match(broken("buy/", `<link rel="alternate" hreflang="en" href="${siteUrl}buy/en/">`, ""), /\/buy\/: hreflang en/);
+  assert.match(broken("start/", 'href="../buy/"', 'href="../#/buy"'), /\/start\/: old link/);
+});
+
+test("one line holds the site address everywhere it is generated", async () => {
+  const files = (await readdir(new URL("../src/", import.meta.url))).map((file) => "src/" + file).concat(
+    (await readdir(new URL("../scripts/", import.meta.url))).filter((file) => file.endsWith(".mjs") && !file.endsWith(".test.mjs")).map((file) => "scripts/" + file));
+  const uses = [];
+  for (const file of files) if ((await read(file)).includes("zhaibin2018.github.io")) uses.push(file);
+  assert.deepEqual(uses, ["src/pages.js"]);
+});
+
+test("old hash links and the first language guess lead to the right address", async () => {
+  const script = await read("public/entry.js");
+  const open = (hash, { saved = null, languages = ["en-US"], search } = {}) => {
+    const moves = [];
+    runInNewContext(script, {
+      localStorage: { getItem: () => saved }, navigator: { languages },
+      location: { hash, search, replace: (target) => moves.push(target) },
+    });
+    return moves[0];
+  };
+  const zh = { languages: ["zh-CN", "en"] };
+  for (const route of ["start", "requirements", "buy", "guides", "support", "privacy", "terms", "licenses"]) {
+    assert.equal(open(`#/${route}`), `${route}/en/`);
+    assert.equal(open(`#/${route}`, zh), `${route}/`);
+    assert.equal(open(`#zh/${route}`), `${route}/`);
+  }
+  assert.equal(open("#/firmware"), "flash/");
+  assert.equal(open("#/firmware", zh), "flash/zh.html");
+  assert.equal(open("#/privacy?section=section-6"), "privacy/en/#section-6");
+  assert.equal(open("#/start?section=assistive-touch", zh), "start/#assistive-touch");
+  assert.equal(open(""), undefined);
+  assert.equal(open("", zh), "zh/");
+  assert.equal(open("#zh"), "zh/");
+  assert.equal(open("#en", zh), undefined);
+  assert.equal(open("", { ...zh, saved: "en" }), undefined);
+  assert.equal(open("", { saved: "zh" }), "zh/");
+  assert.equal(open("#/unknown"), undefined);
+  // Where the visitor came from is kept.
+  assert.equal(open("", { ...zh, search: "?ref=post" }), "zh/?ref=post");
+  assert.equal(open("#/start?section=assistive-touch", { search: "?ref=post" }), "start/en/?ref=post#assistive-touch");
+  const loads = await Promise.all(Object.keys(publicPages).map(async (address) => (await read(pageFile(address))).includes("entry.js") && address));
+  assert.deepEqual(loads.filter((value) => value !== false), [""], "only the English home page guesses");
+});
+
+test("the guide, support and privacy pages hold every approved word in order, without scripts", async () => {
   for (const lang of ["zh", "en"]) {
-    const t = copy[lang];
-    for (const route of ["support", "privacy"]) {
-      const html = await read(`public/${route}/${lang === "en" ? "en/" : ""}index.html`);
+    const t = copy[lang], up = lang === "en" ? "../../" : "../", en = lang === "en" ? "en/" : "";
+    for (const [route, words] of [
+      ["guides", [t.guides, ...documentStrings(guidesText[lang]), ...strings(t.guidesEnd)]],
+      ["support", [t.support, ...documentStrings(supportText[lang])]],
+      ["privacy", [t.privacyTitle, privacyEffectiveDate[lang], t.publisherLabel, "BIN ZHAI", "saysoapp.help@gmail.com", ...documentStrings(privacyText[lang]), t.privacyResources]],
+    ]) {
+      const html = await readPage(route, lang);
       assert.doesNotMatch(html, /\bonclick\s*=/i);
-      assert.match(html, /<script type="module" src="(?:\.\.\/)+document-language\.js"><\/script>/);
-      const content = plain(html);
-      const values = route === "privacy"
-        ? [t.privacyIntro, ...strings(t.privacySections), t.privacyResources, t.publisherLabel, "BIN ZHAI", "saysoapp.help@gmail.com"]
-        : strings(t.supportItems.map(([question, answer]) => [question, answer])).concat(strings(t.supportContactBody));
-      for (const value of values) assert.ok(content.includes(normalizeLines(value)), `${lang}/${route}: ${value}`);
-      assert.ok(html.includes(`href="${lang === "en" ? "../../" : "../"}#/${route}"`));
-      if (route === "support") {
-        for (const [, , id] of t.supportItems) assert.match(html, new RegExp(`<details[^>]*id="faq-${id}"[^>]*open`));
-        assert.match(html.replace(/<wbr\s*\/?>|<\/?span\b[^>]*>/g, ""), /id="faq-start"[\s\S]*?<p>[^<]*<a href="(?:\.\.\/)+#\/start"[^>]*>[^<]+<\/a>[^<]*<\/p><ol>/);
-        assertBetaAnchors("support-static", html, config.testFlightUrl);
-        if (!config.testFlightUrl) assert.ok(content.includes(t.supportBetaPending));
-      } else {
-        assert.match(html, /<a[^>]+href="#section-6"[^>]*>/);
-        assert.match(html, /<section id="section-6">/);
-        assert.ok(content.includes(lang === "en" ? "diagnostic data" : "诊断数据"));
-        assert.doesNotMatch(content, /diagnostic numbers|诊断数字/);
-      }
-      if (lang === "zh") assert.doesNotMatch(plain(html), /"/);
+      assertInOrder(plain(html.slice(html.indexOf("<main"))), words, `${lang}/${route}`);
+      if (lang === "zh") assert.doesNotMatch(plain(html.slice(html.indexOf("<main"), html.indexOf("</main>"))), /"/);
     }
+    const support = await readPage("support", lang);
+    const answers = [...support.matchAll(/<details id="(faq-[a-z-]+)">/g)].map(([, id]) => id);
+    assert.deepEqual(answers, ["faq-see-screen", "faq-tapping", "faq-stop", "faq-connect", "faq-accessory", "faq-change", "faq-uncertain", "faq-cancel-pro", "faq-retention"],
+      "every answer starts folded and keeps its address");
+    assert.match(support, /<section class="document-sections" id="contact">/);
+    assert.ok(support.includes(`src="${up}support.js"`));
+    for (const target of [lang === "en" ? "flash/" : "flash/zh.html", `privacy/${en}`, `privacy/${en}#contacting-support`])
+      assert.ok(support.includes(`href="${up}${target}"`), target);
+    const privacy = await readPage("privacy", lang);
+    assert.match(privacy, /<section id="contacting-support">/);
+    assert.deepEqual([...privacy.matchAll(/<section id="section-(\d+)">/g)].map((match) => Number(match[1])), [1, 2, 3, 4]);
+    assert.ok(plain(privacy).includes(lang === "en" ? "diagnostic records" : "诊断记录"));
+    assert.doesNotMatch(plain(privacy), /diagnostic numbers|诊断数字/);
   }
 });
-test("both readable terms locales include nine sections, the effective date and local navigation", async () => {
+
+test("old addresses of support answers still open the answer that replaced them", async () => {
+  const script = await read("public/support.js");
+  const ids = new Set(documentParts(supportText.en).sections.map(({ id }) => id));
+  const visit = (hash) => {
+    const opened = [];
+    runInNewContext(script, {
+      location: { hash }, addEventListener() {},
+      document: { getElementById: (id) => !ids.has(id) ? null
+        : { matches: () => id !== "contact", scrollIntoView: () => opened.push(id), set open(value) { assert.equal(value, true); } } },
+    });
+    return opened;
+  };
+  for (const [from, to] of Object.entries({ "faq-connect": "faq-connect", "faq-pairing": "faq-accessory", "faq-end-sharing": "faq-stop",
+    "faq-free-sessions": "faq-tapping", "faq-service-deleted": "faq-connect", "faq-delete": "faq-retention" }))
+    assert.deepEqual(visit("#" + from), [to]);
+  for (const hash of ["", "#contact", "#unknown"]) assert.deepEqual(visit(hash), []);
+});
+
+test("the privacy policy mentions visit counting only when an address for it is set", async () => {
+  const shown = { en: ["Website visits", "GoatCounter"], zh: ["网站访问统计", "GoatCounter"] };
+  await withPages((render) => {
+    for (const lang of ["en", "zh"]) {
+      const [off, on] = [{}, { statisticsUrl: "https://example.goatcounter.com/count" }].map((config) => render("privacy", lang, config));
+      for (const word of shown[lang]) {
+        assert.ok(plain(on).includes(word), word);
+        assert.ok(!plain(off).includes(word), word);
+      }
+      assert.ok(on.includes('href="https://www.goatcounter.com/help/privacy"'));
+      assert.doesNotMatch(on, /<script|gc\.zgo\.at|example\.goatcounter/);
+      const full = documentStrings(privacyText[lang], ["visits"]);
+      assertInOrder(plain(on), full, `${lang} on`);
+      assert.equal(full.length, documentStrings(privacyText[lang]).length + 1, "one paragraph");
+      assert.doesNotMatch(plain(on + off), /\{visits\}/);
+    }
+  });
+  assert.equal(normalizeConfig(JSON.parse(await read("public/site-config.json"))).statisticsUrl, null);
+});
+
+test("page headers open the other language's page and remember the choice", async () => {
+  const script = (await read("public/site-chrome.js")).replaceAll("\r\n", "\n").replace(/^import .*;\n/gm, "").replace("export function", "function")
+    + "\ninitSiteChrome(renderLanguage);";
+  for (const inPage of [false, true]) {
+    const remembered = [], rendered = [], clicks = {};
+    const link = { dataset: { siteLanguage: "zh" }, addEventListener: (_, handler) => { clicks.zh = handler; } };
+    const element = () => ({ dataset: {}, setAttribute() {}, getAttribute: () => "nav", addEventListener() {} });
+    const header = { ...element(), querySelector: element, querySelectorAll: () => [link] };
+    let prevented = false;
+    runInNewContext(script, {
+      renderLanguage: inPage ? (locale) => rendered.push(locale) : undefined,
+      getLanguage: () => "en", rememberLanguage: (locale) => remembered.push(locale),
+      getTheme: () => "light", toggleTheme() {}, watchTheme() {}, window: { addEventListener() {} },
+      document: { documentElement: { dataset: {} }, getElementById: element, querySelector: () => null, querySelectorAll: () => [header] },
+    });
+    clicks.zh({ preventDefault: () => { prevented = true; } });
+    assert.deepEqual(remembered, ["zh"]);
+    assert.equal(prevented, inPage, "only pages holding both languages stay where they are");
+    assert.deepEqual(rendered, inPage ? ["en", "zh"] : []);
+  }
+});
+
+test("both readable terms locales include eight sections, the effective date and local navigation", async () => {
   const config = normalizeConfig(JSON.parse(await read("public/site-config.json")));
   for (const lang of ["zh", "en"]) {
     const en = lang === "en";
-    const prefix = en ? "../../" : "../";
-    const suffix = en ? "en/" : "";
-    const html = await read(`public/terms/${suffix}index.html`);
-    const privacy = await read(`public/privacy/${suffix}index.html`);
+    const html = await readPage("terms", lang);
     const content = plain(html);
-    const terms = copy[lang].termsDocument;
-    assert.ok(html.includes(`<html lang="${en ? "en" : "zh-CN"}">`));
-    assert.ok(html.includes(`src="${prefix}document-language.js"`));
-    assert.ok(html.includes(`href="${en ? "../" : "./en/"}" data-language="${en ? "zh" : "en"}"`));
-    assert.ok(html.includes(`href="${prefix}#/terms"`));
+    assert.ok(html.includes(`href="${en ? "../../terms/" : "../terms/en/"}" data-site-language="${en ? "zh" : "en"}"`));
     assert.ok(content.includes(en ? `Effective date: ${documentsEffectiveDate.en}` : `生效日期：${documentsEffectiveDate.zh}`));
     assert.ok(content.includes(config.publisherName));
     assert.ok(html.includes(`href="mailto:${config.supportEmail}"`));
     assert.deepEqual([...html.matchAll(/<section id="section-(\d+)">/g)].map(match => Number(match[1])),
-      [1, 2, 3, 4, 5, 6, 7, 8, 9]);
-    for (const value of strings(terms.sections(config.supportEmail))) assert.ok(content.includes(value), value);
+      [1, 2, 3, 4, 5, 6, 7, 8]);
+    assertInOrder(content, documentStrings(termsText[lang]), lang);
     assert.match(html, /href="https:\/\/www\.apple\.com\/legal\/internet-services\/itunes\/dev\/stdeula\/"[^>]*target="_blank" rel="noopener noreferrer"/);
-    const footer = `href="${prefix}privacy/${suffix}">${copy[lang].privacy}</a><a href="${prefix}terms/${suffix}">${copy[lang].terms}</a>`;
-    assert.ok(html.includes(footer) && privacy.includes(footer));
   }
 });
-test("short link keeps a single immutable release pointer and shares only the language preference", async () => {
+test("the install page is generated for the configured service version", async () => {
   const html = await read("public/install/index.html");
+  const { renderInstallDocument } = await import("../scripts/install-document.mjs");
+  const { serviceVersion } = JSON.parse(await read("public/site-config.json"));
+  assert.equal(normalizeLines(html), renderInstallDocument(serviceVersion));
   assert.doesNotMatch(html, /\bonclick\s*=/i);
-  assert.match(html, /<script type="module" src="\.\.\/document-language\.js"><\/script>/);
-  const commits = [...html.matchAll(/github(?:usercontent)?\.com\/zhaibin2018\/sayso\/(?:blob\/|tree\/)?([a-f0-9]{40})\//g)].map((m) => m[1]);
-  const config = JSON.parse(await read("public/site-config.json"));
-  if (!config.servicePackage) {
-    assert.equal(commits.length,0);
-    assert.match(html,/The compatible SaySo service package isn’t available yet/);
-    assert.match(plain(html),/适用的 SaySo 服务安装包还未开放/);
-    assert.match(html,/<p>[^<]*<a href=['"]\.\.\/#\/start['"]>Get started<\/a>/);
-    assert.match(html.replace(/<wbr\s*\/?>|<\/?span\b[^>]*>/g, ""),/<p>[^<]*<a href=['"]\.\.\/#\/start['"]>开始使用<\/a>/);
-    assert.doesNotMatch(html,/data-copy-message/);
-  } else {
-    assert.deepEqual([...new Set(commits)], [config.servicePackage.commit]);
-    for (const field of [config.servicePackage.archivePath, config.servicePackage.manifestSha256, config.servicePackage.zipSha256]) {
-      assert.equal(html.split(field).length - 1, 2);
-    }
-  }
-  assert.equal(installationMessage.zh, `请帮我安装 SaySo 服务：${installationUrl}`);
-  assert.equal(installationMessage.en, `Please install the SaySo service for me: ${installationUrl}`);
+  assert.match(html, /<meta name="robots" content="noindex">/);
+  assert.match(html, /<script type="module" src="\.\/install\.js"><\/script>/);
   for (const [lang, locale] of Object.entries(installation)) {
     assert.ok(plain(html).includes(serviceDefinition[lang]));
-    assert.equal(locale.connection.steps.length, 2);
-    assert.equal(locale.controlSteps.length, 2);
-    for (const [title, , , faq] of locale.controlSteps) {
-      assert.ok(title);
-      assert.ok(faq === "flash" || copy.en.supportItems.some(item => item[2] === faq));
-    }
+    assert.equal(locale.connection.steps.length, 4);
   }
   assertInstallFooters(html);
 });
@@ -118,118 +241,42 @@ function assertInstallFooters(html) {
   for (const [index, footer] of sections.entries()) {
     const languagePath = index === 0 ? "en/" : "";
     assert.deepEqual([...footer.matchAll(/href="([^"]+)"/g)].map((match) => match[1]),
-      ["../#/start", `../support/${languagePath}`, `../privacy/${languagePath}`, "../flash/"]);
+      [`../start/${languagePath}`, `../support/${languagePath}`, `../privacy/${languagePath}`, index === 0 ? "../flash/" : "../flash/zh.html"]);
     assert.doesNotMatch(footer, /·/);
   }
 }
 
-test("compatible package requires both pinned digests and every ordered migration", async () => {
-  const { verifiedPackage } = await import("../scripts/service-package.mjs");
-  const { createHash } = await import("node:crypto");
-  const hash = s => createHash("sha256").update(s).digest("hex");
-  const commit = "a".repeat(40), label = "v0.13.302-test", archivePath = "release/service/"+label+".zip";
-  const skills = Array.from({length:10},(_,i)=>"sayso-test-"+i);
-  const migrations = Array.from({length:41},(_,i)=>({path:"mcp/drizzle/"+String(i).padStart(4,"0")+"_test.sql",sha256:hash("fixture")}));
-  const files = ["INSTALL.md","mcp/worker/index.ts","mcp/lib/share-control.ts","mcp/contracts/current-actions.json",...skills.map(s=>"plugins/sayso/skills/"+s+"/SKILL.md")].map(path=>({path,sha256:hash("fixture")})).concat(migrations).map(f=>({...f,bytes:7}));
-  const manifest={version:"0.13.302",skill_version:"1.2.64",release_label:label,skills,migrations,files};
-  const {spawnSync}=await import("node:child_process");
-  function makeArchive(body) {
-    const program=[
-      "import io,json,sys,zipfile",
-      "m=json.load(sys.stdin); out=io.BytesIO(); prefix=m['release_label']+'/'",
-      "with zipfile.ZipFile(out,'w') as z:",
-      " z.writestr(prefix+'manifest.json',json.dumps(m,ensure_ascii=False,separators=(',',':')))",
-      " for f in m['files']: z.writestr(prefix+f['path'],sys.argv[1])",
-      "sys.stdout.buffer.write(out.getvalue())"
-    ].join("\n");
-    const result=spawnSync(process.platform==="win32"?"python":"python3",["-c",program,body],{input:JSON.stringify(manifest)});
-    assert.equal(result.status,0);
-    return result.stdout;
-  }
-  let archive=makeArchive("fixture");
-  const pin=()=>({commit,label,archivePath,manifestSha256:hash(JSON.stringify(manifest)),zipSha256:hash(archive)});
-  const load=async url=>new Response(url.endsWith("manifest.json")?JSON.stringify(manifest):url.endsWith(".zip")?archive:"fixture");
-  assert.ok((await verifiedPackage(pin(),load)).guideURL.includes(commit));
-  await assert.rejects(verifiedPackage({...pin(),zipSha256:"0".repeat(64)},load),/digest/);
-  archive=makeArchive("changed");
-  await assert.rejects(verifiedPackage(pin(),load),/Archive contents/);
-  const latestLabel = "v0.13.310-test";
-  const latest = { ...pin(), label: latestLabel, archivePath: `release/service/${latestLabel}.zip` };
-  Object.assign(manifest, { release_label: latestLabel, version: "0.13.310", skill_version: "1.2.65" });
-  archive = makeArchive("fixture");
-  const latestPin = () => ({ ...latest, manifestSha256: hash(JSON.stringify(manifest)), zipSha256: hash(archive) });
-  await assert.rejects(verifiedPackage(latestPin(), load), /Incompatible/);
-  migrations.push({path:"mcp/drizzle/0041_test.sql",sha256:hash("fixture")});
-  files.push({...migrations.at(-1),bytes:7});
-  archive = makeArchive("fixture");
-  assert.equal((await verifiedPackage(latestPin(), load)).pluginVersion, "1.2.65");
-  const previousLabel = "v0.13.309-test";
-  Object.assign(manifest, { release_label: previousLabel, version: "0.13.309" });
-  archive = makeArchive("fixture");
-  assert.equal((await verifiedPackage({
-    ...latestPin(), label: previousLabel, archivePath: `release/service/${previousLabel}.zip`,
-  }, load)).version, "0.13.309");
-  Object.assign(manifest, { release_label: latestLabel, version: "0.13.310", skill_version: "1.2.64" });
-  await assert.rejects(verifiedPackage(latestPin(), load), /Incompatible/);
-  Object.assign(manifest, { release_label: label, version: "0.13.302", skill_version: "1.2.64" });
-  manifest.migrations.splice(40);
-  await assert.rejects(verifiedPackage(pin(),load),/Incompatible/);
-  const archivedLabel = "v0.13.300-test";
-  await assert.rejects(verifiedPackage({
-    ...pin(), label: archivedLabel, archivePath: `release/service/${archivedLabel}.zip`,
-  }, () => assert.fail("Archived versions must be rejected before reading the package")), /Invalid service package pin/);
-});
-
-test("both installation languages retain the raw message and localized technical fields", async () => {
-  const {renderInstallDocument}=await import("../scripts/install-document.mjs");
-  const fields={commit:"a".repeat(40),label:"v0.13.302-test",version:"0.13.302",pluginVersion:"1.2.64",guideURL:"https://example.invalid/INSTALL.md",manifestURL:"https://example.invalid/manifest.json",archiveURL:"https://example.invalid/package.zip",manifestSha256:"a".repeat(64),zipSha256:"b".repeat(64)};
-  const html=renderInstallDocument(fields);
-  assert.equal((html.match(/data-copy-message/g)||[]).length,2);
-  for(const lang of ["zh","en"]) assert.ok(plain(html).includes(installationMessage[lang]));
-  for(const name of ["公开提交","Public commit","清单 SHA-256","Manifest SHA-256","0.13.302","1.2.64"]) assert.ok(plain(html).includes(name));
-  assert.match(html,/<wbr>/);
-  const introductions = {
-    en: ['Install the SaySo service', 'Start in the SaySo app by tapping “Connect ChatGPT”.', "Don't have the app yet? See ", 'Get started', '.'],
-    zh: ['安装 SaySo 服务', '请从 SaySo App 点“连接 ChatGPT”开始。', '还没装 App？看“', '开始使用', '”。'],
+test("both installation languages show the approved text and the versioned package without scripts", async () => {
+  const { renderInstallDocument } = await import("../scripts/install-document.mjs");
+  const html = renderInstallDocument("1.2.3");
+  const approved = {
+    en: [
+      "Install or update the SaySo service",
+      "Your private SaySo service is hosted by OpenAI in your ChatGPT account. Who can access it depends on the Site’s sharing settings and workspace permissions.",
+      "First-time setup: On your iPhone, open SaySo, tap “Connect ChatGPT”, and send the message SaySo filled in for you. ChatGPT installs it for you.",
+      "Update: When SaySo says your service has an update, tap it and send the message SaySo filled in for you. When ChatGPT says it’s done, go back to SaySo. You won’t need to reconnect.",
+      "Only send the message SaySo filled in for you. Don’t use install links from anywhere else.",
+      "Don’t have the app yet? See the setup guide.",
+      "For ChatGPT: Download https://zhaibin2018.github.io/sayso/install/sayso-1.2.3.zip, unzip it, and open INSTALL.md inside. To connect or install, follow only “Install SaySo”. To install only the skills, follow only “Install the skills”. To update, follow only “Update SaySo” and never create a new Site.",
+    ],
+    zh: [
+      "安装或更新 SaySo 服务",
+      "你的私人 SaySo 服务由 OpenAI 托管在你的 ChatGPT 账号中。可见范围由站点的共享设置和工作区权限决定。",
+      "第一次安装：在 iPhone 上打开 SaySo，点“连接 ChatGPT”，发送已填好的消息。ChatGPT 会替你安装。",
+      "更新：SaySo 提示服务有新版本时，点它，在 ChatGPT 里发送已填好的消息。等 ChatGPT 说更新好了，再回到 SaySo。不用重新连接。",
+      "只发送 SaySo 里填好的消息，不要用别处给的安装网址。",
+      "还没装 App？看“安装指南”。",
+      "给 ChatGPT：下载 https://zhaibin2018.github.io/sayso/install/sayso-1.2.3.zip ，解压，打开里面的 INSTALL.md。用户要连接或安装，只照“Install SaySo”做；用户只要装技能，只照“Install the skills”做；用户要更新，只照“Update SaySo”做，不要新建站。",
+    ],
   };
-  for (const rendered of [html, renderInstallDocument(null)]) {
-    for (const [lang, [title, start, before, label, after]] of Object.entries(introductions)) {
-      const section = rendered.match(new RegExp(`<section id="${lang}"[^>]*>(.*?)</section>`))[1];
-      const intro = section.split("<details>")[0];
-      assert.ok(plain(intro).startsWith(title + serviceDefinition[lang] + start + before + label + after));
-      assert.ok(intro.includes(`<a href="../#/start">${label}</a>`));
-      assert.ok(!intro.includes(installationMessage[lang]));
-      assert.doesNotMatch(intro, /data-copy-message|Manifest SHA-256|清单 SHA-256/);
-    }
+  for (const [lang, expected] of Object.entries(approved)) {
+    const section = html.match(new RegExp(`<section id="${lang}"[^>]*>(.*?)<footer>`, "s"))[1];
+    assert.deepEqual([...section.matchAll(/<(h1|p)>(.*?)<\/\1>/gs)].map(([, , text]) => plain(text)), expected);
+    assert.ok(section.includes('<a href="./sayso-1.2.3.zip">https://zhaibin2018.github.io/sayso/install/sayso-1.2.3.zip</a>'));
+    assert.ok(section.includes(`<a href="../start/${lang === "en" ? "en/" : ""}">`));
   }
-  const technicalCopy = plain(html);
-  assert.match(technicalCopy, /Keep the connection request from the iPhone and follow the guide to return to SaySo\./);
-  assert.match(technicalCopy, /The user confirms any authorization ChatGPT asks for\./);
-  assert.match(technicalCopy, /ChatGPT 弹出的授权由用户自己确认。/);
-  assert.match(technicalCopy, /Report installation, scheduled cleanup and phone connection separately\./);
-  assert.match(technicalCopy, /分别报告安装、定期清理和手机连接情况。/);
-  assert.doesNotMatch(technicalCopy, /installing the SaySo service from a computer|用电脑安装 SaySo 服务/);
+  assert.doesNotMatch(html, /<details|<button|SHA-256/);
   assertInstallFooters(html);
-});
-
-test("an invalid package replaces stale install links and fails generation", async () => {
-  const { installDocument } = await import("../scripts/install-document.mjs");
-  const directory = await mkdtemp(join(tmpdir(), "sayso-install-page-"));
-  const page = join(directory, "install", "index.html");
-  try {
-    await mkdir(join(directory, "install"));
-    const { writeFile } = await import("node:fs/promises");
-    await writeFile(page, '<a data-copy-message href="https://example.invalid/package.zip">Stale</a>');
-    await assert.rejects(installDocument(pathToFileURL(directory + "/"), { commit: "invalid" }), /Invalid service package/);
-    const html = await readFile(page, "utf8");
-    assert.doesNotMatch(html, /data-copy-message|package\.zip|For ChatGPT/);
-    assertInstallFooters(html);
-  } finally {
-    await rm(page);
-    const { rmdir } = await import("node:fs/promises");
-    await rmdir(join(directory, "install"));
-    await rmdir(directory);
-  }
 });
 
 function stringsWithStraightQuotes(value, path = "zh") {
@@ -240,180 +287,245 @@ function stringsWithStraightQuotes(value, path = "zh") {
 }
 
 test("Chinese copy contains no ASCII double quotes and the scan identifies a nested bad value", () => {
-  assert.deepEqual(stringsWithStraightQuotes(copy.zh), []);
+  assert.deepEqual(stringsWithStraightQuotes([copy.zh, installation.zh, guidesText.zh, supportText.zh, privacyText.zh, termsText.zh]), []);
   assert.deepEqual(stringsWithStraightQuotes({ support: ['点"共享"'] }), [["zh.support.0", '点"共享"']]);
 });
 
-test("interactive documents and setup use the reviewed bilingual links and button names", async () => {
-  assert.equal(accessorySetup.en.path, "flash/");
-  assert.equal(accessorySetup.zh.path, "flash/?lang=zh");
-  assert.equal(accessorySetup.zh.url, new URL("?lang=zh", accessorySetupUrl).href);
-  const server = await createServer({ configFile: false, plugins: [react()], server: { middlewareMode: true, watch: null, ws: false },
-    optimizeDeps: { noDiscovery: true, include: [] }, appType: "custom" });
-  try {
-    const { Home, Start, Support, Privacy, Guides, Licenses, Requirements } = await server.ssrLoadModule("/src/App.jsx");
-    for (const lang of ["en", "zh"]) {
-      const props = { t: copy[lang], lang, config: normalizeConfig() };
-      const render = (Component) => renderToStaticMarkup(createElement(Component, props));
-      const support = render(Support);
-      const start = render(Start);
-      const home = render(Home);
-      const guides = render(Guides);
+test("the setup guide, help and guide use the reviewed bilingual links and button names", async () => {
+  // Said wherever tapping is explained: the last tap, card details, tricks on the screen, mistakes.
+  const safety = {
+    en: { home: ["payments", "This isn’t guaranteed, so watch while it works."],
+      start: ["ChatGPT can make mistakes, so watch while it taps. For payments, orders, sending and deleting, make the final tap yourself.", "can try to trick ChatGPT"],
+      guides: ["For payments, orders, sending and deleting, SaySo tells ChatGPT to leave the final tap to you.", "End sharing before you enter or view card numbers, passwords or verification codes.", "Watch for tricks on screen", "Watch your screen whenever ChatGPT can tap for you."],
+      support: ["Check the app before you try again.", "Banking and payment apps and protected videos may not be visible to ChatGPT"],
+      privacy: ["End sharing before you enter or view card numbers, passwords or verification codes."],
+      terms: ["Do the last step yourself for anything that pays, places an order, transfers money, sends a message, deletes something, or changes account or security settings."] },
+    zh: { home: ["付款", "不能保证每次都会这样，请看着它操作。"],
+      start: ["ChatGPT 可能会点错，它操作时请看着。付款、下单、发送和删除，最后一下请你自己点。", "可能故意误导 ChatGPT"],
+      guides: ["遇到付款、下单、发送和删除，SaySo 会要求 ChatGPT 把最后一下留给你。", "输入或查看卡号、密码、验证码之前，先结束共享。", "屏幕上的字可能会骗它", "它能帮你点的时候，请看着屏幕。"],
+      support: ["先到那个 App 里核对，别反复重试。", "银行、支付等 App 和受保护的视频可能会隐藏画面"],
+      privacy: ["输入或查看卡号、密码、验证码之前，先结束共享。"],
+      terms: ["付款、下单、转账、发消息、删除，或者修改账号和安全设置，最后那一下请你自己点。"] },
+  };
+  for (const lang of ["en", "zh"]) {
+      const t = copy[lang];
+      const [home, start, support, guides, requirementsPage, licenses, privacy, terms] = await Promise.all(
+        ["home", "start", "support", "guides", "requirements", "licenses", "privacy", "terms"].map((route) => readPage(route, lang)));
       const labels = installation[lang];
-      const sharing = sharingInstructions[lang];
-      const setup = accessorySetup[lang];
-      const work = lang === "en" ? "Work" : "工作";
-      const chat = lang === "en" ? "Chat" : "聊天";
-      const staticStart = await read(`public/start/${lang === "en" ? "en/" : ""}index.html`);
-      for (const [html, prefix] of [[start, ""], [staticStart, lang === "en" ? "../../" : "../"]]) {
-        assert.ok(plain(html).includes(labels.title + labels.before + props.t.startPrerequisite + props.t.beforeSub + labels.phone));
-        const withoutBreaks = html.replace(/<wbr\s*\/?>|<\/?span\b[^>]*>/g, "");
-        assert.ok(withoutBreaks.includes(`<h2 id="control-title">${labels.optional}</h2>`));
-        const setupPath = (prefix || "/") + setup.path;
-        assert.ok(plain(html).includes(labels.controlSteps[0][1]));
-        assert.ok(withoutBreaks.includes(`<a class="document-link" href="${setupPath}">${setup.page}</a>`));
-        assert.ok(withoutBreaks.includes(`<div class="link-row accessory-step-links"><a class="button-primary text-link" href="${setupPath}">${setup.open}</a><a href="${prefix}#/buy">${lang === "en" ? "Where to buy" : props.t.buy}</a>`));
-        assert.ok(withoutBreaks.includes(`<p class="install-prompt">${setup.url}</p>`));
-        assert.match(withoutBreaks, new RegExp(`<button[^>]+data-copy-accessory-link[^>]*>${setup.copy}</button>`));
-        assert.match(withoutBreaks, new RegExp(`<strong>“${work}”</strong>`));
-        assert.match(withoutBreaks, new RegExp(`<strong>“${chat}”</strong>`));
-        assert.equal((html.match(/<ol class="setup-actions" type="a">/g) ?? []).length, 3);
-        const help = html.match(/<div class="details-content start-help">(.*?)<\/div>/s)[1];
-        assert.ok(plain(help).startsWith(props.t.approve));
-        assert.ok(!plain(help).includes(props.t.requirementGroups.screen[1][1]));
-        const assistive = plain(html.slice(html.indexOf('id="assistive-touch"'), html.indexOf('class="setup-detail tapping-permissions"')));
-        assert.ok(assistive.includes(labels.assistiveTouch.summary));
-        assert.ok(assistive.includes(labels.assistiveTouch.steps.join("")));
-        assert.ok(assistive.includes(labels.assistiveTouch.confirm));
-        assert.doesNotMatch(assistive, /In SaySo, tap “Open Settings”|在 SaySo 点“打开设置”/);
-      }
-      assert.doesNotMatch(support + render(Privacy), /Read without scripts|无需脚本阅读|href="[^"]*(?:support|privacy)\/(?:en\/)?"/);
-      assert.match(support.replace(/<wbr\s*\/?>|<\/?span\b[^>]*>/g, ""), /id="faq-start"[\s\S]*?<p>[^<]*<a href="#\/start"[^>]*>[^<]+<\/a>[^<]*<\/p><ol>/);
-      for (const html of [start, support, guides]) {
-        assert.ok(plain(html).includes(unmark(sharing.steps.join("")) + sharing.accessoryPrompt));
-      }
+      const open = openAccessoryPage[lang];
+      const up = lang === "en" ? "../../" : "../", en = lang === "en" ? "en/" : "";
+      const setupPath = up + (lang === "en" ? "flash/" : "flash/zh.html");
+      assert.ok(bare(start).includes(`<h2 class="part" id="control-title">${labels.optional}</h2>`));
+      assert.ok(bare(start).includes(`<a href="${setupPath}" class="text-link button-primary">${open}</a>`));
+      for (const target of [`${setupPath}#trouble-installing`, `${up}support/${en}#faq-connect`, `${up}support/${en}#faq-see-screen`, `${up}support/${en}#faq-accessory`,
+        `${up}requirements/${en}`, `${up}guides/${en}`, `${up}support/${en}`])
+        assert.ok(start.includes(`href="${target}"`), target);
+      assert.doesNotMatch(start, /cant-find-work|start\/images\/(?:old-3|new-1|new-3)\.png/);
       for (const html of [home, start, support, guides]) {
         assert.doesNotMatch(plain(html), legacySharingLabels);
       }
-      assert.equal(sharing.steps.length, 5);
-      assert.ok(plain(home).includes(unmark(sharing.short)));
-      for (const html of [home, render(Requirements)]) {
-        assert.ok(html.includes(`href="/${setup.path}"`));
-        assert.ok(plain(html).includes(setup.open));
-      }
-      assert.ok(plain(home).includes(sharing.example));
-      assert.ok(plain(start).includes(labels.sharingResult));
+      assert.ok(requirementsPage.includes(`href="${setupPath}"`));
+      assert.ok(plain(requirementsPage).includes(open));
       assert.doesNotMatch(start, /View installation message|查看安装消息|desktop-install-title/);
-      assert.ok(start.includes(switchingGuide));
       const connection = plain(start);
-      assert.ok(connection.includes(unmark(labels.workChat)));
-      assert.ok(connection.indexOf(serviceDefinition[lang]) < connection.indexOf(unmark(labels.workChat)));
-      assert.ok(connection.includes(unmark(labels.connection.steps.join("") + labels.connection.recovery)));
-      assert.ok(plain(start).includes(labels.sharingResult));
-      assert.ok(!connection.includes(labels.install.expected));
-      assert.ok(start.includes("id=\"assistive-touch\""));
-      assert.equal(labels.assistiveTouch.steps.length, 7);
+      assert.ok(connection.includes(labels.connection.recovery));
       assert.doesNotMatch(connection, /Settings did not open|记住你的确认|没能打开设置/);
-      assert.ok(connection.includes(labels.permissions.title + labels.permissions.body));
-      assert.ok(connection.indexOf(labels.permissions.title) < connection.indexOf(labels.tapping.title));
-      for (const text of Object.values(labels.tapping)) assert.ok(connection.includes(text));
-      assert.ok(plain(start).includes(lang === "en" ? "Start pairing" : "开始配对"));
-      assert.ok(plain(start).includes(copy[lang].approve));
-      assert.doesNotMatch(copy[lang].approve, /[.。]$/);
-      assert.ok(plain(support).includes(copy[lang].supportBetaPending));
-      assert.equal(plain(home).split(copy[lang].finalTapNote).length - 1, 1);
-      assert.equal(plain(start).split(copy[lang].finalTapNote).length - 1, 1);
-      assert.ok(plain(home).includes(copy[lang].sceneFinalTap));
-      assert.ok(plain(guides).includes(copy[lang].finalTapNote));
-      if (lang === "zh") {
-        assert.ok(!plain(home).includes(copy.zh.appNameNote));
-        assert.ok(connection.includes(copy.zh.appNameNote + copy.zh.keyboardNote));
-        assert.ok(plain(guides).includes(copy.zh.appNameNote + copy.zh.keyboardNote));
-      }
-      for (const html of [home, start, guides]) {
-        assert.ok(plain(html).includes(copy[lang].comparisonBody));
-        assert.ok(html.includes("https://help.openai.com/en/articles/20001274-chatgpt-voice"));
-      }
-      assert.ok(plain(render(Licenses)).includes(copy[lang].licensesTitle + copy[lang].licensesIntro));
-    }
-  } finally { await server.close(); }
+      assert.ok(connection.includes(labels.permissions.title + labels.permissions.body + labels.permissions.injection));
+      for (const [html, sentences] of [[home, safety[lang].home], [start, safety[lang].start], [guides, safety[lang].guides],
+        [support, safety[lang].support], [privacy, safety[lang].privacy], [terms, safety[lang].terms]])
+        for (const text of sentences) assert.ok(plain(html).includes(text), text);
+      assert.ok(guides.includes(`href="${up}start/${en}"`));
+      assert.ok(plain(guides).includes(requirements[lang].keyboardNote.split(lang === "en" ? "." : "，")[0]));
+      assert.ok(plain(licenses).includes(t.licensesTitle + t.licensesIntro));
+      assert.match(t.licensesBody, /BIN ZHAI/);
+  }
 });
 
-test("both support renderers use the validated invitation, including the closed state", async () => {
-  const server = await createServer({ configFile: false, plugins: [react()], server: { middlewareMode: true, watch: null, ws: false },
-    optimizeDeps: { noDiscovery: true, include: [] }, appType: "custom" });
-  try {
-    const { Support, Start } = await server.ssrLoadModule("/src/App.jsx");
-    const invite = "https://testflight.apple.com/join/Fixture123";
-    const invalid = "https://testflight.apple.com.example.invalid/join/Fixture123";
+test("both home pages hold all their words, places and drawings without scripts", async () => {
+  const words = (value) => typeof value === "string" ? [value] : value.flatMap(words);
+  for (const [lang, address, up, suffix] of [["en", "index.html", "./", "en/"], ["zh", "zh/index.html", "../", ""]]) {
+    const html = await read(address);
+    const content = plain(html.slice(html.indexOf("<main"), html.indexOf("</main>")));
+    const { scenes, ready, questions, ...rest } = copy[lang].homePage;
+    for (const text of words([...Object.entries(rest).filter(([key]) => key !== "youSay").map(([, value]) => value),
+      ...scenes.map(([, ...texts]) => texts), ...ready.map(([title, paragraphs, , label], i) => [stepLabel[lang](i + 1) + title, paragraphs, label]),
+      ...questions.map(([question, answer, , label]) => [question, answer, label ?? ""])]))
+      assert.ok(content.includes(unmark(text)), `${lang}: ${text}`);
+    assert.equal(ready.length, 3);
+    assert.equal(questions.length, 6);
+    for (const page of ["requirements", "buy", "start", "privacy", "support"])
+      assert.ok(html.includes(`href="${up}${page}/${suffix}"`), page);
+    assert.ok(html.includes(`href="${up}support/${suffix}#contact"`));
+    assert.ok(html.includes('href="#ready"') && html.includes('id="ready"'));
+    assert.doesNotMatch(content, /待拍|待核|待法务|待补|示意|to be filmed|to confirm|placeholder|illustration/i);
+  }
+});
+
+test("the buying page checks phone, account and typing first, then the model, then the shops, then what to do next", async () => {
+  for (const lang of ["en", "zh"]) {
+    const html = await readPage("buy", lang);
+    const main = html.slice(html.indexOf("<main"), html.indexOf("</main>"));
+    const { shops, about, ...words } = copy[lang].buyPage;
+    const order = [words.title, words.lead, words.checksTitle, ...words.checks, words.model, ...about, words.where,
+      ...shops.flatMap(([region, list]) => [region, ...list.flatMap(([name, text]) => [name, text])]), words.price, words.next, words.nextBody, copy[lang].start, words.arrived];
+    assert.equal(words.checks[1], copy[lang].account);
+    assertInOrder(plain(main), order, lang);
+    assert.deepEqual([...main.matchAll(/class="shop" href="([^"]+)" target="_blank" rel="noopener noreferrer"/g)].map(([, url]) => url), [
+      "https://www.amazon.com/dp/B0D6S1LD1G",
+      "https://amicus.com.sg/products/atoms3-lite-esp32s3-dev-kit/",
+      "https://www.amazon.sg/dp/B0D6S1LD1G",
+      "https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/C124/18070571",
+      "https://shop.m5stack.com/products/atoms3-lite-esp32s3-dev-kit",
+    ]);
+    assert.ok(main.includes(`href="${lang === "en" ? "../../start/en/" : "../start/"}" class="text-link button-primary"`));
+    assert.ok(main.includes(`href="${lang === "en" ? "../../flash/" : "../flash/zh.html"}"`));
+    assert.match(main, /class="film"><svg /);
+  }
+});
+
+test("each home page tells search engines what SaySo is, with its store link and no rating it does not have", async () => {
+  const { appStoreUrl } = JSON.parse(await read("public/site-config.json"));
+  for (const [lang, file, address] of [["en", "index.html", ""], ["zh", "zh/index.html", "zh/"]]) {
+    const found = [...(await read(file)).matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)];
+    assert.equal(found.length, 1);
+    const app = JSON.parse(found[0][1]);
+    assert.equal(app["@type"], "MobileApplication");
+    assert.equal(app.url, siteUrl + address);
+    assert.ok(plain(await read(file)).includes(app.description), "the same words are on the page");
+    assert.equal(app.offers.price, "0");
+    assert.equal(app.installUrl, "https://apps.apple.com/app/id6838294498");
+    assert.equal(app.installUrl, appStoreUrl);
+    assert.ok(!("aggregateRating" in app) && !("review" in app));
+  }
+});
+
+test("a home clip replaces its drawing and has nothing but a play button", async () => {
+  const clip = { mp4: "media/a.mp4", poster: "media/a.jpg", noteZh: "真实录像，2 倍速。" };
+  await withPages((render) => {
+    const [drawn, filmed] = [{}, { videos: { hero: clip, wallpaper: clip } }].map((config) => render("home", "zh", config));
+    assert.doesNotMatch(drawn, /<video|<figcaption/);
+    assert.ok(drawn.includes('id="hero-screen"') && drawn.includes('id="wallpaper-screen"'));
+    assert.equal((filmed.match(/<video src="\.\.\/media\/a\.mp4" poster="\.\.\/media\/a\.jpg"/g) ?? []).length, 2);
+    assert.doesNotMatch(filmed, /<track|<source|autoplay|id="hero-screen"|id="wallpaper-screen"/i);
+    assert.equal(filmed.split(`aria-label="${copy.zh.play}"`).length - 1, 2);
+    assert.match(plain(filmed), /你说“把字调大一点。”真实录像，2 倍速。/);
+  });
+});
+
+test("home download shows the official App Store badge in the page language", async () => {
+  const site = JSON.parse(await read("public/site-config.json"));
+  const files = { en: "assets/app-store-badge/en-us.svg", zh: "assets/app-store-badge/zh-cn.svg" };
+  assert.equal(site.appStoreBadge, files.en);
+  assert.equal(site.appStoreBadgeZh, files.zh);
+  for (const file of Object.values(files)) assert.match(await read("public/" + file), /^<svg[^>]*viewBox="0 0 [\d.]+ 40"/);
+  const appStoreUrl = "https://apps.apple.com/app/id6838294498";
+  await withPages((render) => {
+    for (const [lang, prefix] of [["en", "./"], ["zh", "../"]]) {
+      const html = render("home", lang, { ...site, appStoreUrl });
+      assert.ok(html.includes(`src="${prefix}${files[lang]}"`), lang + " badge");
+      assert.ok(!html.includes(files[lang === "en" ? "zh" : "en"]), lang + " must not show the other badge");
+      const qr = html.match(/<div class="qr-slot"><svg role="img" aria-label="([^"]*)"[^>]*>.*?<\/svg>/s);
+      assert.equal(qr?.[1], copy[lang].qrLabel);
+      assert.doesNotMatch(render("home", lang, { ...site, appStoreUrl: null }), /download-row|qr-slot|app-store-badge/);
+    }
+  });
+});
+
+test("App Store links appear only on the home page and in step 1, with the badge in the page language", async () => {
+  const store = "https://apps.apple.com/app/id6838294498";
+  const badges = { appStoreBadge: "assets/app-store-badge/en-us.svg", appStoreBadgeZh: "assets/app-store-badge/zh-cn.svg" };
+  await withPages((render, footer) => {
     for (const lang of ["en", "zh"]) {
-      for (const candidate of [null, invalid, invite]) {
-        const config = normalizeConfig({ testFlightUrl: candidate });
-        const props = { t: copy[lang], lang, config };
-        for (const staticDocument of [false, true]) {
-          const html = renderToStaticMarkup(createElement(Support, { ...props, staticDocument }));
-          assertBetaAnchors("support-static", html, candidate);
-          assert.equal(plain(html).includes(copy[lang].supportBetaPending), candidate !== invite);
-          assert.equal(plain(html).includes(copy[lang].betaJoin), candidate === invite);
-        }
-        const start = renderToStaticMarkup(createElement(Start, props));
-        assert.equal(plain(start).includes(installation[lang].install.expected), candidate === invite);
+      const badge = lang === "zh" ? badges.appStoreBadgeZh : badges.appStoreBadge;
+      for (const appStoreUrl of [null, store]) {
+        const start = render("start", lang, { appStoreUrl, ...badges });
+        assert.equal(start.includes(`class="store-badge" href="${store}"`), appStoreUrl === store);
+        assert.equal(start.includes(`src="${lang === "en" ? "../../" : "../"}${badge}"`), appStoreUrl === store, "the badge follows the page prefix");
+        assert.ok(plain(start).includes(installation[lang].install.how));
+        assert.ok(plain(start).includes(installation[lang].install.expected));
       }
+      assert.doesNotMatch(footer(lang, "../"), /store-badge|apps\.apple\.com/, "the footer has no badge");
+      assert.deepEqual([...footer(lang, "../").matchAll(/href="\.\.\/([a-z]+)\//g)].map(([, page]) => page), ["guides", "support", "privacy", "terms", "licenses"]);
+      for (const page of ["requirements", "buy", "guides", "support", "privacy", "terms", "licenses"])
+        assert.doesNotMatch(render(page, lang, { appStoreUrl: store, ...badges }), /apps\.apple\.com/, page);
+      assert.ok(plain(render("start", lang, { appStoreUrl: store })).includes(copy[lang].download), "text link when no badge asset");
     }
-  } finally { await server.close(); }
+  });
 });
 
-
-test("new connections use iPhone confirmation and a new Work message is only a recovery step", () => {
-  const { en, zh } = installation;
-  assert.match(en.connection.steps.join(" "), /“Confirm connection on this iPhone”\. For an existing installation, tap “Generate connection”\./);
-  assert.match(zh.connection.steps.join(" "), /“确认连接这台 iPhone”；如果服务以前已经装好，点“生成连接”。/);
-  assert.doesNotMatch(en.connection.steps.join(" "), /new .?Work|“Continue current request”/);
-  assert.doesNotMatch(zh.connection.steps.join(" "), /新.{0,2}工作|“继续当前请求”/);
-  assert.match(unmark(en.connection.recovery), /^If the reply asks you to use a new “Work” conversation,.*“Continue current request”.*If the request has expired, tap “Start again”\./);
-  assert.match(unmark(zh.connection.recovery), /^如果回复提示需要新的“工作”对话，.*“继续当前请求”。?.*请求已过期时，点“重新开始”。/);
+test("first connections use the approved iPhone flow and preserve recovery", () => {
+  assert.deepEqual(installation.en.connection.steps, [
+    "The first time you open SaySo, tap “Get started”, then tap “Connect ChatGPT”.",
+    "ChatGPT opens with a message SaySo wrote for you, asking it to set up your private SaySo service, then connect this iPhone. Just tap Send. The first setup takes about 10 minutes.",
+    "If ChatGPT asks you to connect Plugin Creator (by OpenAI), tap “Connect”, then tap it again on the next page. It will continue on its own.",
+    "When ChatGPT sends you a link, tap it on this iPhone, then make the 4 taps shown in the pictures. The last window shows a long string of text. That’s normal.",
+  ]);
+  assert.equal(installation.en.connection.recovery, "Still setting up? Go back to ChatGPT and wait for the link. Can’t find it? In SaySo, tap “Continue current request”. A connection request lasts 15 minutes. If yours expires, tap “Start again”.");
+  assert.deepEqual(installation.zh.connection.steps, [
+    "第一次打开 SaySo，先点“开始使用”，再点“连接 ChatGPT”。",
+    "ChatGPT 会打开，SaySo 已经替你填好一条消息，请它装好你的私人 SaySo 服务，再连上这台 iPhone。点发送就行。第一次安装约 10 分钟。",
+    "ChatGPT 请你连接 Plugin Creator（By OpenAI）时，点“连接”，下一页再点一次。它会自己接着装。",
+    "ChatGPT 发来链接后，在这台 iPhone 上点它，再照图点 4 下。最后那个窗口会显示一长串字，是正常的。",
+  ]);
+  assert.equal(installation.zh.connection.recovery, "ChatGPT 还在装？回那个对话等链接。找不到了，回 SaySo 点“继续当前请求”。连接请求 15 分钟内有效，过期就点“重新开始”。");
 });
 
-test("the no-script entry contains distinct localized headings, beta status and matching document links", async () => {
-  const template = await read("index.html");
-  const css = await read("public/site-chrome.css");
-  const invite = "https://testflight.apple.com/join/Fixture123";
-  const invalid = "https://testflight.apple.com.example.invalid/join/Fixture123";
-  for (const candidate of [null, invalid, invite]) {
-    const html = renderEntryBeta(template, { testFlightUrl: candidate });
-    assertBetaAnchors("entry", html, candidate);
-    const entries = [...html.matchAll(/<main id="(en|zh)" class="shell no-script-home" lang="[^"]+">([\s\S]*?)<\/main>/g)];
-    assert.deepEqual(entries.map(([, lang]) => lang), ["en", "zh"]);
-    for (const [, lang, entry] of entries) {
-      const suffix = lang === "en" ? "en/" : "";
-      const other = lang === "en" ? "zh" : "en";
-      const content = plain(entry);
-      assert.equal(content.includes(copy[lang].betaPending), candidate !== invite);
-      assert.equal(content.includes(copy[lang].betaJoin), candidate === invite);
-      assert.ok(!content.includes(copy[other].betaPending) && !content.includes(copy[other].betaJoin));
-      assert.ok(content.includes(copy[lang].subtitle));
-      assert.ok(plain(entry.match(/<h1>.*?<\/h1>/s)[0]) === copy[lang].headline);
-      assert.ok(plain(entry.match(/<p class="hero-subtitle">.*?<\/p>/s)[0]) === copy[lang].subtitle);
-      assert.ok(entry.includes(`href="./start/${suffix}">${copy[lang].start}</a>`));
-      assert.ok(entry.includes(`href="./support/${suffix}"`));
-      assert.ok(entry.includes(`href="./privacy/${suffix}"`));
-      for (const route of ["start", "support", "privacy"]) {
-        const id = `${lang === "zh" ? "zh" : ""}/${route}`;
-        const reader = html.split(`<main id="${id}"`)[1].split("</main>")[0];
-        assert.ok(plain(reader).includes(lang === "zh" ? "这是无需脚本的阅读版。" : "You can read this version without JavaScript."));
-        assert.ok(reader.includes(`class="reader-link" href="./${route}/${suffix}"`));
-      }
+test("AssistiveTouch keeps its six steps", () => {
+  assert.deepEqual(installation.en.assistiveTouch.steps, [
+    "In SaySo, tap “Set up AssistiveTouch”.",
+    "Open iPhone Settings and tap “Accessibility”, just below “General”.",
+    "Tap “Touch”, then “AssistiveTouch”.",
+    "Turn on “AssistiveTouch”. A round button appears at the edge of the screen.",
+    "Scroll down and turn on “Perform Touch Gestures”.",
+    "Back in SaySo, tap “I’ve turned on both”.",
+  ]);
+  assert.deepEqual(installation.zh.assistiveTouch.steps, [
+    "在 SaySo 点“设置辅助触控”。",
+    "打开 iPhone 的“设置”，点“通用”下面的“无障碍”（有的 iPhone 叫“辅助功能”）。",
+    "点“触控”，再点“辅助触控”。",
+    "打开“辅助触控”，屏幕边上会出现一个圆按钮。",
+    "在同一页往下找，打开“执行触控手势”。",
+    "回到 SaySo，点“两项都打开了”。",
+  ]);
+});
+
+// The words of each step, in the order a reader meets them. Everything here has to be there without scripts.
+const startSteps = (lang) => {
+  const s = installation[lang];
+  return [
+    ["app", s.install.title, s.install.how, s.install.expected],
+    ["taps", s.connection.title, ...s.connection.steps, s.connection.expected],
+    ["share", s.sharing.title, ...s.sharing.steps, s.sharing.expected, s.sharing.end],
+    ["setup", s.setup.title, s.setup.use, s.setup.expected, openAccessoryPage[lang], s.help],
+    ["pair", s.pairing.title, ...s.pairing.steps, s.pairing.expected, s.help],
+    ["assist", s.assistiveTouch.title, ...s.assistiveTouch.steps, s.assistiveTouch.search],
+  ];
+};
+for (const lang of ["en", "zh"]) {
+  test(`all six steps of the setup guide have their words and their finished picture without scripts (${lang})`, async () => {
+    const html = await readPage("start", lang);
+    const main = html.slice(html.indexOf("<main"), html.indexOf("</main>"));
+    const s = installation[lang], t = copy[lang];
+    const steps = main.split(/<li class="step(?: has-taps)?"/).slice(1).map((step) => step.split("<section")[0]);
+    assert.equal(steps.length, 6);
+    for (const [index, [picture, ...words]] of startSteps(lang).entries()) {
+      // Folded parts do not count: the words of a step have to be in sight.
+      const shown = plain("<li" + steps[index].replace(/<details[\s\S]*?<\/details>/g, ""));
+      assertInOrder(shown, [stepLabel[lang](index + 1), ...words], `${lang} step ${index + 1}`);
+      assert.ok(steps[index].includes(stillPicture(picture, lang, lang === "en" ? "../../" : "../")), `${lang} step ${index + 1} picture`);
+      assert.equal((steps[index].match(/data-film="/g) ?? []).length, index > 1 ? 1 : 0, "the first two steps have nothing to play");
+      assert.ok(!steps[index].includes("/buy/"));
     }
-    assert.doesNotMatch(html, /Like having someone beside you|isn’t available to download yet|暂时不能下载使用/);
-  }
-  for (const [lang, suffix] of [["en", "en/"], ["zh", ""]]) {
-    const start = plain(await read(`public/start/${suffix}index.html`));
-    const { steps, recovery } = installation[lang].connection;
-    assert.ok(start.includes(unmark(steps.join("") + recovery)));
-    assert.ok(start.includes(unmark(sharingInstructions[lang].steps.join(""))));
-  }
-  assert.match(css, /\.no-script-entry:not\(:has\(main:target\)\) > #en,\s*\.no-script-entry > main:target \{ display: block; \}/);
-});
+    assert.ok(steps[5].startsWith(' id="assistive-touch" tabindex="-1"'));
+    assertInOrder(plain(main), [s.title, s.lead, t.account, ...s.map.flat(), s.phone, s.optional, s.notYet, s.needs, s.first.title, ...s.first.steps,
+      s.first.expected, s.first.everyday, s.first.guard, s.costsTitle, s.costs, s.moreTitle, s.permissions.title, t.requirements, t.guides, t.support], lang);
+    const taps = plain(steps[1]);
+    for (const [i, label] of (lang === "en" ? ["Open link", "Connect this iPhone", "Return to SaySo to connect", "Open link"] : ["打开链接", "连接这台 iPhone", "回到 SaySo 完成连接", "打开链接"]).entries())
+      assert.ok(taps.includes(label) && taps.includes(lang === "en" ? `Tap ${i + 1}` : `第 ${i + 1} 下`), label);
+    assert.equal((main.match(/href="[^"]*\/buy\/(?:en\/)?"/g) ?? []).length, 2, "where to buy: at the top and before step 4");
+    assert.match(html, /import \{ startFigures \} from "(?:\.\.\/)+start-art\.js"/);
+  });
+}
 
 test("generated website pages omit legacy iOS sharing labels", async () => {
   const files = await readdir(new URL("../public/", import.meta.url), { recursive: true, withFileTypes: true });
@@ -426,11 +538,13 @@ test("generated website pages omit legacy iOS sharing labels", async () => {
 });
 
 test("website button references use curly double quotes in both languages", async () => {
-  const sources = ["src/copy.js", "src/installation.js", "src/requirements.js", "public/flash/flash-copy.js",
+  const sources = ["src/copy.js", "src/document-text.js", "src/installation.js", "src/requirements.js", "public/flash/flash-copy.js",
     "public/flash/flash-dialog.js", "public/flash/index.html", "public/flash/zh.html", "scripts/install-document.mjs"];
-  for (const file of sources) assert.doesNotMatch(await read(file), /‘[^’]+’/, file);
-  assert.match(installation.en.tapping.askBody, /“Allow tapping”/);
-  assert.match(installation.zh.tapping.askBody, /“允许帮你点”/);
-  assert.match(installation.en.controlSteps[0][2], /“All installed!”/);
-  assert.match(installation.en.controlSteps[1][1], /“Start pairing”/);
+  for (const file of sources) {
+    assert.doesNotMatch(await read(file), /‘[^’]+’/, file);
+  }
+  assert.match(installation.en.first.steps[1], /“Allow tapping”/);
+  assert.match(installation.zh.first.steps[1], /“允许帮你点”/);
+  assert.match(installation.en.setup.expected, /“All installed!”/);
+  assert.match(installation.en.pairing.steps[2], /“Start pairing”/);
 });

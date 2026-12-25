@@ -11,9 +11,9 @@ import {
 } from "node:fs/promises";
 import path from "node:path";
 import { createHash } from "node:crypto";
-import { normalizeConfig } from "../src/config.mjs";
+import { siteUrl } from "../src/pages.js";
 
-export function siteBase(value = process.env.SAYSO_SITE_BASE || "/sayso/") {
+export function siteBase(value = process.env.SAYSO_SITE_BASE || new URL(siteUrl).pathname) {
   if (!/^\/(?:[a-zA-Z0-9_-]+\/)*$/.test(value)) throw new Error("Invalid SaySo site base.");
   return value;
 }
@@ -52,7 +52,7 @@ const previewMarkers = [
   "模拟写入失败",
   "Interactive preview · No hardware access",
 ];
-export async function auditStaticTree(root, { installer = false } = {}) {
+export async function auditStaticTree(root, { installer = false, pending = null } = {}) {
   const files = await walk(root);
   for (const full of files) {
     const relative = path.relative(root, full).replaceAll("\\", "/");
@@ -102,26 +102,13 @@ export async function auditStaticTree(root, { installer = false } = {}) {
           const target = path.resolve(path.dirname(full), localRef);
           if (target !== path.resolve(root) && !target.startsWith(path.resolve(root) + path.sep))
             throw new Error(`Asset escapes package: ${ref}`);
+          if (pending && target === path.resolve(root, pending)) continue;
           await access(target);
         }
       }
     }
   }
   return files;
-}
-export function sharedLinks(raw) {
-  const c = normalizeConfig(raw);
-  return {
-    schema: 1,
-    homePath: "../",
-    startPath: "../#/start",
-    guidesPath: "../#/guides",
-    privacyPath: "../#/privacy",
-    supportPath: "../#/support",
-    appStoreUrl: c.appStoreUrl,
-    repositoryUrl: c.repositoryUrl,
-    supportEmail: c.supportEmail,
-  };
 }
 export async function assemblePages(projectRoot) {
   const root = await realpath(projectRoot);
@@ -132,7 +119,10 @@ export async function assemblePages(projectRoot) {
   );
   await access(path.join(home, "index.html"));
   await access(path.join(installer, "index.html"));
-  await auditStaticTree(home);
+  // A preview may go up before the service package does. Only that one file may be missing.
+  const { serviceVersion } = JSON.parse(await readFile(path.join(home, "site-config.json"), "utf8"));
+  const pending = process.env.SAYSO_PREVIEW === "1" ? `install/sayso-${serviceVersion}.zip` : null;
+  await auditStaticTree(home, { pending });
   await auditStaticTree(installer, { installer: true });
   try {
     await lstat(path.join(home, "accessory-install"));
@@ -155,7 +145,7 @@ export async function assemblePages(projectRoot) {
   await rm(stage, { recursive: true, force: true });
   await cp(home, stage, { recursive: true, force: false, errorOnExist: true });
   await mkdir(path.join(stage, "accessory-install"));
-  await writeFile(path.join(stage, "accessory-install/index.html"), `<!doctype html><html lang="en"><meta charset="utf-8"><title>Set up the accessory</title><script>location.replace("../flash/")</script><noscript><meta http-equiv="refresh" content="0;url=../flash/"></noscript><a href="../flash/">Set up the accessory · 准备配件</a></html>`);
+  await writeFile(path.join(stage, "accessory-install/index.html"), `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Set up the accessory</title><script>location.replace("../flash/")</script><noscript><meta http-equiv="refresh" content="0;url=../flash/"></noscript><a href="../flash/">Set up the accessory · 准备配件</a></html>`);
   const raw = JSON.parse(
     await readFile(path.join(home, "site-config.json"), "utf8"),
   );
@@ -164,7 +154,7 @@ export async function assemblePages(projectRoot) {
     JSON.stringify({ ...raw, installerPath: "./flash/" }, null, 2) + "\n",
   );
   await writeFile(path.join(stage, ".nojekyll"), "");
-  const files = await auditStaticTree(stage);
+  const files = await auditStaticTree(stage, { pending });
 
   const records = [];
   for (const file of files) {

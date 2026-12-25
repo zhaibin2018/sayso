@@ -20,7 +20,6 @@
         --bg: #0c1627;
         --ink: #f3f5fe;
         --muted: #cbd5e8;
-        --button-ink: #121a38;
         --gradient: linear-gradient(105deg, #98adfa, #c1a4f1);
       }
       * { box-sizing: border-box; margin: 0; }
@@ -43,21 +42,11 @@
         display: flex;
         flex-direction: column;
       }
-      .top { display: flex; align-items: center; justify-content: space-between; }
       .icon {
         width: 96px;
         height: 96px;
         border-radius: 22px;
         box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
-      }
-      .badge {
-        padding: 12px 28px;
-        border-radius: 999px;
-        background: var(--gradient);
-        color: var(--button-ink);
-        font-size: 28px;
-        font-weight: 700;
-        letter-spacing: 0.01em;
       }
       .copy { margin-top: auto; }
       h1 {
@@ -95,15 +84,12 @@
   </head>
   <body>
     <main class="card">
-      <div class="top">
-        <img class="icon" src="../../public/assets/sayso.png" alt="" />
-        <div class="badge">Beta open</div>
-      </div>
+      <img class="icon" src="../../public/assets/sayso.png" alt="" />
       <div class="copy">
         <h1>SaySo – Talk &amp; Tap</h1>
         <p class="tagline">Talk. It taps.</p>
         <p class="works">Works with ChatGPT Voice</p>
-        <p class="note">Independent app. Not affiliated with OpenAI.</p>
+        <p class="note">Independent app. Not affiliated with, endorsed by or sponsored by OpenAI.</p>
       </div>
     </main>
   </body>

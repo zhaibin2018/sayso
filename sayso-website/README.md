@@ -23,7 +23,7 @@ For website-only development: `npm run dev -- --host 127.0.0.1 --port 4317 --str
 
 Edit [public/site-config.json](public/site-config.json) and follow [CONTENT_HANDOFF.md](CONTENT_HANDOFF.md). Unavailable destinations and assets stay null. Never add credentials, device data or private signing keys. Do not mark product acceptance complete merely to hide a preview label.
 
-The aggregator generates `install/site-links.json` with only public links. It cannot set trusted release keys, signed compatibility or firmware authorization. The website and installer share only language/theme preferences in browser storage.
+The website and installer share only language/theme preferences in browser storage.
 
 ## Verification and publication
 
@@ -31,4 +31,4 @@ The aggregator generates `install/site-links.json` with only public links. It ca
 
 `npm run release:check -- --integrated` intentionally reports missing consumer materials. An unavailable installer can be shown publicly; actual flashing remains gated independently.
 
-Only `dist/pages/` is deployed. Relative paths and hash routes support a project Pages prefix. The root workflow builds on push/PR; a manual run with `deploy=true` on the default branch deploys the verified artifact.
+Only `dist/pages/` is deployed. Relative paths support a project Pages prefix. `src/pages.js` holds the site address and every page's path, title and description; `npm run build` writes the complete pages and `sitemap.xml` from it. Edit the sources, not the generated pages. The root workflow builds on push/PR; a manual run with `deploy=true` on the default branch deploys the verified artifact.

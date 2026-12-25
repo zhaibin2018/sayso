@@ -5,6 +5,7 @@ import { createFlashDialog } from "./flash-dialog.js";
 import { rememberLanguage } from "../language.js";
 import { initSiteChrome } from "../site-chrome.js";
 import { flashCopy, diagramAlts } from "./flash-copy.js";
+import { createPageFigures } from "./flash-art.js";
 import { setProse } from "../prose.js";
 
 let lang = "en",
@@ -18,54 +19,42 @@ let bundle,
   currentState,
   clipboardResult;
 const supported = window.isSecureContext && "serial" in navigator;
+// A phone or tablet passes the link on to a computer; a computer only needs another browser.
+const handheld = matchMedia("(pointer: coarse)").matches;
+// A drawing problem must never block an installation.
+let renderFigures = () => {};
+try {
+  renderFigures = createPageFigures((name) => {
+    const index = lang === "zh" ? 1 : 0;
+    return diagramAlts[name][index] + (index ? "" : " ") + diagramAlts.replay[index];
+  });
+} catch {}
 function render() {
-  const t = flashCopy[lang];
-  const localeIndex = lang === "zh" ? 1 : 0;
-  document.title = t.title + " · SaySo";
+  const t = { ...flashCopy[lang], ...(handheld ? {} : flashCopy[lang].otherBrowser) };
+  document.title = t.documentTitle;
   document.querySelectorAll("[data-copy]").forEach((el) => {
     setProse(el, t[el.dataset.copy] ?? el.textContent);
   });
   const status = document.getElementById("verification");
-  status.hidden = installerFailed || (!supported && verificationState !== "error");
+  status.hidden = verificationState !== "error";
   status.dataset.state = verificationState;
-  setProse(status,
-    t[
-      verificationState === "verified"
-        ? "verified"
-        : verificationState === "error"
-          ? "failed"
-          : "checking"
-    ]);
+  setProse(status, verificationState === "error" ? t.failed : "");
   document.getElementById("reload-page").hidden = verificationState !== "error";
   const button = document.querySelector("#install-area button");
   const ready = Boolean(bundle && tool && verificationState === "verified");
   document.getElementById("desktop-install").hidden = !supported;
-  document.getElementById("mobile-install").hidden = supported;
   document.getElementById("handoff").hidden = supported;
-  button.hidden = !ready;
-  document.querySelector('[data-copy="choose"]').hidden = !ready;
+  button.hidden = installerFailed || verificationState === "error";
   renderClipboard(t);
   button.disabled = active || !supported || !ready;
   button.textContent = verificationState === "verified" ? t.install : t.locked;
   const browserStatus = document.getElementById("browser-status");
   browserStatus.hidden = !installerFailed;
   setProse(browserStatus, installerFailed ? t.toolFailed : "");
-  document.querySelectorAll("[data-image]").forEach((img) => {
-    img.src = new URL(
-      `images/${img.dataset.image}-${lang}.svg`,
-      location.href,
-    ).href;
-    img.parentElement.href = img.src;
-    img.alt = diagramAlts[img.dataset.image][localeIndex];
-  });
-  document.querySelectorAll("[data-static-image]").forEach((img) => {
-    img.src = new URL(
-      `images/install-${img.dataset.staticImage}-${lang}.png`,
-      location.href,
-    ).href;
-    img.parentElement.href = img.src;
-    img.alt = diagramAlts[img.dataset.staticImage][localeIndex];
-  });
+  try {
+    renderFigures(lang);
+  } catch {}
+  document.querySelector(".next").href = `../start/${lang === "zh" ? "" : "en/"}#assistive-touch`;
   document.getElementById("official-link").href =
     `https://docs.m5stack.com/${lang === "zh" ? "zh_CN" : "en"}/core/AtomS3-Lite`;
   if (modal && currentState) modal.render(currentState, lang);
@@ -220,14 +209,10 @@ render();
 try {
   if (location.hash.length > 1) {
     const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    // Links from other pages point into the folded help. Open it before scrolling.
+    const fold = target?.closest("details");
+    if (fold) fold.open = true;
     target?.scrollIntoView();
-    // The English text above the recovery note wraps longer on a phone, so a fixed margin can push
-    // the "Pair with your iPhone" heading off the top. Keep the heading in view first.
-    const heading = target?.id === "pair-recovery" && target.closest("section")?.querySelector("h2");
-    if (heading) {
-      const box = heading.getBoundingClientRect();
-      if (box.top < 0 || box.bottom > innerHeight) window.scrollBy(0, box.top - 8);
-    }
   }
 } catch {}
 

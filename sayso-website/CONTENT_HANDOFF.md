@@ -4,15 +4,20 @@ Update `public/site-config.json`; keep unavailable values `null`. Use UTF-8. Ass
 
 ## Destinations
 
-`appStoreUrl`: verified `https://apps.apple.com/.../id...` product page. A real QR is generated from this same URL only. `appStoreBadge`: official Apple badge asset path (not an Image Gen imitation). No store URL means no enabled download.
+`appStoreUrl`: verified `https://apps.apple.com/.../id...` product page. The home page QR code is generated from this same URL only. `appStoreBadge` (English) and `appStoreBadgeZh` (Simplified Chinese): official Apple badge asset paths, chosen by page language (not an Image Gen imitation). No store URL means no enabled download.
+
+Official badges in `public/assets/app-store-badge/` (black, standard; do not edit, recolor or animate). Downloaded 2026-12-19 from Apple's marketing toolbox, linked from https://developer.apple.com/app-store/marketing/guidelines/ :
+
+- `en-us.svg`: https://toolbox.marketingtools.apple.com/api/badges/download-on-the-app-store/black/en-us — SHA-256 `a26fc5b38380272c92e9019a2eb8b45542a66814b3e2b203772db8904b9fb99f` (identical to https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg)
+- `zh-cn.svg`: https://toolbox.marketingtools.apple.com/api/badges/download-on-the-app-store/black/zh-cn — SHA-256 `65191b2d1182a194e510b27c9985b1367b60ed6ef565f86fc492f585a27bc932`
+
+Apple rules: onscreen height at least 40 px; clear space at least one quarter of the badge height; one App Store badge per layout.
 
 `installerPath` points to `./flash/` in the integrated build. `/accessory-install/` redirects there. The App uses `/install/` to find the pinned service package. Leave `installerPath` null in standalone website development unless the tool is hosted there. `installerUrl` is an optional verified HTTPS fallback for standalone deployments. `repositoryUrl`, `supportEmail` and `publisherName` use the approved public details.
 
-Before a beta publication, configure and verify the public `testFlightUrl` and compatible `servicePackage`. Run `node scripts/check-release.mjs --integrated --channel=beta` against the final build. The banner, homepage and first Get started step use the same invitation. The default Pages prefix is `/sayso/`. To build and preview the HTTP 404 under a root-hosted site, set `SAYSO_SITE_BASE=/` for both commands.
+The install page links to the service package named by `serviceVersion`; put the final `sayso-<serviceVersion>.zip` in `public/install/`, or the build cannot be assembled. Before publishing, run `node scripts/check-release.mjs --integrated --channel=release` against the final build. The default Pages prefix is `/sayso/`. To build and preview the HTTP 404 under a root-hosted site, set `SAYSO_SITE_BASE=/` for both commands.
 
 Use an approved domain support mailbox for `supportEmail`, not a personal mailbox. Keep it null until that public address is actually available.
-
-The combined build derives `install/site-links.json` from a whitelist of public metadata: App Store, repository, support contact and fixed parent-page routes. It excludes marketing readiness, compatibility arrays, firmware locations and trust keys. The installer's signed release manifest is the sole firmware admission source. Local language/theme keys are shared and synchronized across tabs; no device state or consent is stored with them.
 
 Run `npm run release:check -- --integrated` to inspect the merged package's content readiness. Firmware acceptance remains independent from that website check.
 

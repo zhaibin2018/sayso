@@ -1,18 +1,8 @@
-export const sceneIds = ["bus", "food", "message", "setting"];
+// The hero and the three scenes on the home page.
+export const clipIds = ["hero", "wallpaper", "message", "reviews"];
 export function installerPath(value) {
   return ["./flash/", "./accessory-install/", "./accessory-install/index.html"].includes(value)
     ? "./flash/"
-    : null;
-}
-export function linkTarget(value, kind = "route") {
-  if (kind === "app") {
-    const local = installerPath(value);
-    return local ? { href: local, external: false } : null;
-  }
-  const outside = httpsUrl(value);
-  if (outside) return { href: outside, external: true };
-  return typeof value === "string" && /^[a-z][a-z0-9-]*$/.test(value)
-    ? { href: `#/${value}`, external: false }
     : null;
 }
 export function httpsUrl(value, host) {
@@ -46,24 +36,15 @@ export function assetUrl(value) {
 export function normalizeConfig(raw = {}) {
   const c = raw && typeof raw === "object" ? raw : {};
   const appStoreUrl = httpsUrl(c.appStoreUrl, "apps.apple.com");
-  const testFlightUrl = httpsUrl(c.testFlightUrl, "testflight.apple.com");
   const videos = Object.fromEntries(
-    sceneIds.map((id) => {
+    clipIds.map((id) => {
       const v = c.videos?.[id];
-      if (!v || typeof v !== "object") return [id, null];
-      const normalized = {
-        mp4: assetUrl(v.mp4),
-        webm: assetUrl(v.webm),
-        poster: assetUrl(v.poster),
-        captionsEn: assetUrl(v.captionsEn),
-        captionsZh: assetUrl(v.captionsZh),
-      };
-      return [
-        id,
-        normalized.mp4 && normalized.poster && normalized.captionsEn
-          ? normalized
-          : null,
-      ];
+      const mp4 = assetUrl(v?.mp4),
+        poster = assetUrl(v?.poster);
+      if (!mp4 || !poster) return [id, null];
+      // What was done to the recording, such as its speed and cuts.
+      const text = (value) => (typeof value === "string" ? value : null);
+      return [id, { mp4, poster, noteEn: text(v.noteEn), noteZh: text(v.noteZh) }];
     }),
   );
   const compatibility = Array.isArray(c.compatibility)
@@ -81,29 +62,14 @@ export function normalizeConfig(raw = {}) {
               typeof row.accessory === "string")),
       )
     : [];
-  const screenshots = Array.isArray(c.screenshots)
-    ? c.screenshots.filter(
-        (s) =>
-          s &&
-          [1, 2, 3].includes(s.step) &&
-          ["en", "zh"].includes(s.locale) &&
-          assetUrl(s.src) &&
-          ["capturedAt", "ios", "appVersion", "chatgptVersion"].every(
-            (k) => typeof s[k] === "string" && s[k],
-          ),
-      )
-    : [];
   return {
     releaseReady: c.releaseReady === true,
     appStoreUrl:
       appStoreUrl && /\/id\d+\/?$/.test(new URL(appStoreUrl).pathname)
         ? appStoreUrl
         : null,
-    testFlightUrl:
-      testFlightUrl && new URL(testFlightUrl).origin === "https://testflight.apple.com" && !new URL(testFlightUrl).search && !new URL(testFlightUrl).hash && !/\/(?:placeholder|example|invitecode|yourcode)\/?$/i.test(testFlightUrl) && /^\/join\/[a-z\d]+\/?$/i.test(new URL(testFlightUrl).pathname)
-        ? testFlightUrl
-        : null,
     appStoreBadge: assetUrl(c.appStoreBadge),
+    appStoreBadgeZh: assetUrl(c.appStoreBadgeZh),
     installerUrl: httpsUrl(c.installerUrl),
     installerPath: installerPath(c.installerPath),
     repositoryUrl: httpsUrl(c.repositoryUrl, "github.com"),
@@ -112,11 +78,12 @@ export function normalizeConfig(raw = {}) {
       /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(c.supportEmail)
         ? c.supportEmail
         : null,
+    // The address visits are counted at. Until there is one, the privacy policy says nothing about counting.
+    statisticsUrl: httpsUrl(c.statisticsUrl),
     publisherName: typeof c.publisherName === "string" ? c.publisherName : null,
     privacyApproved: c.privacyApproved === true,
     quotaVerified: c.quotaVerified === true,
     compatibility,
-    screenshots,
     videos,
   };
 }
@@ -126,6 +93,7 @@ export function releaseGaps(raw) {
   for (const key of [
     "appStoreUrl",
     "appStoreBadge",
+    "appStoreBadgeZh",
     "repositoryUrl",
     "supportEmail",
     "publisherName",
@@ -138,13 +106,8 @@ export function releaseGaps(raw) {
     gaps.push("verified screen compatibility");
   if (!c.compatibility.some((r) => r.mode === "control"))
     gaps.push("verified control compatibility");
-  for (const lang of ["en", "zh"])
-    for (const step of [1, 2, 3])
-      if (!c.screenshots.some((s) => s.step === step && s.locale === lang))
-        gaps.push(`screenshot ${lang}/${step}`);
-  for (const id of ["bus", "food", "message"])
-    if (!c.videos[id]?.webm)
-      gaps.push(`video ${id}: MP4, WebM, poster, English WebVTT`);
+  for (const id of clipIds)
+    if (!c.videos[id]) gaps.push(`video ${id}: MP4 and poster`);
   if (!c.releaseReady) gaps.push("releaseReady approval");
   return gaps;
 }

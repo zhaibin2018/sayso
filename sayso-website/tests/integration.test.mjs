@@ -13,30 +13,13 @@ import os from "node:os";
 import {
   assertStagingTarget,
   assemblePages,
-  sharedLinks,
   siteBase,
   auditStaticTree,
 } from "../scripts/assemble-pages.mjs";
-import { linkTarget, normalizeConfig, releaseGaps } from "../src/config.mjs";
-test("installer pathname navigation survives root and nested project bases", () => {
-  for (const base of [
-    "https://owner.github.io/sayso/",
-    "https://custom.example/",
-    "https://owner.github.io/RepoCase/",
-  ]) {
-    for (const app of ["./accessory-install/", "./accessory-install/index.html"]) {
-      const link = linkTarget(app, "app");
-      assert.equal(link.external, false);
-      assert.equal(
-        new URL(link.href, base + "#/firmware").href,
-        new URL("./flash/", base).href,
-      );
-    }
-  }
-  assert.deepEqual(linkTarget("firmware"), {
-    href: "#/firmware",
-    external: false,
-  });
+import { normalizeConfig, releaseGaps } from "../src/config.mjs";
+test("only the integrated accessory page is accepted as the installer", () => {
+  for (const app of ["./flash/", "./accessory-install/", "./accessory-install/index.html"])
+    assert.equal(normalizeConfig({ installerPath: app }).installerPath, "./flash/");
   for (const bad of [
     "/accessory-install/",
     "//evil.example",
@@ -45,39 +28,12 @@ test("installer pathname navigation survives root and nested project bases", () 
     "./accessory-install/%2e%2e/",
     "javascript:alert(1)",
   ])
-    assert.equal(linkTarget(bad, "app"), null);
-  assert.equal(
-    normalizeConfig({ installerPath: "./accessory-install/" }).installerPath,
-    "./flash/",
-  );
+    assert.equal(normalizeConfig({ installerPath: bad }).installerPath, null);
   assert.equal(
     releaseGaps({ installerPath: "./accessory-install/" }).includes(
       "installer destination",
     ),
     false,
-  );
-});
-test("shared presentation configuration excludes all authorization and firmware fields", () => {
-  const result = sharedLinks({
-    releaseReady: true,
-    compatibility: [{ verified: true }],
-    TRUSTED_RELEASE_KEYS: { x: "y" },
-    installerUrl: "https://other.example",
-    appStoreUrl: "javascript:alert(1)",
-    repositoryUrl: "https://github.com/example/repo",
-  });
-  assert.equal(result.appStoreUrl, null);
-  assert.equal(result.repositoryUrl, "https://github.com/example/repo");
-  for (const key of [
-    "releaseReady",
-    "compatibility",
-    "TRUSTED_RELEASE_KEYS",
-    "installerUrl",
-  ])
-    assert.equal(Object.hasOwn(result, key), false);
-  assert.equal(
-    new URL(result.startPath, "https://owner.github.io/sayso/accessory-install/").href,
-    "https://owner.github.io/sayso/#/start",
   );
 });
 test("staging removal refuses any other target", () => {
@@ -138,6 +94,7 @@ test("aggregation isolates apps, removes stale output and cannot authorize firmw
     assert.match(legacy, /location\.replace\("\.\.\/flash\/"\)/);
     assert.match(legacy, /<noscript><meta http-equiv="refresh" content="0;url=\.\.\/flash\/">/);
     assert.match(legacy, /<a href="\.\.\/flash\/">Set up the accessory · 准备配件/);
+    assert.match(legacy, /<meta name="robots" content="noindex">/);
     await assert.rejects(access(path.join(result.directory,"accessory-install/releases/channel.json")));
     await writeFile(path.join(result.directory, "accessory-install/stale.bin"), "stale");
     await assemblePages(fixture);
@@ -177,6 +134,34 @@ test("server fallback points to real assets for the selected site base and never
     await rm(fallback);
     const { rmdir } = await import("node:fs/promises");
     await rmdir(root);
+  }
+});
+test("a preview may miss the service package and nothing else, and a release may miss nothing", async () => {
+  const fixture = await mkdtemp(path.join(os.tmpdir(), "sayso-pages-test-"));
+  const saved = process.env.SAYSO_PREVIEW;
+  const page = path.join(fixture, "dist/client/install/index.html");
+  try {
+    await mkdir(path.dirname(page), { recursive: true });
+    await mkdir(path.join(fixture, "dist/client/flash"));
+    await mkdir(path.join(fixture, "sayso-install/dist/client"), { recursive: true });
+    for (const app of ["dist/client", "sayso-install/dist/client"])
+      await writeFile(path.join(fixture, app, "index.html"), "<html></html>");
+    await writeFile(path.join(fixture, "dist/client/site-config.json"), '{"serviceVersion":"1.0.0"}');
+    await writeFile(page, '<a href="./sayso-1.0.0.zip">Download</a>');
+    delete process.env.SAYSO_PREVIEW;
+    await assert.rejects(assemblePages(fixture), /ENOENT/);
+    process.env.SAYSO_PREVIEW = "1";
+    await assemblePages(fixture);
+    await writeFile(page, '<a href="./sayso-1.0.1.zip">Download</a>');
+    await assert.rejects(assemblePages(fixture), /ENOENT/);
+  } finally {
+    if (saved === undefined) delete process.env.SAYSO_PREVIEW;
+    else process.env.SAYSO_PREVIEW = saved;
+    if (
+      path.dirname(path.resolve(fixture)) === path.resolve(os.tmpdir()) &&
+      path.basename(fixture).startsWith("sayso-pages-test-")
+    )
+      await rm(fixture, { recursive: true, force: true });
   }
 });
 test("public artifact audit rejects leaked private or debug files", async () => {

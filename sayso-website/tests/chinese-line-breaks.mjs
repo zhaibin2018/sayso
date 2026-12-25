@@ -229,13 +229,10 @@ export async function auditChineseLines(base, output) {
     } finally {
       await probe.close();
     }
-    const interactive = [
-      ["", "interactive"], ...["start", "guides", "requirements", "buy", "firmware", "support", "privacy",
-        "licenses", "line-audit-missing"].map(name => ["#/" + name, "interactive"]),
-    ];
-    const documents = ["start/", "support/", "privacy/", "install/#zh", "flash/zh.html", "accessory-install/"];
+    const home = "zh/";
+    const documents = ["start/", "requirements/", "buy/", "guides/", "support/", "privacy/", "terms/", "licenses/",
+      "install/#zh", "flash/zh.html", "accessory-install/"];
     const errors = [["line-audit-missing/", "http-404"]];
-    const noScript = ["#zh", "#zh/start", "#zh/support", "#zh/privacy"].map(route => [route, "no-script-entry"]);
     for (const width of [320, 390, 720, 1440]) {
       for (const javaScriptEnabled of [true, false]) {
         const context = await browser.newContext({
@@ -261,7 +258,7 @@ export async function auditChineseLines(base, output) {
             runs.push({ width, route, mode, state, ...result });
           };
           const routes = [
-            ...(javaScriptEnabled ? interactive : noScript),
+            [home, javaScriptEnabled ? "interactive" : "no-script-home"],
             ...documents.map(route => [route, javaScriptEnabled ? "static" : "no-script-document"]),
             ...(javaScriptEnabled ? errors : [["line-audit-missing/#zh", "no-script-404"]]),
             ...(javaScriptEnabled ? [["THIRD_PARTY_NOTICES.zh.txt", "text"]] : []),
@@ -274,10 +271,10 @@ export async function auditChineseLines(base, output) {
             if (javaScriptEnabled && mode !== "text")
               await page.waitForFunction(() => document.documentElement.lang.startsWith("zh"));
             await page.locator("details").evaluateAll(details => details.forEach(detail => detail.open = true));
-            if (mode === "interactive" && route === "") {
-              for (const button of await page.locator(".scene-button").all()) {
+            if (mode === "interactive") {
+              for (const button of await page.locator(".quote").all()) {
                 await button.click();
-                await collect(route, mode, await button.locator("span").first().textContent());
+                await collect(route, mode, await button.locator("q").textContent());
               }
               const menu = page.locator(".menu-button");
               if (await menu.isVisible()) {

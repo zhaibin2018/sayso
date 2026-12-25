@@ -333,7 +333,7 @@ export function HelpDialog({
               kind === "privacy" ? siteLinks.privacyPath : siteLinks.startPath,
               kind === "privacy"
                 ? t("SaySo privacy information", "SaySo 隐私说明")
-                : t("SaySo setup guide", "SaySo 使用指南"),
+                : t("SaySo setup guide", "SaySo 安装指南"),
             ],
             [siteLinks.supportPath, t("Support", "支持与帮助")],
           ].map(

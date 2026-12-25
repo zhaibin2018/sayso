@@ -1481,7 +1481,7 @@ export function App() {
         >
           {[
             [siteLinks.homePath, t("Back to SaySo", "返回 SaySo 官网")],
-            [siteLinks.startPath, t("Get started", "开始使用")],
+            [siteLinks.startPath, t("Setup guide", "安装指南")],
             [siteLinks.guidesPath, t("Guides", "使用文档")],
             [siteLinks.supportPath, t("Support", "支持与帮助")],
           ].map(

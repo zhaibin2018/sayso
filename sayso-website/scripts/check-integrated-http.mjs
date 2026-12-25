@@ -1,5 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { siteBase } from "./assemble-pages.mjs";
+import { pageProblems, publicPages } from "./page-checks.mjs";
+import { siteUrl } from "../src/pages.js";
 const prefix = siteBase();
 const base = "http://127.0.0.1:"+(process.env.PORT || "4320")+prefix;
 const manifest = JSON.parse(
@@ -30,17 +32,25 @@ if (slash.status !== 308 || slash.headers.get("location") !== prefix + "accessor
 const missing = await fetch(base + "accessory-install/assets/does-not-exist.js");
 if (missing.status !== 404)
   failures.push("missing assets must not become homepage HTML");
-for (const route of ["install/","flash/","support/","support/en/","privacy/","privacy/en/"]) {
-  if (!(await fetch(base+route)).ok) failures.push(route);
+const pages = {};
+for (const address of Object.keys(publicPages)) {
+  const response = await fetch(base + address);
+  if (response.status !== 200) failures.push(`/${address}: status ${response.status}`);
+  pages[address] = await response.text();
 }
+const served = new Set(manifest.files.map(({ path }) => path));
+failures.push(...pageProblems(pages, siteUrl, (address) => served.has(address) || served.has(address + "index.html")));
+const sitemap = await (await fetch(base + "sitemap.xml")).text();
+if ([...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map(([, url]) => url).toSorted().join() !==
+    Object.keys(publicPages).map((address) => siteUrl + address).toSorted().join()) failures.push("sitemap");
 const legacy = await (await fetch(base+"accessory-install/")).text();
 if (!legacy.includes('location.replace("../flash/")')) failures.push("legacy redirect");
 const deep = await fetch(base+"unlisted/deep/path");
 const deepBody = await deep.text();
 if (deep.status !== 404 || !deepBody.includes("Page not found") || !deepBody.includes(`href="${prefix}site-chrome.css"`)) failures.push("deep 404");
-if ((await fetch(base+"#/webrepo-invalid-path")).status !== 200) failures.push("unknown hash document");
 const install = await fetch(base+"install?created_at=123");
 const canonicalInstall = await fetch(base+"install/");
+if (!canonicalInstall.ok) failures.push("install/");
 if (install.status !== 200 || !install.url.endsWith("/install/?created_at=123") ||
     await install.text() !== await canonicalInstall.text()) failures.push("App install URL and request query");
 const report = {
@@ -59,5 +69,5 @@ await writeFile(
 );
 if (failures.length) throw new Error(failures.join(", "));
 console.log(
-  `Verified ${records.length} static assets, both entrypoints, direct index, directory redirect, missing-asset 404 and localized fallbacks.`,
+  `Verified ${records.length} static assets, the ${Object.keys(publicPages).length} public pages and their links, both entrypoints, direct index, directory redirect, missing-asset 404 and localized fallbacks.`,
 );

@@ -1,6 +1,6 @@
 # SaySo website development
 
-The public website and independent installer are built separately and combined for GitHub Pages. See the [project overview](../README.md) for availability and product requirements.
+Only the website is published on GitHub Pages. The older installer in `sayso-install/` is still built and tested, but not published. See the [project overview](../README.md) for availability and product requirements.
 
 Original SaySo code is source-available under FSL-1.1-ALv2, Copyright 2026 BIN ZHAI. See the root LICENSE.md, THIRD_PARTY.md and TRADEMARK.md; dependency licenses are unchanged.
 

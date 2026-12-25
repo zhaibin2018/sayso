@@ -1,6 +1,6 @@
 # SaySo Install
 
-Independent React/Vite frontend for first-time AtomS3 Lite setup. This older installer is not published now. The website publishes the [accessory setup page](https://zhaibin2018.github.io/sayso/flash/) instead.
+Independent React/Vite frontend for first-time AtomS3 Lite setup. This older installer is no longer published. The website publishes the [accessory setup page](https://zhaibin2018.github.io/sayso/flash/) instead.
 
 ## Availability and safety
 
@@ -20,6 +20,6 @@ Dependency licenses are generated into public/THIRD_PARTY_NOTICES.txt. Original 
 
 ## Maintenance
 
-The model catalog identifies current Apple phones but does not grant compatibility. See [maintenance policy](docs/MAINTENANCE.md) for the annual September review and signed-release renewal cadence. `npm run check:expiry` checks the local channel; `npm run check:expiry -- --base-url https://zhaibin2018.github.io/sayso/install/` checks the public channel. Signatures expiring within 30 days, expired releases and invalid data produce a failing check. No scheduled reminder or automatic re-signing is configured.
+The model catalog identifies current Apple phones but does not grant compatibility. See [maintenance policy](docs/MAINTENANCE.md) for the annual September review and signed-release renewal cadence. `npm run check:expiry` checks the local channel; there is no public channel while this installer is not published. Signatures expiring within 30 days, expired releases and invalid data produce a failing check. No scheduled reminder or automatic re-signing is configured.
 
 Factory security calibration remains pending. The strict device-security predicate is unchanged; synthetic tests are not factory measurements.

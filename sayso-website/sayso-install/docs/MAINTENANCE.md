@@ -1,6 +1,6 @@
 # Installer maintenance
 
-Reviewed: 2026-11-16. This policy does not authorize firmware, extend a signature or relax hardware checks.
+Reviewed: 2026-11-16. This policy does not authorize firmware, extend a signature or relax hardware checks. This installer is no longer published. These steps apply only if it is published again.
 
 ## Model catalog
 

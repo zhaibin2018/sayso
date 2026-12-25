@@ -1,1 +1,0 @@
-ALTER TABLE `sb_mouse_commands` ADD `phone_ack_mono_ms` real;

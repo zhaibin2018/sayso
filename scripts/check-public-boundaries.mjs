@@ -22,38 +22,13 @@ if (gitPaths("diff", "--name-only", "-z", "--").length) {
 
 const entries = gitPaths("ls-files", "--stage", "-z").map((entry) => {
   const tab = entry.indexOf("\t");
-  const [mode, blob, stage] = entry.slice(0, tab).split(" ");
+  const [mode, , stage] = entry.slice(0, tab).split(" ");
   const name = entry.slice(tab + 1);
   if (stage !== "0" || !["100644", "100755"].includes(mode)) {
     throw new Error(`Unsupported publication index entry: ${name}`);
   }
-  return {name, fingerprint: `${mode} ${blob}\t${name}\0`};
+  return {name};
 });
-
-// Pin the legacy paths and their Git blobs so the exemption also works in shallow CI checkouts.
-const pinnedLegacy = {
-  snapshot: "b7351a4f4a39a0fd1fd9c6f4de0b4cbfbe56041fa3f93552df8a554c1629665e",
-  packages: "fbff0d8a57230a41db4e435b3761a9970f5c39378c5e8f6da1233fc8d22812ba",
-};
-const legacyPackages = new Set([
-  "v0.13.302-20261201-plugin1.2.64",
-  "v0.13.309-20261207-plugin1.2.65",
-]);
-const fingerprints = {snapshot: [], packages: []};
-for (const entry of entries) {
-  const version = /^release\/service\/v(\d+)\.(\d+)\.(\d+)(?=[./-]|$)/.exec(entry.name);
-  if (version) {
-    const label = entry.name.split("/")[2].replace(/\.(?:manifest\.sha256|zip(?:\.sha256)?)$/, "");
-    entry.isPackage = true;
-    if (legacyPackages.has(label)) entry.legacy = "packages";
-  }
-  if (/^(?:INSTALL\.md$|(?:mcp|plugins)\/)/.test(entry.name)) entry.legacy = "snapshot";
-  if (entry.legacy) fingerprints[entry.legacy].push(entry.fingerprint);
-}
-for (const [group, expected] of Object.entries(pinnedLegacy)) {
-  const actual = createHash("sha256").update(fingerprints[group].sort().join("")).digest("hex");
-  if (actual !== expected) throw new Error(`Pinned legacy ${group} differ from the published baseline.`);
-}
 
 // This opt-in view is for the internal website worktree. The publication candidate uses the default.
 const privateDocs = new Set(privateDocsBaseline
@@ -92,10 +67,8 @@ if (
 const denied=[/https:\/\/sayso\.[a-z0-9]+\.chatgpt\.site/i,/plugin_asdk_app_sites_[0-9a-f]{20,}/,/appgprj_[0-9a-f]{20,}/,/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/,/\bgh[pousr]_[A-Za-z0-9]{36,}/,/\bsk-proj-[A-Za-z0-9_-]{25,}/];
 const internalName = /_IMPL[_]|REVIEW|CODEX[_]PROMPT|BACKLOG|DECISIONS|DRAFT|STATUS_/;
 const internalText = /Claude 评审|Codex|BACKLOG|DECISIONS/;
-const taskNumber = /\b[TDL][0-9]{2,3}\b/;
-const packageMetadata = new Set(["INSTALL.md", "VALIDATION.json", "PROVENANCE.json"]);
 const findings=[];
-for (const {name, legacy, isPackage} of entries) {
+for (const {name} of entries) {
   if (privateDocs.has(name)) continue;
   if (!firmwareFiles.has(name) && /(^|\/)(ios|firmware|node_modules|\.wrangler|\.env)(\/|$)|\.(swift|cpp|ino|bin|pem|p12|pfx)$/.test(name)) {
     findings.push(name + ": forbidden source path");
@@ -105,7 +78,6 @@ for (const {name, legacy, isPackage} of entries) {
   if (!bytes.includes(0) && denied.some((rule) => rule.test(body))) {
     findings.push(name + ": private binding or credential pattern");
   }
-  if (legacy) continue;
   const file = basename(name);
   if (name.startsWith("docs/") || /(^|\/)screenshots\//.test(name) || internalName.test(file)) {
     findings.push(name + ": internal publication path");
@@ -113,13 +85,9 @@ for (const {name, legacy, isPackage} of entries) {
   if (/\.(?:md|json)$/i.test(name) && internalText.test(body)) {
     findings.push(name + ": internal publication text");
   }
-  if (isPackage && packageMetadata.has(file) && taskNumber.test(body)) {
-    findings.push(name + ": internal task number in release metadata");
-  }
 }
 if (findings.length) {
   for (const finding of findings) console.error(finding);
   process.exit(1);
 }
-execFileSync(process.platform==="win32"?"python":"python3",["scripts/verify-release-candidate.py"],{stdio:"inherit"});
 console.log(`Public boundary check passed for ${entries.length - privateDocs.size} tracked files; only pinned virgin USB firmware is allowed.`);

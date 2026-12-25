@@ -1,10 +1,10 @@
 # SaySo Install
 
-Independent React/Vite frontend for first-time AtomS3 Lite setup. It is published under the main website's `install/` directory.
+Independent React/Vite frontend for first-time AtomS3 Lite setup. This older installer is not published now. The website publishes the [accessory setup page](https://zhaibin2018.github.io/sayso/flash/) instead.
 
 ## Availability and safety
 
-The default release channel is unavailable and trusted key configuration is empty. This repository does not distribute an approved firmware image. A successful frontend build is not physical hardware acceptance.
+The default release channel is unavailable and trusted key configuration is empty. This installer does not come with an approved firmware image. A successful frontend build is not physical hardware acceptance.
 
 The installer validates signed release manifests, DIY profile/security assertions, model compatibility, download size/hash, device identity/security state, and write/readback results. A website marketing flag cannot authorize installation. No eFuse changes are part of the DIY installation contract. Clean installation erases existing programs/settings and requires explicit user confirmation.
 
@@ -16,7 +16,7 @@ For the unified website, run `npm run build:integrated` from the parent director
 
 The installer supports English/Chinese, shared appearance preferences and mobile handoff to a computer. Returning to the product website is separate from restarting device setup and is blocked while device work is busy.
 
-Dependency licenses are generated into public/THIRD_PARTY_NOTICES.txt. Original SaySo code is source-available under the root FSL-1.1-ALv2 license, Copyright 2026 ZHAI BIN. This browser installer is distinct from the ESP firmware, which is not included here.
+Dependency licenses are generated into public/THIRD_PARTY_NOTICES.txt. Original SaySo code is source-available under the root FSL-1.1-ALv2 license, Copyright 2026 BIN ZHAI. This browser installer is distinct from the ESP firmware, which is not included here.
 
 ## Maintenance
 

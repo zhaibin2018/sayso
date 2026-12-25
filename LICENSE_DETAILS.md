@@ -1,8 +1,8 @@
 # License details
 
-Licensor and copyright notice: **Copyright 2026 ZHAI BIN**.
+Licensor and copyright notice: **Copyright 2026 BIN ZHAI**.
 
-Original SaySo software in this repository is source-available under **FSL-1.1-ALv2**, not described as OSI-approved open source. Read LICENSE.md for the actual grant, permitted purposes, competing-use restriction, redistribution terms and future license.
+Original SaySo software in this repository, except the compiled accessory software, is source-available under **FSL-1.1-ALv2**, not described as OSI-approved open source. Read LICENSE.md for the actual grant, permitted purposes, competing-use restriction, redistribution terms and future license.
 
 The additional Apache-2.0 license becomes effective for each covered version on the second anniversary of the date that version is made available under the FSL. A public Git commit can be such an availability event; it is not limited to a GitHub Release tag. Later edits do not reset the conversion date of an already published version. Earlier historical commits without this license are not silently rewritten or retroactively represented as FSL releases.
 

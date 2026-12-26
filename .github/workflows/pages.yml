@@ -13,7 +13,7 @@ on:
         type: boolean
         default: false
       channel:
-        description: "Verify as a formal release, or preview the pages before the service package is ready"
+        description: "release runs every release check; preview skips them and may go out without the service package"
         required: true
         type: choice
         options: [release, preview]
@@ -35,18 +35,13 @@ jobs:
         with:
           node-version: "24"
           cache: npm
-          cache-dependency-path: |
-            sayso-website/package-lock.json
-            sayso-website/sayso-install/package-lock.json
+          cache-dependency-path: sayso-website/package-lock.json
       - name: Check public boundaries
         run: node scripts/check-public-boundaries.mjs
       - name: Install website dependencies
         working-directory: sayso-website
         run: npm ci
-      - name: Install independent installer dependencies
-        working-directory: sayso-website/sayso-install
-        run: npm ci
-      - name: Verify both applications and assemble one production artifact
+      - name: Test and build the website
         working-directory: sayso-website
         env:
           SAYSO_PREVIEW: ${{ inputs.channel != 'release' && '1' || '' }}
@@ -61,7 +56,7 @@ jobs:
         with:
           path: sayso-website/dist/pages
   deploy:
-    if: github.event_name == 'workflow_dispatch' && inputs.deploy && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && contains(fromJSON('["beta","pre-beta","release","preview"]'), inputs.channel)
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && contains(fromJSON('["release","preview"]'), inputs.channel)
     needs: build
     runs-on: ubuntu-latest
     permissions:

@@ -6,7 +6,8 @@ import test from "node:test";
 import { diagramAlts, flashCopy } from "../public/flash/flash-copy.js";
 import { dialogCopy } from "../public/flash/flash-dialog.js";
 
-// node tests/flash-browser.mjs http://127.0.0.1:4327/sayso/ [screenshot-directory]
+// Run against npm run preview:integrated:
+// node tests/flash-browser.mjs http://127.0.0.1:4320/sayso/ [screenshot-directory]
 //
 // Everything the page does is the shipped code: file checks, installer loading, flashDevice(), the
 // window and the drawings. Without an accessory, two things are replaced, only in this browser:

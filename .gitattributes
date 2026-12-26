@@ -1,4 +1,3 @@
-sayso-website/public/flash/images/pair-iphone-*.svg -text
 sayso-website/public/flash/vendor/*.js -text
 
 /CONTRIBUTING.md text eol=lf

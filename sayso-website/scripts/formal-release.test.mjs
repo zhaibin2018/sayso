@@ -17,7 +17,7 @@ const install = (locale, version = "1.2.3") => `<section id="${locale}" data-loc
     : ["../start/", "../flash/zh.html", "../privacy/", "../support/"]))}</main></section>`;
 
 async function fixture(t) {
-  const root = await mkdtemp(join(tmpdir(), "t331-fake-site-"));
+  const root = await mkdtemp(join(tmpdir(), "sayso-release-test-"));
   t.after(() => import("node:fs/promises").then(({rm}) => rm(root, {recursive: true})));
   const put = async (file, value) => {
     const target = join(root, file);

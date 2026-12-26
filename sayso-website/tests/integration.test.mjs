@@ -50,27 +50,15 @@ test("staging removal refuses any other target", () => {
   ])
     assert.throws(() => assertStagingTarget(root, wrong));
 });
-test("aggregation isolates apps, removes stale output and cannot authorize firmware", async () => {
+test("assembly adds the old accessory address and removes stale output", async () => {
   const fixture = await mkdtemp(path.join(os.tmpdir(), "sayso-pages-test-"));
   try {
-    for (const folder of ["dist/client", "sayso-install/dist/client"]) {
-      const full = path.join(fixture, folder);
-      await mkdir(path.join(full, "assets"), { recursive: true });
-      await writeFile(
-        path.join(full, "index.html"),
-        '<html><script src="./assets/main.js"></script></html>',
-      );
-      await writeFile(
-        path.join(full, "assets/main.js"),
-        `console.log(${JSON.stringify(folder)})`,
-      );
-    }
-    await mkdir(path.join(fixture, "sayso-install/dist/client/releases"));
-    const channel = '{"status":"unavailable"}';
+    await mkdir(path.join(fixture, "dist/client/assets"), { recursive: true });
     await writeFile(
-      path.join(fixture, "sayso-install/dist/client/releases/channel.json"),
-      channel,
+      path.join(fixture, "dist/client/index.html"),
+      '<html><script src="./assets/main.js"></script></html>',
     );
+    await writeFile(path.join(fixture, "dist/client/assets/main.js"), "console.log(1)");
     await writeFile(
       path.join(fixture, "dist/client/site-config.json"),
       JSON.stringify({
@@ -95,17 +83,11 @@ test("aggregation isolates apps, removes stale output and cannot authorize firmw
     assert.match(legacy, /<noscript><meta http-equiv="refresh" content="0;url=\.\.\/flash\/">/);
     assert.match(legacy, /<a href="\.\.\/flash\/">Set up the accessory · 准备配件/);
     assert.match(legacy, /<meta name="robots" content="noindex">/);
-    await assert.rejects(access(path.join(result.directory,"accessory-install/releases/channel.json")));
     await writeFile(path.join(result.directory, "accessory-install/stale.bin"), "stale");
     await assemblePages(fixture);
     await assert.rejects(
       access(path.join(result.directory, "accessory-install/stale.bin")),
     );
-    await writeFile(
-      path.join(fixture, "sayso-install/dist/client/assets/main.js"),
-      "SIMULATED_INSTALL_ONLY",
-    );
-    await assert.rejects(assemblePages(fixture), /simulation/);
   } finally {
     const absolute = path.resolve(fixture);
     if (
@@ -143,9 +125,7 @@ test("a preview may miss the service package and nothing else, and a release may
   try {
     await mkdir(path.dirname(page), { recursive: true });
     await mkdir(path.join(fixture, "dist/client/flash"));
-    await mkdir(path.join(fixture, "sayso-install/dist/client"), { recursive: true });
-    for (const app of ["dist/client", "sayso-install/dist/client"])
-      await writeFile(path.join(fixture, app, "index.html"), "<html></html>");
+    await writeFile(path.join(fixture, "dist/client/index.html"), "<html></html>");
     await writeFile(path.join(fixture, "dist/client/site-config.json"), '{"serviceVersion":"1.0.0"}');
     await writeFile(page, '<a href="./sayso-1.0.0.zip">Download</a>');
     delete process.env.SAYSO_PREVIEW;

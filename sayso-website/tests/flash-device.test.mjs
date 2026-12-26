@@ -5,8 +5,6 @@ import { readFile } from "node:fs/promises";
 import { inflateSync } from "node:zlib";
 import { flashDevice } from "../public/flash/flash-device.js";
 import { languageFrom } from "../public/language.js";
-import { assertSecurity as assertInstallerSecurity } from "../sayso-install/src/lib/policy.js";
-import { preferredLanguage } from "../sayso-install/src/site-links.js";
 import { dialogCopy } from "../public/flash/flash-dialog.js";
 const root = new URL("../public/flash/firmware/", import.meta.url);
 const md5 = (bytes) => createHash("md5").update(bytes).digest();
@@ -56,9 +54,9 @@ function fake(bundle, options = {}) {
       async getSecurityInfo(useCache) {
         assert.equal(useCache, false);
         calls.push("getSecurityInfo");
-        if (securityReads++ === 1 && options.recheckSecurity)
+        if (securityReads++ === 1 && "recheckSecurity" in options)
           return options.recheckSecurity;
-        return options.security || safe;
+        return "security" in options ? options.security : safe;
       }
       async flashSpiAttach(pins) {
         assert.equal(pins, 0);
@@ -111,19 +109,19 @@ function fake(bundle, options = {}) {
   };
   return { tool, calls };
 }
-test("primary browser language and explicit preference agree across website installers", () => {
-  for (const langs of [
-    ["zh-Hans"],
-    ["zh-SG"],
-    ["zh-CN"],
-    ["zh-TW"],
-    ["en-SG", "zh"],
-    ["en-US"],
-    ["fr", "zh"],
-    [],
+test("a saved language wins; otherwise the first browser language decides", () => {
+  for (const [langs, expected] of [
+    [["zh-Hans"], "zh"],
+    [["zh-SG"], "zh"],
+    [["zh-CN"], "zh"],
+    [["zh-TW"], "zh"],
+    [["en-SG", "zh"], "en"],
+    [["en-US"], "en"],
+    [["fr", "zh"], "en"],
+    [[], "en"],
   ]) {
-    for (const saved of [null, "invalid", "zh", "en"])
-      assert.equal(languageFrom(saved, langs), preferredLanguage(saved, langs));
+    for (const saved of [null, "invalid"]) assert.equal(languageFrom(saved, langs), expected);
+    for (const saved of ["zh", "en"]) assert.equal(languageFrom(saved, langs), saved);
   }
   assert.equal(languageFrom(null, ["zh-SG"]), "zh");
   assert.equal(languageFrom(null, ["fr", "zh-CN"]), "en");
@@ -180,7 +178,7 @@ test("flash page rejects an unattached SPI flash before starting the stub", asyn
     "disconnect",
   ]);
 });
-test("flash page and signed installer agree on C124 ROM security info", async () => {
+test("flash page accepts C124 ROM security info and refuses every other state", async () => {
   const b = await bundle();
   const boardSecurity = {
     flags: 0,
@@ -188,7 +186,6 @@ test("flash page and signed installer agree on C124 ROM security info", async ()
     keyPurposes: [0, 0, 0, 0, 0, 0, 12],
     chipId: 9,
   };
-  assert.doesNotThrow(() => assertInstallerSecurity(boardSecurity));
   const { tool, calls } = fake(b, { security: boardSecurity });
   await flashDevice({}, b, tool, () => {});
   assert.ok(calls.includes("check") && calls.includes("restart"));
@@ -206,17 +203,13 @@ test("flash page and signed installer agree on C124 ROM security info", async ()
       `KEY${index}`,
       { ...boardSecurity, keyPurposes },
     ]),
+    ["no answer", null],
     ["short key purposes", { ...boardSecurity, keyPurposes: [0, 0, 0, 0, 0] }],
     ["flags", { ...boardSecurity, flags: 1 }],
     ["flash crypt count", { ...boardSecurity, flashCryptCnt: 1 }],
     ["chip ID", { ...boardSecurity, chipId: 0 }],
   ];
   for (const [name, info] of invalidCases) {
-    assert.throws(
-      () => assertInstallerSecurity(info),
-      { message: "security-state" },
-      name,
-    );
     for (const options of [
       { security: info },
       { security: boardSecurity, recheckSecurity: info },

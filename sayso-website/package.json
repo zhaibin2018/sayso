@@ -5,19 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/prepare-sites-build.mjs",
-    "preview": "vite preview",
-    "test:sites": "node --test tests/sites-worker.test.mjs",
+    "build": "vite build",
     "test": "node --test tests/config.test.mjs tests/integration.test.mjs tests/workflow.test.mjs tests/requirements.test.mjs tests/documents.test.mjs tests/launch-copy.test.mjs tests/flash.test.mjs tests/flash-device.test.mjs",
-    "preview:flash": "node scripts/preview-flash.mjs",
     "release:check": "node scripts/check-release.mjs",
-    "build:pages": "node scripts/build-integrated.mjs",
-    "build:website": "node scripts/sync-requirements.mjs && node scripts/licenses.mjs && node scripts/generate-documents.mjs && vite build",
     "build:integrated": "node scripts/build-integrated.mjs",
     "preview:integrated": "node scripts/preview-integrated.mjs",
-    "prebuild": "node scripts/sync-requirements.mjs && node scripts/licenses.mjs && node scripts/generate-documents.mjs",
-    "format": "prettier --write src scripts/check-release.mjs scripts/licenses.mjs scripts/assemble-pages.mjs scripts/build-integrated.mjs scripts/preview-integrated.mjs tests/config.test.mjs tests/integration.test.mjs vite.config.mjs",
-    "format:check": "prettier --check src scripts/check-release.mjs scripts/licenses.mjs scripts/assemble-pages.mjs scripts/build-integrated.mjs scripts/preview-integrated.mjs tests/config.test.mjs tests/integration.test.mjs vite.config.mjs"
+    "prebuild": "node scripts/licenses.mjs && node scripts/generate-documents.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "5.3.0",
@@ -27,9 +20,6 @@
     "react": "19.2.0",
     "react-dom": "19.2.0",
     "vite": "6.4.2"
-  },
-  "devDependencies": {
-    "prettier": "3.10.1"
   },
   "license": "FSL-1.1-ALv2"
 }

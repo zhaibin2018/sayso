@@ -1,3 +1,4 @@
+// Run against npm run preview:integrated. Set SAYSO_HTTP_REPORT to a file name to keep the full report.
 import { readFile, writeFile } from "node:fs/promises";
 import { siteBase } from "./assemble-pages.mjs";
 import { pageProblems, publicPages } from "./page-checks.mjs";
@@ -28,7 +29,7 @@ for (const route of ["", "accessory-install/", "accessory-install/index.html"]) 
 }
 const slash = await fetch(base + "accessory-install", { redirect: "manual" });
 if (slash.status !== 308 || slash.headers.get("location") !== prefix + "accessory-install/")
-  failures.push("installer trailing-slash redirect");
+  failures.push("accessory-install trailing-slash redirect");
 const missing = await fetch(base + "accessory-install/assets/does-not-exist.js");
 if (missing.status !== 404)
   failures.push("missing assets must not become homepage HTML");
@@ -63,10 +64,8 @@ const report = {
 
   failures,
 };
-await writeFile(
-  process.env.SAYSO_HTTP_REPORT || new URL("../integration/http-verification.json", import.meta.url),
-  JSON.stringify(report, null, 2) + "\n",
-);
+if (process.env.SAYSO_HTTP_REPORT)
+  await writeFile(process.env.SAYSO_HTTP_REPORT, JSON.stringify(report, null, 2) + "\n");
 if (failures.length) throw new Error(failures.join(", "));
 console.log(
   `Verified ${records.length} static assets, the ${Object.keys(publicPages).length} public pages and their links, both entrypoints, direct index, directory redirect, missing-asset 404 and localized fallbacks.`,

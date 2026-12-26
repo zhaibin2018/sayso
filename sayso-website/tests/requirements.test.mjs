@@ -4,9 +4,8 @@ import { readFileSync } from "node:fs";
 import { requirements, requirementGroups, requirementRows } from "../src/requirements.js";
 import { copy } from "../src/copy.js";
 
-test("requirements have matching locale fields and one website/installer source", () => {
+test("requirements have matching locale fields and the pages use them", () => {
   assert.deepEqual(Object.keys(requirements.en), Object.keys(requirements.zh));
-  assert.equal(readFileSync("src/requirements.js", "utf8"), readFileSync("sayso-install/src/requirements.js", "utf8"));
   for (const lang of ["en", "zh"]) {
     assert.deepEqual(copy[lang].requirementGroups, requirementGroups(lang));
     assert.deepEqual(requirementGroups(lang).screen, ["phone", "chatgpt", "network"].map(key => requirements[lang][key]));

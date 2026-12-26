@@ -44,15 +44,7 @@ async function insideDirectory(root, dir) {
     throw new Error(`Build path escapes project or uses a link: ${dir}`);
   return actual;
 }
-const previewMarkers = [
-  "SIMULATED_INSTALL_ONLY",
-  "1.0.3-preview",
-  "simulateInstall",
-  "Simulate write failure",
-  "模拟写入失败",
-  "Interactive preview · No hardware access",
-];
-export async function auditStaticTree(root, { installer = false, pending = null } = {}) {
+export async function auditStaticTree(root, { pending = null } = {}) {
   const files = await walk(root);
   for (const full of files) {
     const relative = path.relative(root, full).replaceAll("\\", "/");
@@ -80,10 +72,6 @@ export async function auditStaticTree(root, { installer = false, pending = null 
       const text = await readFile(full, "utf8");
       if (/-----BEGIN (?:[A-Z ]+)?PRIVATE KEY-----/.test(text))
         throw new Error(`Private signing key in public artifact: ${relative}`);
-      if (installer && previewMarkers.some((marker) => text.includes(marker)))
-        throw new Error(
-          `Installer simulation code in production artifact: ${relative}`,
-        );
       if (/\.(?:html|css)$/.test(full)) {
         const refs = [
           ...text.matchAll(
@@ -113,21 +101,15 @@ export async function auditStaticTree(root, { installer = false, pending = null 
 export async function assemblePages(projectRoot) {
   const root = await realpath(projectRoot);
   const home = await insideDirectory(root, path.join(root, "dist/client"));
-  const installer = await insideDirectory(
-    root,
-    path.join(root, "sayso-install/dist/client"),
-  );
   await access(path.join(home, "index.html"));
-  await access(path.join(installer, "index.html"));
   // A preview may go up before the service package does. Only that one file may be missing.
   const { serviceVersion } = JSON.parse(await readFile(path.join(home, "site-config.json"), "utf8"));
   const pending = process.env.SAYSO_PREVIEW === "1" ? `install/sayso-${serviceVersion}.zip` : null;
   await auditStaticTree(home, { pending });
-  await auditStaticTree(installer, { installer: true });
   try {
     await lstat(path.join(home, "accessory-install"));
     throw new Error(
-      "Homepage build already contains accessory-install/: refusing nested/stale installer assets.",
+      "The website build already contains accessory-install/, which only this step may write.",
     );
   } catch (e) {
     if (e.code !== "ENOENT") throw e;
@@ -144,6 +126,7 @@ export async function assemblePages(projectRoot) {
   // Absolute path and real parent are verified above before recursive removal.
   await rm(stage, { recursive: true, force: true });
   await cp(home, stage, { recursive: true, force: false, errorOnExist: true });
+  // The accessory page used to be at accessory-install/. Old links go on to the new address.
   await mkdir(path.join(stage, "accessory-install"));
   await writeFile(path.join(stage, "accessory-install/index.html"), `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Set up the accessory</title><script>location.replace("../flash/")</script><noscript><meta http-equiv="refresh" content="0;url=../flash/"></noscript><a href="../flash/">Set up the accessory · 准备配件</a></html>`);
   const raw = JSON.parse(

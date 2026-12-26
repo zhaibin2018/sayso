@@ -92,7 +92,7 @@ test("wrong chip, offset, filename, size or identity payload fails closed", asyn
       /MANIFEST_MISMATCH/,
     );
 });
-test("D144 only the production release and complete feature set can install", async () => {
+test("only the production release and complete feature set can install", async () => {
   const { release } = await bundle();
   const ready = {
     secure: true,

@@ -5,11 +5,7 @@ import {basename} from "node:path";
 import {fileURLToPath} from "node:url";
 
 process.chdir(fileURLToPath(new URL("..", import.meta.url)));
-const [option, ...extra] = process.argv.slice(2);
-const privateDocsBaseline = /^--private-docs-from=([0-9a-f]{40})$/.exec(option ?? "")?.[1];
-if (extra.length || (option !== undefined && !privateDocsBaseline)) {
-  throw new Error("Usage: node scripts/check-public-boundaries.mjs [--private-docs-from=<internal-commit>]");
-}
+if (process.argv.length > 2) throw new Error("Usage: node scripts/check-public-boundaries.mjs");
 
 function gitPaths(...args) {
   return execFileSync("git", args, {encoding: "utf8", maxBuffer: 16 * 1024 * 1024})
@@ -29,16 +25,6 @@ const entries = gitPaths("ls-files", "--stage", "-z").map((entry) => {
   }
   return {name};
 });
-
-// This opt-in view is for the internal website worktree. The publication candidate uses the default.
-const privateDocs = new Set(privateDocsBaseline
-  ? gitPaths("ls-tree", "-r", "--name-only", "-z", privateDocsBaseline, "--", "docs/")
-  : []);
-if (privateDocsBaseline) {
-  for (const name of gitPaths("diff", "--cached", "--name-only", "--no-renames", "-z", privateDocsBaseline, "--", "docs/")) {
-    privateDocs.delete(name);
-  }
-}
 
 const firmwareRoot = "sayso-website/public/flash/firmware/";
 const firmwareVersion = "1.2.0";
@@ -69,7 +55,6 @@ const internalName = /_IMPL[_]|REVIEW|CODEX[_]PROMPT|BACKLOG|DECISIONS|DRAFT|STA
 const internalText = /Claude 评审|Codex|BACKLOG|DECISIONS/;
 const findings=[];
 for (const {name} of entries) {
-  if (privateDocs.has(name)) continue;
   if (!firmwareFiles.has(name) && /(^|\/)(ios|firmware|node_modules|\.wrangler|\.env)(\/|$)|\.(swift|cpp|ino|bin|pem|p12|pfx)$/.test(name)) {
     findings.push(name + ": forbidden source path");
   }
@@ -90,4 +75,4 @@ if (findings.length) {
   for (const finding of findings) console.error(finding);
   process.exit(1);
 }
-console.log(`Public boundary check passed for ${entries.length - privateDocs.size} tracked files; only pinned virgin USB firmware is allowed.`);
+console.log(`Public boundary check passed for ${entries.length} tracked files; only pinned virgin USB firmware is allowed.`);

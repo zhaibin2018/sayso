@@ -44,11 +44,7 @@ export const requirements = {
     ],
     "account": accounts.en,
     "keyboardNote": "SaySo can type in English only.",
-    "feeParagraphs": feeParagraphs.en,
-    // The three below are read only by the earlier installer in sayso-install.
-    "fees": feeParagraphs.en.join(" "),
-    "compatibilityNote": accounts.en,
-    "screenSummary": accounts.en
+    "feeParagraphs": feeParagraphs.en
   },
   "zh": {
     "phone": [
@@ -77,10 +73,7 @@ export const requirements = {
     ],
     "account": accounts.zh,
     "keyboardNote": "打字目前只能打英文，不能输入中文。",
-    "feeParagraphs": feeParagraphs.zh,
-    "fees": feeParagraphs.zh.join(""),
-    "compatibilityNote": accounts.zh,
-    "screenSummary": accounts.zh
+    "feeParagraphs": feeParagraphs.zh
   }
 };
 export const requirementGroups = lang => ({

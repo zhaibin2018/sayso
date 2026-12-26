@@ -11,9 +11,6 @@ test("requirements have matching locale fields and the pages use them", () => {
     assert.deepEqual(requirementGroups(lang).screen, ["phone", "chatgpt", "network"].map(key => requirements[lang][key]));
     assert.deepEqual(requirementGroups(lang).tapping, ["tappingPhone", "accessory", "computer"].map(key => requirements[lang][key]));
     for (const key of ["account", "keyboardNote"]) assert.equal(copy[lang][key], requirements[lang][key]);
-    // The earlier installer reads these three.
-    assert.equal(requirements[lang].fees, requirements[lang].feeParagraphs.join(lang === "en" ? " " : ""));
-    for (const key of ["compatibilityNote", "screenSummary"]) assert.equal(requirements[lang][key], requirements[lang].account);
   }
 });
 

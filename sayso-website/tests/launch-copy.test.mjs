@@ -42,7 +42,7 @@ for (const [lang, expected] of Object.entries(approved)) {
 
   test(lang + " uses the approved quota and keeps the two distinct privacy clocks", () => {
     assert.equal(requirements[lang].feeParagraphs[0], expected.quota);
-    assert.doesNotMatch(requirements[lang].fees, expected.oldQuota);
+    assert.doesNotMatch(requirements[lang].feeParagraphs.join(" "), expected.oldQuota);
     // The connection request and an idle share end by themselves, each after its own 15 minutes.
     assert.ok(installation[lang].connection.recovery.includes(expected.retry));
     const answer = documentParts(supportText[lang]).sections.find(({ id }) => id === "faq-see-screen");

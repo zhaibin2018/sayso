@@ -2,9 +2,11 @@
 
 SaySo – Talk & Tap is an iPhone app that lets ChatGPT see your screen while you talk in ChatGPT Voice. With a small USB-C accessory, sold separately, ChatGPT can also tap, type and scroll for you when you allow it.
 
-SaySo is independent and not affiliated with, endorsed by or sponsored by OpenAI, M5Stack or Apple.
+SaySo is independent and not affiliated with, endorsed by or sponsored by OpenAI, M5Stack or Apple. Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries.
 
-**[Download on the App Store](https://apps.apple.com/app/id6838294498)** · [Website](https://zhaibin2018.github.io/sayso/) · [中文](#中文)
+[<img src="sayso-website/public/assets/app-store-badge/en-us.svg" alt="Download on the App Store" width="144">](https://apps.apple.com/app/id6838294498)
+
+[Website](https://zhaibin2018.github.io/sayso/) · [中文](#中文)
 
 - [Setup guide](https://zhaibin2018.github.io/sayso/start/en/): install the app, connect ChatGPT, pair the accessory
 - [Set up the accessory](https://zhaibin2018.github.io/sayso/flash/): install the accessory software from a computer

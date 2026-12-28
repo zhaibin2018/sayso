@@ -132,5 +132,5 @@
   "appPartitionFreeBytes": 2486272,
   "identityIncluded": false,
   "nvsErasedPadding": true,
-  "note": "Signed production image. Hardware acceptance pending."
+  "note": "Signed production image."
 }

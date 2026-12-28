@@ -4,6 +4,12 @@ const accounts = {
   zh: "ChatGPT Free 和 Go 目前用不了 SaySo，需要 ChatGPT Plus 或 Pro。",
 };
 
+// Where the app can be downloaded. The home, buying and requirements pages use this sentence, and the repository README repeats it.
+const availability = {
+  en: "SaySo is available on the App Store in the US, Canada, Singapore, Malaysia, Australia, New Zealand and Taiwan.",
+  zh: "目前在美国、加拿大、新加坡、马来西亚、澳大利亚、新西兰和台湾的 App Store 能下载。",
+};
+
 // The first paragraph is the full counting rule, shown on the home page.
 const feeParagraphs = {
   en: [
@@ -20,7 +26,8 @@ export const requirements = {
   "en": {
     "phone": [
       "iPhone with iOS 26 or later",
-      "iPhones with a Lightning port work too, but ChatGPT can’t tap on them."
+      "iPhones with a Lightning port work too, but ChatGPT can’t tap on them.",
+      availability.en
     ],
     "chatgpt": [
       "Your own ChatGPT account",
@@ -43,13 +50,15 @@ export const requirements = {
       "Use Chrome or Edge on a computer to install the free software on the accessory. After that, you won’t need the computer."
     ],
     "account": accounts.en,
+    "availability": availability.en,
     "keyboardNote": "SaySo can type in English only.",
     "feeParagraphs": feeParagraphs.en
   },
   "zh": {
     "phone": [
       "iPhone，iOS 26 或更新",
-      "Lightning 接口的旧 iPhone 也能让 ChatGPT 看屏幕。"
+      "Lightning 接口的旧 iPhone 也能让 ChatGPT 看屏幕。",
+      availability.zh
     ],
     "chatgpt": [
       "你自己的 ChatGPT 账号",
@@ -72,6 +81,7 @@ export const requirements = {
       "用电脑上的 Chrome 或 Edge 给配件装好程序。装好以后，平时不用电脑。"
     ],
     "account": accounts.zh,
+    "availability": availability.zh,
     "keyboardNote": "打字目前只能打英文，不能输入中文。",
     "feeParagraphs": feeParagraphs.zh
   }

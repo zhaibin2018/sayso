@@ -14,7 +14,7 @@ SaySo is independent and not affiliated with, endorsed by or sponsored by OpenAI
 
 ## What you’ll need
 
-iPhone with iOS 26 or later. SaySo doesn’t work with ChatGPT Free or Go right now. You need ChatGPT Plus or Pro.
+iPhone with iOS 26 or later. SaySo doesn’t work with ChatGPT Free or Go right now. You need ChatGPT Plus or Pro. SaySo is available on the App Store in the US, Canada, Singapore, Malaysia, Australia, New Zealand and Taiwan.
 
 Tapping needs an iPhone 15 or later and an accessory. See [the full list](https://zhaibin2018.github.io/sayso/requirements/en/).
 
@@ -48,7 +48,7 @@ SaySo 是独立产品，与 OpenAI、M5Stack、Apple 没有关联，也未获其
 
 ### 需要什么
 
-iPhone，iOS 26 或更新。ChatGPT Free 和 Go 目前用不了 SaySo，需要 ChatGPT Plus 或 Pro。
+iPhone，iOS 26 或更新。ChatGPT Free 和 Go 目前用不了 SaySo，需要 ChatGPT Plus 或 Pro。目前在美国、加拿大、新加坡、马来西亚、澳大利亚、新西兰和台湾的 App Store 能下载。
 
 帮你点需要 iPhone 15 及以后机型和一个配件，见[完整清单](https://zhaibin2018.github.io/sayso/requirements/)。
 

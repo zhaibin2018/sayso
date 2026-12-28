@@ -14,12 +14,12 @@ export const pages = {
     zh: {
       path: "zh/",
       title: "SaySo – Talk & Tap｜让 ChatGPT 帮你点的 iPhone App",
-      description: "有了 SaySo，你允许后，ChatGPT 就能在 iPhone 上帮你点按、打字、滑动。需要 iPhone 15 及以后机型、另购的小配件，和 ChatGPT Plus 或 Pro。",
+      description: "有了 SaySo，你允许后，ChatGPT 就能在 iPhone 上帮你点按、打字、滑动。需要 iPhone 15 及以后机型、另购的小配件，和 ChatGPT Plus 或 Pro。App Store 可下载。",
     },
     en: {
       path: "",
       title: "SaySo – Talk & Tap | iPhone app that lets ChatGPT tap for you",
-      description: "With SaySo, ChatGPT can tap, type and scroll on your iPhone when you allow it. Needs an iPhone 15 or later, an accessory and ChatGPT Plus or Pro.",
+      description: "With SaySo, ChatGPT can tap, type and scroll on your iPhone when you allow it. Needs iPhone 15 or later, an accessory and ChatGPT Plus or Pro. On the App Store.",
     },
   },
   start: page("start",

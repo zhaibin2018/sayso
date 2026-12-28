@@ -37,7 +37,7 @@ export const homeCopy = {
     readyTitle: "Three steps to get started.",
     readyLead: "Check step 1 before you buy anything.",
     ready: [
-      ["Check your iPhone and ChatGPT account", ["ChatGPT can see your screen on any iPhone with iOS 26 or later. Tapping needs an iPhone 15 or later.", "You need ChatGPT Plus or Pro."], "requirements", "See the full list"],
+      ["Check your iPhone and ChatGPT account", ["ChatGPT can see your screen on any iPhone with iOS 26 or later. Tapping needs an iPhone 15 or later.", "You need ChatGPT Plus or Pro.", requirements.en.availability], "requirements", "See the full list"],
       ["Get the accessory", ["An M5Stack AtomS3 Lite (C124), usually about US$8–15 plus shipping, and a USB-C data cable. Prices and availability vary by store."], "buy", "Where to buy in your country"],
       ["Set it up, then talk", [
         "While the accessory ships, install the app and connect ChatGPT. You can already ask it about your screen. When the accessory arrives, set it up on a computer, pair it with your iPhone, and turn on AssistiveTouch.",
@@ -84,7 +84,7 @@ export const homeCopy = {
     readyTitle: "三步开始用。",
     readyLead: "先看第 1 步，再买配件。",
     ready: [
-      ["先核对手机和 ChatGPT 账号", ["让 ChatGPT 看屏幕，iPhone 要装 iOS 26 或更新。帮你点，还得是 iPhone 15 及以后机型。", "ChatGPT 要 Plus 或 Pro。"], "requirements", "看完整清单"],
+      ["先核对手机和 ChatGPT 账号", ["让 ChatGPT 看屏幕，iPhone 要装 iOS 26 或更新。帮你点，还得是 iPhone 15 及以后机型。", "ChatGPT 要 Plus 或 Pro。", requirements.zh.availability], "requirements", "看完整清单"],
       ["买一个小配件", ["M5Stack AtomS3 Lite（C124），一般约 8–15 美元，运费另算；还要一根能传数据的 USB-C 线。价格和库存以店铺为准。"], "buy", "看各地去哪买"],
       ["装好，就能用", [
         "等货时，先装 App、连接 ChatGPT，就能让 ChatGPT 看屏幕了。配件到了，用电脑给它装好程序，再在 iPhone 上配对、打开“辅助触控”。",

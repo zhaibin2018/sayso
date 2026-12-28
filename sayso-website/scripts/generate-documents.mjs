@@ -27,15 +27,16 @@ const write = async (file, text) => {
 const themeScript = `<script>{let t;try{t=localStorage.getItem("sayso-theme")}catch{}document.documentElement.dataset.theme=/^(dark|light)$/.test(t)?t:matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"}</script>`;
 
 /** What search engines and share previews read, plus the shared appearance. */
-function headTags(id, lang) {
+function headTags(id, lang, config) {
   const { path: address, title, description } = pages[id][lang];
+  const appId = config.appStoreUrl?.match(/\/id(\d+)\/?$/)[1];
   const image = siteUrl + "assets/sayso-social.png";
   const meta = (kind, values) => Object.entries(values)
     .map(([name, content]) => `<meta ${kind}="${name}" content="${escape(content)}">`);
   const alternate = (hreflang, target) => `<link rel="alternate" hreflang="${hreflang}" href="${siteUrl}${pages[id][target].path}">`;
   return [
     `<title>${escape(title)}</title>`,
-    ...meta("name", { description }),
+    ...meta("name", { description, ...(appId && { "apple-itunes-app": `app-id=${appId}` }) }),
     `<link rel="canonical" href="${siteUrl}${address}">`,
     alternate("en", "en"), alternate("zh-CN", "zh"), alternate("x-default", "en"),
     ...meta("property", {
@@ -105,7 +106,7 @@ try {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-${home && lang === "en" ? `<script src="${prefix}entry.js"></script>\n` : ""}${headTags(id, lang)}${home ? "\n" + structuredData(lang, config) : ""}
+${home && lang === "en" ? `<script src="${prefix}entry.js"></script>\n` : ""}${headTags(id, lang, config)}${home ? "\n" + structuredData(lang, config) : ""}
 <link rel="icon" sizes="32x32" href="${prefix}assets/sayso-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="${prefix}assets/sayso-180.png">
 <link rel="stylesheet" href="${prefix}site-chrome.css">
@@ -146,7 +147,7 @@ ${Object.values(pages).flatMap((page) => languages.map((lang) => `  <url><loc>${
     const file = lang === "zh" ? "public/flash/zh.html" : "public/flash/index.html";
     let html = await readFile(path.join(root, file), "utf8");
     for (const [name, content] of Object.entries({
-      "site-head": headTags("flash", lang),
+      "site-head": headTags("flash", lang, config),
       "site-header": flashHeaders.join(""),
       "site-footer": flashFooters.join(""),
     })) {

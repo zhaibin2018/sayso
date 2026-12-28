@@ -1,16 +1,17 @@
 // Words of the page about buying the accessory, in reading order: check, recognize, find a shop, start.
-// The second of the three checks is the sentence about ChatGPT plans in requirements.js.
+// The second of the four checks is the sentence about ChatGPT plans in requirements.js.
 import { requirements } from "./requirements.js";
 
 export const buyCopy = {
   en: {
     title: "Get the right accessory",
     lead: "Plug it in, allow tapping, and ChatGPT can tap for you. It usually costs about US$8–15. You don’t need it if you only want ChatGPT to see your screen.",
-    checksTitle: "Before you order, check three things",
+    checksTitle: "Before you order, check four things",
     checks: [
       "You need an iPhone 15 or later (iOS 26 or later) and a computer to set up the accessory.",
       requirements.en.account,
       requirements.en.keyboardNote,
+      requirements.en.availability,
     ],
     model: "M5Stack AtomS3 Lite (C124)",
     about: [
@@ -41,11 +42,12 @@ export const buyCopy = {
   zh: {
     title: "买对配件",
     lead: "插上它，你允许后，ChatGPT 就能帮你点。一般约 8–15 美元。只想让 ChatGPT 看屏幕，不用买。",
-    checksTitle: "下单前看三件事",
+    checksTitle: "下单前看四件事",
     checks: [
       "要有 iPhone 15 及以后机型（iOS 26 或更新），还要一台电脑给配件装程序。",
       requirements.zh.account,
       "帮你打字目前只能打英文，不能输入中文。",
+      requirements.zh.availability,
     ],
     model: "M5Stack AtomS3 Lite（C124）",
     about: [

@@ -360,7 +360,7 @@ function Requirement({ row, Icon, children }) {
       <Icon aria-hidden />
       <div>
         <h4>{prose(row[0])}</h4>
-        <p>{prose(row[1])}</p>
+        {row.slice(1).map(text => <p key={text}>{prose(text)}</p>)}
         {children}
       </div>
     </div>

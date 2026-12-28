@@ -66,8 +66,8 @@ for (const [lang, expected] of Object.entries(approved)) {
 
 test("home descriptions name the ChatGPT plan and keep iPhone requirements", async () => {
   const expected = {
-    en: "With SaySo, ChatGPT can tap, type and scroll on your iPhone when you allow it. Needs an iPhone 15 or later, an accessory and ChatGPT Plus or Pro.",
-    zh: "有了 SaySo，你允许后，ChatGPT 就能在 iPhone 上帮你点按、打字、滑动。需要 iPhone 15 及以后机型、另购的小配件，和 ChatGPT Plus 或 Pro。",
+    en: "With SaySo, ChatGPT can tap, type and scroll on your iPhone when you allow it. Needs iPhone 15 or later, an accessory and ChatGPT Plus or Pro. On the App Store.",
+    zh: "有了 SaySo，你允许后，ChatGPT 就能在 iPhone 上帮你点按、打字、滑动。需要 iPhone 15 及以后机型、另购的小配件，和 ChatGPT Plus 或 Pro。App Store 可下载。",
   };
   for (const [lang, file] of [["en", "../index.html"], ["zh", "../zh/index.html"]]) {
     const html = await readFile(new URL(file, import.meta.url), "utf8");

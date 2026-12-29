@@ -1,11 +1,11 @@
 // Words of the page about buying the accessory, in reading order: check, recognize, find a shop, start.
-// The second of the four checks is the sentence about ChatGPT plans in requirements.js.
+// The second of the four checks is the sentence about accounts in requirements.js.
 import { requirements } from "./requirements.js";
 
 export const buyCopy = {
   en: {
     title: "Get the right accessory",
-    lead: "Plug it in, allow tapping, and ChatGPT can tap for you. It usually costs about US$8–15. You don’t need it if you only want ChatGPT to see your screen.",
+    lead: "Plug it in, allow tapping, and Claude or ChatGPT can tap for you. It usually costs about US$8–15. You don’t need it if you only want the AI to see your screen.",
     checksTitle: "Before you order, check four things",
     checks: [
       "You need an iPhone 15 or later (iOS 26 or later) and a computer to set up the accessory.",
@@ -36,12 +36,12 @@ export const buyCopy = {
     ],
     price: "Check the total with shipping and tax before you order.",
     next: "Ordered? Start now.",
-    nextBody: "While it ships, install the app and connect ChatGPT. ChatGPT can see your screen without the accessory.",
+    nextBody: "While it ships, install the app and connect Claude or ChatGPT. The AI can see your screen without the accessory.",
     arrived: "Accessory already here? Set it up",
   },
   zh: {
     title: "买对配件",
-    lead: "插上它，你允许后，ChatGPT 就能帮你点。一般约 8–15 美元。只想让 ChatGPT 看屏幕，不用买。",
+    lead: "插上它，你允许后，Claude 或 ChatGPT 就能帮你点。一般约 8–15 美元。只想让 AI 看屏幕，不用买。",
     checksTitle: "下单前看四件事",
     checks: [
       "要有 iPhone 15 及以后机型（iOS 26 或更新），还要一台电脑给配件装程序。",
@@ -72,7 +72,7 @@ export const buyCopy = {
     ],
     price: "下单前看清含运费和税的总价。",
     next: "下单了？现在就能开始。",
-    nextBody: "等货时，先装 App、连接 ChatGPT。没有配件，ChatGPT 也能看你的屏幕。",
+    nextBody: "等货时，先装 App、连接 Claude 或 ChatGPT。没有配件，AI 也能看你的屏幕。",
     arrived: "配件已经到了？去准备配件",
   },
 };

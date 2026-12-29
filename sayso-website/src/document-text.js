@@ -7,8 +7,8 @@
 export const guidesText = {
   en: `## Once you’re connected, do this each time
 1. In SaySo, tap “Start sharing”, then confirm in the iOS window.
-2. Go back to SaySo and tap “Open ChatGPT”.
-3. ChatGPT opens with a message already filled in. Tap Send, then start Voice in the same conversation.
+2. Go back to SaySo and tap “Open Claude” or “Open ChatGPT”.
+3. In Claude, just start Voice. In ChatGPT, first send the message that’s already filled in, then start Voice in the same conversation.
 4. Open the app you want help with and just talk:
 
 - “Use SaySo to look at my screen. What’s on it?”
@@ -21,31 +21,31 @@ With the accessory plugged in and tapping allowed in SaySo, you can also say:
 SaySo can type in English only. First, switch your keyboard to English (ABC) and turn off Auto-Correction in iPhone Settings > General > Keyboard, or iPhone may change what’s typed.
 
 ## Stop anytime
-To stop tapping: go back to SaySo and tap “Stop tapping”. ChatGPT can still see your screen.
+To stop tapping: go back to SaySo and tap “Stop tapping”. The AI can still see your screen.
 
 When you’re done, or to stop sharing your screen: go back to SaySo, tap “End sharing”, then confirm.
 
 An action already sent will finish, but the next one won’t start.
 
 ## Make the final tap yourself
-For payments, orders, sending and deleting, SaySo tells ChatGPT to leave the final tap to you. This isn’t guaranteed, so watch while it works.
+For payments, orders, sending and deleting, SaySo tells the AI to leave the final tap to you. This isn’t guaranteed, so watch while it works.
 
 If you’re not sure something went through, check the app before you try again.
 
 ## Enter card details and passwords yourself
-End sharing before you enter or view card numbers, passwords or verification codes. Enter them yourself, and don’t ask ChatGPT to do it.
+End sharing before you enter or view card numbers, passwords or verification codes. Enter them yourself, and don’t ask the AI to do it.
 
 ## Watch for tricks on screen
-Text on websites, in messages or in notifications can try to trick ChatGPT into tapping or typing something you didn’t ask for. Watch your screen whenever ChatGPT can tap for you.
+Text on websites, in messages or in notifications can try to trick the AI into tapping or typing something you didn’t ask for. Watch your screen whenever the AI can tap for you.
 
-Before you open a banking, payment or shopping app you don’t want ChatGPT to use, tap “Stop tapping”. If you don’t want ChatGPT to see it either, tap “End sharing”.
+Before you open a banking, payment or shopping app you don’t want the AI to use, tap “Stop tapping”. If you don’t want the AI to see it either, tap “End sharing”.
 
 ## Some screens stay hidden
-ChatGPT may not be able to see banking, payment or digital ID apps such as Singpass, company-managed apps or protected videos, and SaySo won’t try to bypass that. Their notifications can still appear on the shared screen.`,
+The AI may not be able to see banking, payment or digital ID apps such as Singpass, company-managed apps or protected videos, and SaySo won’t try to bypass that. Their notifications can still appear on the shared screen.`,
   zh: `## 连好以后，每次这样用
 1. 在 SaySo 点“开始共享”，再在 iOS 弹出的窗口里确认。
-2. 回 SaySo 点“打开 ChatGPT”。
-3. ChatGPT 里已经填好一条消息，点发送，再在同一对话开启语音。
+2. 回 SaySo 点“打开 Claude”或“打开 ChatGPT”。
+3. 用 Claude，直接开启语音。用 ChatGPT，先发送已经填好的消息，再在同一对话开启语音。
 4. 打开要帮忙的 App，直接说：
 
 - “用 SaySo 看看我的屏幕，上面有什么？”
@@ -58,22 +58,22 @@ ChatGPT may not be able to see banking, payment or digital ID apps such as Singp
 帮你打字目前只能打英文。先把键盘切到英文（ABC），再到“设置 → 通用 → 键盘”关掉“自动改正”。
 
 ## 随时能停
-不想让它点了：回 SaySo 点“停止帮你点”。ChatGPT 仍能看屏幕。
+不想让它点了：回 SaySo 点“停止帮你点”。AI 仍能看屏幕。
 
 用完了，或不想让它看了：回 SaySo 点“结束共享”，再确认一次。
 
 已经发出的动作会做完，后面的不再做。
 
 ## 最后一下，你来点
-遇到付款、下单、发送和删除，SaySo 会要求 ChatGPT 把最后一下留给你。不能保证每次都会这样，请看着它操作。
+遇到付款、下单、发送和删除，SaySo 会要求 AI 把最后一下留给你。不能保证每次都会这样，请看着它操作。
 
 不确定做成没有，先到那个 App 里核对，别反复重试。
 
 ## 卡号和密码，你自己输
-输入或查看卡号、密码、验证码之前，先结束共享。请自己输入，不要让 ChatGPT 替你输入。
+输入或查看卡号、密码、验证码之前，先结束共享。请自己输入，不要让 AI 替你输入。
 
 ## 屏幕上的字可能会骗它
-网页、消息、通知里的文字可能故意误导 ChatGPT，让它去点或输入你没让它做的事。它能帮你点的时候，请看着屏幕。
+网页、消息、通知里的文字可能故意误导 AI，让它去点或输入你没让它做的事。它能帮你点的时候，请看着屏幕。
 
 打开不想让它操作的银行、付款或购物 App 前，先点“停止帮你点”；也不想让它看到，就点“结束共享”。
 
@@ -83,42 +83,46 @@ ChatGPT may not be able to see banking, payment or digital ID apps such as Singp
 
 /** Troubleshooting. Ids are public addresses: the app and old links use them. */
 export const supportText = {
-  en: `## ChatGPT says it can’t see your screen, or Voice cuts out? {#faq-see-screen}
+  en: `## Claude or ChatGPT says it can’t see your screen, or Voice cuts out? {#faq-see-screen}
 
 1. Open SaySo. If “Screen sharing” on the home screen shows “Not started”, tap “Start sharing” and confirm when asked.
-2. In SaySo, tap “Open ChatGPT”. In ChatGPT, send the message that’s filled in, then start Voice in the same conversation.
-3. Go to the app you want to ask about and just talk. If ChatGPT still can’t see it, ask it to look again.
+2. In SaySo, tap “Open Claude” or “Open ChatGPT”. In ChatGPT, first send the message that’s filled in. Then start Voice in the same conversation.
+3. Go to the app you want to ask about and just talk. If the AI still can’t see it, ask it to look again. Claude can’t find SaySo? Start a new chat and try again.
 
 If Voice stops when you leave ChatGPT, go to Settings > Voice in ChatGPT and turn on “Background conversations”. Then go back to the same conversation and start Voice.
 
-By default, sharing ends if ChatGPT doesn’t use it for 15 minutes. You can change this in SaySo Settings.
+By default, sharing ends if the AI doesn’t use it for 15 minutes. You can change this in SaySo Settings.
 
-Banking and payment apps and protected videos may not be visible to ChatGPT, and SaySo won’t try to bypass that.
+Banking and payment apps and protected videos may not be visible to the AI, and SaySo won’t try to bypass that.
 
-## ChatGPT won’t tap? {#faq-tapping}
+## The AI won’t tap? {#faq-tapping}
 
 Plug in the accessory and start sharing in SaySo. Then check “Tapping” on the home screen:
 
 - **Not yet allowed**: Tap “Allow tapping”, then go back to the app you need help with.
 - **Needs accessory**: See “Accessory won’t connect or pair?” below.
-- **No free sessions**: You’ll get 10 more next month, and ChatGPT can still see your screen. Don’t want to wait? In SaySo, subscribe to SaySo Pro under Settings > Subscription plans.
-- **Allowed, but it still won’t tap**: With Voice on in ChatGPT, go back to the app you need help with and ask again. Still not working? In SaySo Settings, tap “Set up AssistiveTouch” and follow the steps to turn on both switches.
+- **No free sessions**: You’ll get 10 more next month, and the AI can still see your screen. Don’t want to wait? In SaySo, subscribe to SaySo Pro under Settings > Subscription plans.
+- **Allowed, but it still won’t tap**: With Voice on, go back to the app you need help with and ask again. Still not working? In SaySo Settings, tap “Set up AssistiveTouch” and follow the steps to turn on both switches.
 
 ## How do I make it stop? {#faq-stop}
 
-- **To stop tapping**: Go back to SaySo and tap “Stop tapping”. ChatGPT can still see your screen.
+- **To stop tapping**: Go back to SaySo and tap “Stop tapping”. The AI can still see your screen.
 - **To stop sharing your screen**: Go back to SaySo, tap “End sharing”, then confirm. If the red recording indicator is still on, end sharing in iPhone Control Center.
 
 You can stop even without an internet connection. An action already sent will finish, but the next one won’t start.
 
-## Can’t connect to ChatGPT or your SaySo service? {#faq-connect}
+## Can’t connect to Claude, ChatGPT or your SaySo service? {#faq-connect}
 
-Make sure your iPhone is online and you’re signed in to the ChatGPT account where you installed the SaySo service.
+Make sure your iPhone is online.
+
+**With Claude**: 【Claude 安装步骤，主会话在写】
+
+**With ChatGPT**: Make sure you’re signed in to the ChatGPT account where you installed the SaySo service.
 
 - **First time, not connected yet**: Go back to ChatGPT and wait for the link, which takes about 10 minutes. Open it on this iPhone and follow the steps. If the link has expired, go to Settings > Service connection in SaySo and tap “Start again”.
 - **Connected before**: If you’re still sharing, tap “End sharing” in SaySo first. Then, in SaySo, go to Settings > Service connection. If you see “Disconnect SaySo service”, tap it and confirm. Then tap “Connect ChatGPT” and follow the steps. Do the same if you deleted or turned off your SaySo service in ChatGPT.
 
-SaySo doesn’t work with ChatGPT Free or Go right now. You need ChatGPT Plus or Pro. A work or school account may need an administrator to enable ChatGPT Sites first.
+With ChatGPT, you need Plus or Pro (Free and Go don’t work right now). A work or school account may need an administrator to enable ChatGPT Sites first.
 
 ## Accessory won’t connect or pair? {#faq-accessory}
 
@@ -133,12 +137,12 @@ New accessory? Set it up on a computer first. See [Set up the accessory](flash).
 
 If you’re still sharing, tap “End sharing” in SaySo first.
 
-- **New iPhone**: If you have an accessory, plug it into your old iPhone first. In SaySo on that iPhone, go to Settings > SaySo accessory and tap “Remove accessory”. Don’t have the old iPhone? Reinstall the accessory software on a computer. Then install SaySo on your new iPhone, connect ChatGPT and pair the accessory.
+- **New iPhone**: If you have an accessory, plug it into your old iPhone first. In SaySo on that iPhone, go to Settings > SaySo accessory and tap “Remove accessory”. Don’t have the old iPhone? Reinstall the accessory software on a computer. Then install SaySo on your new iPhone, connect Claude or ChatGPT, and pair the accessory.
 - **New accessory or accessory update**: Set up the accessory on a computer, then plug it into your iPhone. In SaySo, go to Settings > SaySo accessory, tap “Check connection”, then “Pair again”.
 
 For the computer steps, see [Set up the accessory](flash).
 
-Helping a family member set up? Use their own iPhone and ChatGPT account.
+Helping a family member set up? Use their own iPhone and Claude or ChatGPT account.
 
 ## Unsure whether a payment, message or deletion went through? {#faq-uncertain}
 
@@ -148,11 +152,13 @@ Check the app before you try again.
 
 Go to iPhone Settings > your name > Subscriptions, choose SaySo, then tap “Cancel Subscription”. You can also get there from SaySo: go to Settings > Subscription plans and tap “Manage subscription”.
 
-Apple handles billing for SaySo Pro. Deleting the SaySo app, disconnecting your SaySo service or deleting your ChatGPT account won’t cancel SaySo Pro.
+Apple handles billing for SaySo Pro. Deleting the SaySo app, disconnecting your SaySo service or deleting your Claude or ChatGPT account won’t cancel SaySo Pro.
 
 ## How long are screen images kept, and how do I delete data? {#faq-retention}
 
-Your private SaySo service normally clears each image when ChatGPT collects it. If that doesn’t happen, or the hosting platform keeps backups, an image can stay longer, with no guaranteed maximum.
+With Claude, your SaySo service clears each image when Claude collects it, or after about 12 seconds. Anthropic decides how long images stay in your Claude chats.
+
+With ChatGPT, your private SaySo service normally clears each image when ChatGPT collects it. If that doesn’t happen, or the hosting platform keeps backups, an image can stay longer, with no guaranteed maximum.
 
 To delete data, tap “End sharing” in SaySo first if you’re still sharing. Then, in SaySo, go to Settings > Manage data and choose what you need:
 
@@ -160,7 +166,7 @@ To delete data, tap “End sharing” in SaySo first if you’re still sharing. 
 - Disconnect SaySo service
 - Remove accessory (plug it in first)
 
-Delete ChatGPT conversations in ChatGPT. To delete the private SaySo service itself, email us and we’ll tell you how.
+Delete conversations in Claude or ChatGPT. To delete the SaySo service itself: with Claude, delete “sayso” in Cloudflare. With ChatGPT, email us and we’ll tell you how.
 
 Not all data can be deleted yet. See the [privacy policy](privacy).
 
@@ -171,11 +177,11 @@ In SaySo, go to Settings > Contact us and tap “Write email”. Your app versi
 We may use AI (Claude, ChatGPT) to read what you send. Don’t send passwords, card numbers or private screenshots. [How we handle support emails](privacy#contacting-support)
 
 Found a security issue? Email us here with the steps to reproduce it. Please give us time to fix it before sharing it publicly.`,
-  zh: `## ChatGPT 说看不到屏幕，或语音断了？ {#faq-see-screen}
+  zh: `## Claude 或 ChatGPT 说看不到屏幕，或语音断了？ {#faq-see-screen}
 
 1. 打开 SaySo。首页的“屏幕共享”显示“未开始”，就点“开始共享”，照提示确认。
-2. 在 SaySo 点“打开 ChatGPT”。在 ChatGPT 里发送填好的消息，在同一对话开启语音。
-3. 去你要问的 App，直接说话问。还说看不到，就让它再看一次。
+2. 在 SaySo 点“打开 Claude”或“打开 ChatGPT”。用 ChatGPT 时，先发送填好的消息。然后在同一对话开启语音。
+3. 去你要问的 App，直接说话问。还说看不到，就让它再看一次。Claude 看不到 SaySo？新开一个对话再试。
 
 离开 ChatGPT 后语音断了？在 ChatGPT 的“设置 → 语音”里打开“后台对话”，再回同一对话开启语音。
 
@@ -183,30 +189,34 @@ Found a security issue? Email us here with the steps to reproduce it. Please giv
 
 银行、支付等 App 和受保护的视频可能会隐藏画面，SaySo 不会绕过。
 
-## ChatGPT 不帮你点？ {#faq-tapping}
+## AI 不帮你点？ {#faq-tapping}
 
 先插上配件，在 SaySo 开始共享，再看首页的“帮你点”：
 
 - **未允许**：点“允许帮你点”，再回到要帮忙的 App。
 - **需要配件**：看下面“配件连不上，或配对不成功？”。
 - **次数用完**：下个月恢复 10 次，看屏幕不受影响。不想等，就在 SaySo 的“设置 → 订阅方案”里订阅 SaySo Pro。
-- **已允许，还是不点**：在 ChatGPT 里开着语音，回到要帮忙的 App 再说一次。还不行，就在 SaySo 的“设置”里点“设置辅助触控”，照着把两项都打开。
+- **已允许，还是不点**：开着语音，回到要帮忙的 App 再说一次。还不行，就在 SaySo 的“设置”里点“设置辅助触控”，照着把两项都打开。
 
 ## 怎么让它停下？ {#faq-stop}
 
-- **不想让它点了**：回 SaySo 点“停止帮你点”。ChatGPT 仍能看屏幕。
+- **不想让它点了**：回 SaySo 点“停止帮你点”。AI 仍能看屏幕。
 - **不想让它看了**：回 SaySo 点“结束共享”，再确认一次。红色录屏标志还在，就到 iPhone 控制中心结束共享。
 
 没有网络也能停。已经发出的动作会做完，后面的不再做。
 
-## 连不上 ChatGPT 或 SaySo 服务？ {#faq-connect}
+## 连不上 Claude、ChatGPT 或 SaySo 服务？ {#faq-connect}
 
-先确认手机能上网，ChatGPT 登录的是你装 SaySo 服务的那个账号。
+先确认手机能上网。
+
+**用 Claude**：【Claude 安装步骤，主会话在写】
+
+**用 ChatGPT**：先确认 ChatGPT 登录的是你装 SaySo 服务的那个账号。
 
 - **第一次，还没连上**：回 ChatGPT 等它发来链接，约 10 分钟，在这台 iPhone 上点开，照提示做。链接过期了，在 SaySo 的“设置 → 服务连接”点“重新开始”。
 - **以前连上过**：还在共享，就先在 SaySo 点“结束共享”。再到 SaySo 的“设置 → 服务连接”：有“断开 SaySo 服务”就点它并确认，再点“连接 ChatGPT”，照提示做。在 ChatGPT 里删掉或停用了 SaySo 服务，也这样做。
 
-ChatGPT Free 和 Go 目前用不了 SaySo，需要 ChatGPT Plus 或 Pro。工作或学校账号，可能要请管理员先开通 Sites。
+用 ChatGPT 要 Plus 或 Pro，Free 和 Go 目前用不了。工作或学校账号，可能要请管理员先开通 Sites。
 
 ## 配件连不上，或配对不成功？ {#faq-accessory}
 
@@ -221,12 +231,12 @@ ChatGPT Free 和 Go 目前用不了 SaySo，需要 ChatGPT Plus 或 Pro。工作
 
 还在共享，就先在 SaySo 点“结束共享”。
 
-- **换手机**：有配件的，先插到旧手机上，在旧手机 SaySo 的“设置 → SaySo 配件”点“移除配件”。旧手机不在了，就在电脑上给配件重装程序。再在新手机上装 SaySo，连接 ChatGPT，配对配件。
+- **换手机**：有配件的，先插到旧手机上，在旧手机 SaySo 的“设置 → SaySo 配件”点“移除配件”。旧手机不在了，就在电脑上给配件重装程序。再在新手机上装 SaySo，连接 Claude 或 ChatGPT，配对配件。
 - **换配件或更新配件**：先在电脑上给配件装好程序，再插到 iPhone 上。在 SaySo 的“设置 → SaySo 配件”点“检查连接”，再点“重新配对”。
 
 装配件程序的做法，见[准备配件](flash)。
 
-帮家人设置，请用对方自己的 iPhone 和 ChatGPT 账号。
+帮家人设置，请用对方自己的 iPhone，还有对方自己的 Claude 或 ChatGPT 账号。
 
 ## 不确定付款、发送或删除是否成功？ {#faq-uncertain}
 
@@ -236,11 +246,13 @@ ChatGPT Free 和 Go 目前用不了 SaySo，需要 ChatGPT Plus 或 Pro。工作
 
 在 iPhone 的“设置 → 你的姓名 → 订阅”里点 SaySo，再点“取消订阅”。也可以从 SaySo 的“设置 → 订阅方案”点“管理订阅”进去。
 
-SaySo Pro 由 Apple 收费。删除 SaySo App、断开 SaySo 服务或删除 ChatGPT 账号，都不会取消 SaySo Pro。
+SaySo Pro 由 Apple 收费。删除 SaySo App、断开 SaySo 服务，或删除 Claude 或 ChatGPT 账号，都不会取消 SaySo Pro。
 
 ## 画面会存多久？怎么删数据？ {#faq-retention}
 
-正常情况下，ChatGPT 取走图后，你的私人 SaySo 服务就会清掉这张图。如果没清掉，或者平台留有备份，图可能留得更久，没有保证的上限。
+用 Claude 时，Claude 取走图，你的 SaySo 服务就清掉；没取走，最多约 12 秒。Claude 对话里的图留多久，由 Anthropic 决定。
+
+用 ChatGPT 时，正常情况下，ChatGPT 取走图后，你的私人 SaySo 服务就会清掉这张图。如果没清掉，或者平台留有备份，图可能留得更久，没有保证的上限。
 
 要删数据：还在共享，就先在 SaySo 点“结束共享”。再到 SaySo 的“设置 → 数据管理”里选：
 
@@ -248,7 +260,7 @@ SaySo Pro 由 Apple 收费。删除 SaySo App、断开 SaySo 服务或删除 Cha
 - 断开 SaySo 服务
 - 移除配件（先把配件插上）
 
-ChatGPT 里的对话，到 ChatGPT 里删。要删私人 SaySo 服务本身，写信问我们怎么做。
+对话到 Claude 或 ChatGPT 里删。要删 SaySo 服务本身：用 Claude 的，到 Cloudflare 删掉 sayso；用 ChatGPT 的，写信问我们怎么做。
 
 现在还删不到全部数据，详见[隐私政策](privacy)。
 

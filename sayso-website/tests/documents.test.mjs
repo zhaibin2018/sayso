@@ -295,14 +295,14 @@ test("the setup guide, help and guide use the reviewed bilingual links and butto
   // Said wherever tapping is explained: the last tap, card details, tricks on the screen, mistakes.
   const safety = {
     en: { home: ["payments", "This isn’t guaranteed, so watch while it works."],
-      start: ["ChatGPT can make mistakes, so watch while it taps. For payments, orders, sending and deleting, make the final tap yourself.", "can try to trick ChatGPT"],
-      guides: ["For payments, orders, sending and deleting, SaySo tells ChatGPT to leave the final tap to you.", "End sharing before you enter or view card numbers, passwords or verification codes.", "Watch for tricks on screen", "Watch your screen whenever ChatGPT can tap for you."],
-      support: ["Check the app before you try again.", "Banking and payment apps and protected videos may not be visible to ChatGPT"],
+      start: ["The AI can make mistakes, so watch while it taps. For payments, orders, sending and deleting, make the final tap yourself.", "can try to trick the AI"],
+      guides: ["For payments, orders, sending and deleting, SaySo tells the AI to leave the final tap to you.", "End sharing before you enter or view card numbers, passwords or verification codes.", "Watch for tricks on screen", "Watch your screen whenever the AI can tap for you."],
+      support: ["Check the app before you try again.", "Banking and payment apps and protected videos may not be visible to the AI"],
       privacy: ["End sharing before you enter or view card numbers, passwords or verification codes."],
       terms: ["Do the last step yourself for anything that pays, places an order, transfers money, sends a message, deletes something, or changes account or security settings."] },
     zh: { home: ["付款", "不能保证每次都会这样，请看着它操作。"],
-      start: ["ChatGPT 可能会点错，它操作时请看着。付款、下单、发送和删除，最后一下请你自己点。", "可能故意误导 ChatGPT"],
-      guides: ["遇到付款、下单、发送和删除，SaySo 会要求 ChatGPT 把最后一下留给你。", "输入或查看卡号、密码、验证码之前，先结束共享。", "屏幕上的字可能会骗它", "它能帮你点的时候，请看着屏幕。"],
+      start: ["AI 可能会点错，它操作时请看着。付款、下单、发送和删除，最后一下请你自己点。", "可能故意误导 AI"],
+      guides: ["遇到付款、下单、发送和删除，SaySo 会要求 AI 把最后一下留给你。", "输入或查看卡号、密码、验证码之前，先结束共享。", "屏幕上的字可能会骗它", "它能帮你点的时候，请看着屏幕。"],
       support: ["先到那个 App 里核对，别反复重试。", "银行、支付等 App 和受保护的视频可能会隐藏画面"],
       privacy: ["输入或查看卡号、密码、验证码之前，先结束共享。"],
       terms: ["付款、下单、转账、发消息、删除，或者修改账号和安全设置，最后那一下请你自己点。"] },
@@ -494,7 +494,7 @@ const startSteps = (lang) => {
   const s = installation[lang];
   return [
     ["app", s.install.title, s.install.how, s.install.expected],
-    ["taps", s.connection.title, ...s.connection.steps, s.connection.expected],
+    ["taps", s.connection.title, s.connection.claude, s.connection.chatgpt, ...s.connection.steps, s.connection.expected],
     ["share", s.sharing.title, ...s.sharing.steps, s.sharing.expected, s.sharing.end],
     ["setup", s.setup.title, s.setup.use, s.setup.expected, openAccessoryPage[lang], s.help],
     ["pair", s.pairing.title, ...s.pairing.steps, s.pairing.expected, s.help],

@@ -1,7 +1,7 @@
-// One sentence says which ChatGPT plan SaySo needs. Every page that mentions it uses this one.
+// Says which Claude and ChatGPT accounts work. The setup, requirements and buying pages use it, and the repository README repeats it.
 const accounts = {
-  en: "SaySo doesn’t work with ChatGPT Free or Go right now. You need ChatGPT Plus or Pro.",
-  zh: "ChatGPT Free 和 Go 目前用不了 SaySo，需要 ChatGPT Plus 或 Pro。",
+  en: "SaySo works with free or paid Claude accounts and ChatGPT Plus or Pro, but not with ChatGPT Free or Go right now. Claude also needs a free Cloudflare account, which you can create during setup.",
+  zh: "SaySo 支持 Claude 免费或付费账号，以及 ChatGPT Plus 或 Pro；ChatGPT Free 和 Go 目前用不了。用 Claude 还要一个免费的 Cloudflare 账号，安装时可以当场注册。",
 };
 
 // Where the app can be downloaded. The home, buying and requirements pages use this sentence, and the repository README repeats it.
@@ -13,12 +13,12 @@ const availability = {
 // The first paragraph is the full counting rule, shown on the home page.
 const feeParagraphs = {
   en: [
-    "SaySo’s free plan includes 10 tapping sessions a month. A session starts with ChatGPT’s first successful tap or other action and lasts until sharing ends. Letting ChatGPT see your screen never uses a session. SaySo Pro has no monthly tapping limit.",
-    "SaySo Pro is available monthly or annually. See prices in SaySo under Settings > Subscription plans. Your ChatGPT subscription and the accessory are sold separately.",
+    "SaySo’s free plan includes 10 tapping sessions a month. A session starts with the AI’s first successful tap or other action and lasts until sharing ends. Letting it see your screen never uses a session. SaySo Pro has no monthly tapping limit.",
+    "SaySo Pro is available monthly or annually. See prices in SaySo under Settings > Subscription plans. ChatGPT and paid Claude subscriptions are sold separately, and so is the accessory.",
   ],
   zh: [
-    "SaySo 免费版每月有 10 次“帮你点”。一次共享里，ChatGPT 第一次操作成功才算 1 次，之后不再算。看屏幕不算次数。SaySo Pro 的帮你点没有每月次数上限。",
-    "SaySo Pro 可以按月或按年订阅，价格在 SaySo 的“设置 → 订阅方案”里看。ChatGPT 订阅和配件另购。",
+    "SaySo 免费版每月有 10 次“帮你点”。一次共享里，AI 第一次操作成功才算 1 次，之后不再算。看屏幕不算次数。SaySo Pro 的帮你点没有每月次数上限。",
+    "SaySo Pro 可以按月或按年订阅，价格在 SaySo 的“设置 → 订阅方案”里看。配件、ChatGPT 订阅和 Claude 付费订阅都另购。",
   ],
 };
 
@@ -26,16 +26,17 @@ export const requirements = {
   "en": {
     "phone": [
       "iPhone with iOS 26 or later",
-      "iPhones with a Lightning port work too, but ChatGPT can’t tap on them.",
+      "iPhones with a Lightning port work too, but the AI can’t tap on them.",
       availability.en
     ],
     "chatgpt": [
-      "Your own ChatGPT account",
-      "A work or school account may need an administrator to enable ChatGPT Sites first."
+      "Your own Claude or ChatGPT account",
+      "To use Claude, you must be at least 18 and also have your own free Cloudflare account. Claude Free allows one custom connector, so remove any other first.",
+      "With ChatGPT, a work or school account may need an administrator to enable ChatGPT Sites first."
     ],
     "network": [
-      "Internet and ChatGPT Voice",
-      "Start Voice in ChatGPT, then go to the app you need help with and ask. ChatGPT usage limits still apply."
+      "Internet, and Voice in Claude or ChatGPT",
+      "Start Voice, then go to the app you need help with and ask. Claude and ChatGPT usage limits still apply. With Claude Free, you may reach the limit mid-task and have to wait."
     ],
     "tappingPhone": [
       "An iPhone 15 or later",
@@ -57,16 +58,17 @@ export const requirements = {
   "zh": {
     "phone": [
       "iPhone，iOS 26 或更新",
-      "Lightning 接口的旧 iPhone 也能让 ChatGPT 看屏幕。",
+      "Lightning 接口的旧 iPhone 也能让 AI 看屏幕。",
       availability.zh
     ],
     "chatgpt": [
-      "你自己的 ChatGPT 账号",
-      "工作或学校账号可能要管理员先开通 Sites。"
+      "你自己的 Claude 或 ChatGPT 账号",
+      "用 Claude 要年满 18 岁，还要有你自己的免费 Cloudflare 账号。Claude 免费版只能加 1 个自己的连接器，加过别的要先删掉。",
+      "用 ChatGPT 的工作或学校账号，可能要管理员先开通 Sites。"
     ],
     "network": [
-      "网络，以及 ChatGPT 语音",
-      "先在 ChatGPT 里开语音，再去要帮忙的 App 里问。ChatGPT 的使用额度照常计算。"
+      "网络，以及 Claude 或 ChatGPT 的语音",
+      "先开启语音，再去要帮忙的 App 里问。Claude 和 ChatGPT 的用量限制仍适用。用 Claude 免费版，可能做到一半就到上限，要等恢复后再接着用。"
     ],
     "tappingPhone": [
       "iPhone 15 及以后机型",

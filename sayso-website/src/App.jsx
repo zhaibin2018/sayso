@@ -287,6 +287,8 @@ function Start({ t, lang, config }) {
           <p className="step-result">{prose(install.expected)}</p>
         </Step>
         <Step number={2} lang={lang} className="has-taps" title={connection.title} picture="taps" words={connection.picture}>
+          <p>{prose(connection.claude)}</p>
+          <p>{prose(connection.chatgpt)}</p>
           <StepList steps={connection.steps} />
           <p className="step-result">{prose(connection.expected)}</p>
           {help(connection.recovery, "connect")}

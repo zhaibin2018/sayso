@@ -3,16 +3,16 @@
 
 // Written out on purpose: these addresses are public, so a changed page table must not move them unnoticed.
 // Each lists words a reader without scripts has to find.
-const account = "SaySo doesn’t work with ChatGPT Free or Go right now. You need ChatGPT Plus or Pro.";
-const accountZh = "ChatGPT Free 和 Go 目前用不了 SaySo，需要 ChatGPT Plus 或 Pro。";
-const definition = "SaySo – Talk & Tap is an iPhone app that lets ChatGPT see your screen while you talk in ChatGPT Voice. With a small USB-C accessory, sold separately, ChatGPT can also tap, type and scroll for you when you allow it.";
-const definitionZh = "SaySo – Talk & Tap 是一款 iPhone App：你用 ChatGPT 语音说话时，ChatGPT 能看到你的屏幕。再接上一个另购的 USB-C 小配件，你允许后，ChatGPT 还能帮你点按、打字、滑动。";
-const disclaimer = "SaySo is independent and not affiliated with, endorsed by or sponsored by OpenAI, M5Stack or Apple.";
-const disclaimerZh = "SaySo 是独立产品，与 OpenAI、M5Stack、Apple 没有关联，也未获其认可或赞助。";
+const account = "SaySo works with free or paid Claude accounts and ChatGPT Plus or Pro, but not with ChatGPT Free or Go right now. Claude also needs a free Cloudflare account, which you can create during setup.";
+const accountZh = "SaySo 支持 Claude 免费或付费账号，以及 ChatGPT Plus 或 Pro；ChatGPT Free 和 Go 目前用不了。用 Claude 还要一个免费的 Cloudflare 账号，安装时可以当场注册。";
+const definition = "SaySo – Talk & Tap is an iPhone app that lets Claude or ChatGPT see your screen while you talk. With a small USB-C accessory, sold separately, the AI can also tap, type and scroll for you when you allow it.";
+const definitionZh = "SaySo – Talk & Tap 是一款 iPhone App：你说话时，Claude 或 ChatGPT 能看到你的屏幕。再接上一个另购的 USB-C 小配件，你允许后，AI 还能帮你点按、打字、滑动。";
+const disclaimer = "SaySo is independent and not affiliated with, endorsed by or sponsored by Anthropic, OpenAI, Cloudflare, M5Stack or Apple.";
+const disclaimerZh = "SaySo 是独立产品，与 Anthropic、OpenAI、Cloudflare、M5Stack、Apple 没有关联，也未获其认可或赞助。";
 export const publicPages = {
-  "": ["Talk. It taps.", "It takes a small accessory, sold separately, and your permission.", "ChatGPT Plus or Pro. SaySo doesn’t work with Free or Go right now", "This isn’t guaranteed, so watch while it works.",
+  "": ["Talk. It taps.", "It takes a small accessory, sold separately, and your permission.", "With Claude, a free account works. With ChatGPT, you need Plus or Pro (Free and Go don’t work right now).", "This isn’t guaranteed, so watch while it works.",
     "No jailbreak needed.", definition],
-  "zh/": ["你说， 它来点。", "另买一个小配件，你允许了，它才动手。", "和 ChatGPT Plus 或 Pro。Free 和 Go 目前用不了", "不能保证每次都会这样，请看着它操作。",
+  "zh/": ["你说， 它来点。", "另买一个小配件，你允许了，它才动手。", "用 Claude，免费账号也行；用 ChatGPT，要 Plus 或 Pro，Free 和 Go 目前用不了。", "不能保证每次都会这样，请看着它操作。",
     "不用越狱。", definitionZh],
   "start/en/": ["Setup guide", account, "then tap “Connect ChatGPT”.", "For payments, orders, sending and deleting, make the final tap yourself."],
   "start/": ["安装指南", accountZh, "再点“连接 ChatGPT”。", "付款、下单、发送和删除，最后一下请你自己点。"],

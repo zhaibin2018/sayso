@@ -37,7 +37,7 @@ export const requirements = {
     "chatgpt": [
       "Your own Claude or ChatGPT account",
       "Your Cloudflare account hosts the small service Claude uses to see your screen. If you’re on Claude Free and already added a custom connector, remove it first. You can have only one.",
-      "With ChatGPT, a work or school account may need an administrator to enable ChatGPT Sites first."
+      "A work or school account may need an administrator to enable access first."
     ],
     "network": [
       "Internet, and Voice in Claude or ChatGPT",
@@ -70,7 +70,7 @@ export const requirements = {
     "chatgpt": [
       "你自己的 Claude 或 ChatGPT 账号",
       "Cloudflare 账号用来放你自己的小服务，Claude 靠它看到你的屏幕。用 Claude 免费版、以前加过自定义连接器的，先删掉旧的，只能有 1 个。",
-      "用 ChatGPT 的工作或学校账号，可能要管理员先开通 Sites。"
+      "工作或学校账号，可能要管理员先开通权限。"
     ],
     "network": [
       "网络，以及 Claude 或 ChatGPT 的语音",

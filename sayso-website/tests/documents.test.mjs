@@ -328,7 +328,7 @@ test("the setup guide, help and guide use the reviewed bilingual links and butto
       assert.ok(plain(requirementsPage).includes(open));
       assert.doesNotMatch(start, /View installation message|查看安装消息|desktop-install-title/);
       const connection = plain(start);
-      assert.ok(connection.includes(labels.connection.recovery));
+      assert.ok(connection.includes(labels.connection.claudeRecovery + labels.connection.recovery));
       assert.doesNotMatch(connection, /Settings did not open|记住你的确认|没能打开设置/);
       assert.ok(connection.includes(labels.permissions.title + labels.permissions.body + labels.permissions.injection));
       for (const [html, sentences] of [[home, safety[lang].home], [start, safety[lang].start], [guides, safety[lang].guides],
@@ -455,19 +455,19 @@ test("App Store links appear only on the home page and in step 1, with the badge
 
 test("first connections use the approved iPhone flow and preserve recovery", () => {
   assert.deepEqual(installation.en.connection.steps, [
-    "The first time you open SaySo, tap “Get started”, then tap “Connect ChatGPT”.",
+    "The first time you open SaySo, tap “Get started”, then “ChatGPT”, then “Connect ChatGPT”.",
     "ChatGPT opens with a message SaySo wrote for you, asking it to set up your private SaySo service, then connect this iPhone. Just tap Send. The first setup takes about 10 minutes.",
     "If ChatGPT asks you to connect Plugin Creator (by OpenAI), tap “Connect”, then tap it again on the next page. It will continue on its own.",
     "When ChatGPT sends you a link, tap it on this iPhone, then make the 4 taps shown in the pictures. The last window shows a long string of text. That’s normal.",
   ]);
-  assert.equal(installation.en.connection.recovery, "Still setting up? Go back to ChatGPT and wait for the link. Can’t find it? In SaySo, tap “Continue current request”. A connection request lasts 15 minutes. If yours expires, tap “Start again”.");
+  assert.equal(installation.en.connection.recovery, "With ChatGPT: Still setting up? Go back to ChatGPT and wait for the link. Can’t find it? In SaySo, tap “Continue current request”. A connection request lasts 15 minutes. If yours expires, tap “Start again”.");
   assert.deepEqual(installation.zh.connection.steps, [
-    "第一次打开 SaySo，先点“开始使用”，再点“连接 ChatGPT”。",
+    "第一次打开 SaySo，先点“开始使用”，再点“ChatGPT”，然后点“连接 ChatGPT”。",
     "ChatGPT 会打开，SaySo 已经替你填好一条消息，请它装好你的私人 SaySo 服务，再连上这台 iPhone。点发送就行。第一次安装约 10 分钟。",
     "ChatGPT 请你连接 Plugin Creator（By OpenAI）时，点“连接”，下一页再点一次。它会自己接着装。",
     "ChatGPT 发来链接后，在这台 iPhone 上点它，再照图点 4 下。最后那个窗口会显示一长串字，是正常的。",
   ]);
-  assert.equal(installation.zh.connection.recovery, "ChatGPT 还在装？回那个对话等链接。找不到了，回 SaySo 点“继续当前请求”。连接请求 15 分钟内有效，过期就点“重新开始”。");
+  assert.equal(installation.zh.connection.recovery, "用 ChatGPT：ChatGPT 还在装？回那个对话等链接。找不到了，回 SaySo 点“继续当前请求”。连接请求 15 分钟内有效，过期就点“重新开始”。");
 });
 
 test("AssistiveTouch keeps its six steps", () => {
@@ -494,7 +494,7 @@ const startSteps = (lang) => {
   const s = installation[lang];
   return [
     ["app", s.install.title, s.install.how, s.install.expected],
-    ["taps", s.connection.title, s.connection.claude, s.connection.chatgpt, ...s.connection.steps, s.connection.expected],
+    ["taps", s.connection.title, s.connection.claude, ...s.connection.claudeSteps, s.connection.chatgpt, ...s.connection.steps, s.connection.expected],
     ["share", s.sharing.title, ...s.sharing.steps, s.sharing.expected, s.sharing.end],
     ["setup", s.setup.title, s.setup.use, s.setup.expected, openAccessoryPage[lang], s.help],
     ["pair", s.pairing.title, ...s.pairing.steps, s.pairing.expected, s.help],
@@ -517,7 +517,7 @@ for (const lang of ["en", "zh"]) {
       assert.ok(!steps[index].includes("/buy/"));
     }
     assert.ok(steps[5].startsWith(' id="assistive-touch" tabindex="-1"'));
-    assertInOrder(plain(main), [s.title, s.lead, t.account, ...s.map.flat(), s.phone, s.optional, s.notYet, s.needs, s.first.title, ...s.first.steps,
+    assertInOrder(plain(main), [s.title, s.lead, s.account, s.cloudflare, ...s.map.flat(), s.phone, s.optional, s.notYet, s.needs, s.first.title, ...s.first.steps,
       s.first.expected, s.first.everyday, s.first.guard, s.costsTitle, s.costs, s.moreTitle, s.permissions.title, t.requirements, t.guides, t.support], lang);
     const taps = plain(steps[1]);
     for (const [i, label] of (lang === "en" ? ["Open link", "Connect this iPhone", "Return to SaySo to connect", "Open link"] : ["打开链接", "连接这台 iPhone", "回到 SaySo 完成连接", "打开链接"]).entries())

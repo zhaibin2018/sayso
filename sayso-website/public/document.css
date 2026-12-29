@@ -301,6 +301,7 @@ small {
 .page h2:lang(zh) { line-height: 1.25; letter-spacing: -0.01em; }
 .page-lead { max-width: 34em; margin-top: 20px; font-size: 21px; line-height: 1.5; color: var(--muted); }
 .page-strong { max-width: 42em; margin-top: 12px; font-weight: 620; }
+.start-flow > .page-strong + p { max-width: 42em; margin-top: 8px; color: var(--muted); }
 .page > .text-link { margin-top: 8px; }
 .page .checks-title { margin-top: 36px; font-size: 22px; line-height: 1.35; letter-spacing: -0.012em; }
 .buy { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 88px; align-items: start; margin-top: 72px; }
@@ -359,11 +360,14 @@ small {
 .step-words > :is(.step-main, .how) { margin-top: 16px; color: var(--ink); }
 .step-words > .step-main { font-size: 20px; line-height: 1.5; }
 .step-words > .fine { color: var(--faint); }
+.step-words > h4 { margin-top: 28px; font-size: 18px; line-height: 1.4; }
 .page .step-result { position: relative; margin-top: 18px; padding-inline-start: 28px; color: var(--ink); }
 .step-result::before { content: ""; position: absolute; left: 3px; top: 0.35em; width: 6px; height: 12px; border: solid var(--ok); border-width: 0 2.2px 2.2px 0; transform: rotate(45deg); }
 .step-words > :is(.download-row, .button-primary) { margin-top: 20px; }
 .step-words > .text-link:not(.button-primary) { display: flex; width: fit-content; margin-top: 12px; }
 .step .film { display: block; width: 100%; aspect-ratio: 6 / 5; padding: 0; border: 0; font: inherit; color: inherit; }
+/* The four taps belong to the second list, at the bottom of the step. */
+.has-taps .film { align-self: end; }
 .step .film svg { display: block; width: 100%; height: auto; }
 .step .film > i { position: absolute; inset: 16px 16px auto auto; width: 32px; height: 32px; padding: 8px; border-radius: 50%; background: var(--surface); color: var(--muted); opacity: 0.85; }
 .film:disabled > i { display: none; }

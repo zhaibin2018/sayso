@@ -1,7 +1,12 @@
-// Says which Claude and ChatGPT accounts work. The setup, requirements and buying pages use it, and the repository README repeats it.
+// Says which Claude and ChatGPT accounts work. The setup guide says only this and explains Cloudflare in its own words.
+const plans = {
+  en: "SaySo works with free or paid Claude accounts and ChatGPT Plus or Pro, but not with ChatGPT Free or Go right now.",
+  zh: "SaySo 支持 Claude 免费或付费账号，以及 ChatGPT Plus 或 Pro；ChatGPT Free 和 Go 目前用不了。",
+};
+// The requirements and buying pages add what Claude needs, and the repository README repeats both sentences.
 const accounts = {
-  en: "SaySo works with free or paid Claude accounts and ChatGPT Plus or Pro, but not with ChatGPT Free or Go right now. Claude also needs a free Cloudflare account, which you can create during setup.",
-  zh: "SaySo 支持 Claude 免费或付费账号，以及 ChatGPT Plus 或 Pro；ChatGPT Free 和 Go 目前用不了。用 Claude 还要一个免费的 Cloudflare 账号，安装时可以当场注册。",
+  en: plans.en + " Claude also needs a free Cloudflare account, which you can create during setup.",
+  zh: plans.zh + "用 Claude 还要一个免费的 Cloudflare 账号，安装时可以当场注册。",
 };
 
 // Where the app can be downloaded. The home, buying and requirements pages use this sentence, and the repository README repeats it.
@@ -31,7 +36,7 @@ export const requirements = {
     ],
     "chatgpt": [
       "Your own Claude or ChatGPT account",
-      "To use Claude, you must be at least 18 and also have your own free Cloudflare account. Claude Free allows one custom connector, so remove any other first.",
+      "To use Claude, you must be at least 18. Your Cloudflare account hosts the small service Claude uses to see your screen. If you’re on Claude Free and already added a custom connector, remove it first. You can have only one.",
       "With ChatGPT, a work or school account may need an administrator to enable ChatGPT Sites first."
     ],
     "network": [
@@ -50,6 +55,7 @@ export const requirements = {
       "A computer, only to set up the accessory",
       "Use Chrome or Edge on a computer to install the free software on the accessory. After that, you won’t need the computer."
     ],
+    "plans": plans.en,
     "account": accounts.en,
     "availability": availability.en,
     "keyboardNote": "SaySo can type in English only.",
@@ -63,7 +69,7 @@ export const requirements = {
     ],
     "chatgpt": [
       "你自己的 Claude 或 ChatGPT 账号",
-      "用 Claude 要年满 18 岁，还要有你自己的免费 Cloudflare 账号。Claude 免费版只能加 1 个自己的连接器，加过别的要先删掉。",
+      "用 Claude 要年满 18 岁。Cloudflare 账号用来放你自己的小服务，Claude 靠它看到你的屏幕。用 Claude 免费版、以前加过自定义连接器的，先删掉旧的，只能有 1 个。",
       "用 ChatGPT 的工作或学校账号，可能要管理员先开通 Sites。"
     ],
     "network": [
@@ -82,6 +88,7 @@ export const requirements = {
       "一台电脑，只在装配件程序时用",
       "用电脑上的 Chrome 或 Edge 给配件装好程序。装好以后，平时不用电脑。"
     ],
+    "plans": plans.zh,
     "account": accounts.zh,
     "availability": availability.zh,
     "keyboardNote": "打字目前只能打英文，不能输入中文。",

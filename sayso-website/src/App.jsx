@@ -257,10 +257,10 @@ function Start({ t, lang, config }) {
   const s = installation[lang];
   const { install, connection, sharing, setup, pairing, assistiveTouch, first, permissions } = s;
   const replay = (lang === "en" ? " " : "") + s.replay;
-  const help = (text, faq) => (
+  const help = (texts, faq) => (
     <details>
       <summary>{prose(s.help)}</summary>
-      <p>{prose(text)}</p>
+      {texts.map(text => <p key={text}>{prose(text)}</p>)}
       <p><Link to="support" hash={`faq-${faq}`}>{s.more}</Link></p>
     </details>
   );
@@ -269,6 +269,7 @@ function Start({ t, lang, config }) {
       <h1>{prose(s.title)}</h1>
       <p className="page-lead">{prose(s.lead)}</p>
       <p className="page-strong">{prose(s.account)}</p>
+      <p>{prose(s.cloudflare)}</p>
       <div className="route-map">
         {s.map.map(([steps, title, text], i) => (
           <div key={steps}>
@@ -287,17 +288,18 @@ function Start({ t, lang, config }) {
           <p className="step-result">{prose(install.expected)}</p>
         </Step>
         <Step number={2} lang={lang} className="has-taps" title={connection.title} picture="taps" words={connection.picture}>
-          <p>{prose(connection.claude)}</p>
-          <p>{prose(connection.chatgpt)}</p>
+          <h4>{prose(connection.claude)}</h4>
+          <StepList steps={connection.claudeSteps} />
+          <h4>{prose(connection.chatgpt)}</h4>
           <StepList steps={connection.steps} />
           <p className="step-result">{prose(connection.expected)}</p>
-          {help(connection.recovery, "connect")}
+          {help([connection.claudeRecovery, connection.recovery], "connect")}
         </Step>
         <Step number={3} lang={lang} title={sharing.title} picture="share" words={sharing.picture} replay={replay}>
           <StepList steps={sharing.steps} />
           <p className="step-result">{prose(sharing.expected)}</p>
           <p>{prose(sharing.end)}</p>
-          {help(sharing.recovery, "see-screen")}
+          {help([sharing.recovery], "see-screen")}
         </Step>
       </ol>
       <section aria-labelledby="control-title">
@@ -528,8 +530,10 @@ function Privacy({ t, lang, config }) {
         <ul>
           <li><Link arrow={false} to="https://openai.com/policies/privacy-policy/">{t.openaiPrivacy}</Link></li>
           <li><Link arrow={false} to="https://www.anthropic.com/legal/privacy">{t.anthropicPrivacy}</Link></li>
+          <li><Link arrow={false} to="https://www.cloudflare.com/privacypolicy/">{t.cloudflarePrivacy}</Link></li>
           <li><Link arrow={false} to="https://policies.google.com/privacy">{t.googlePrivacy}</Link></li>
           <li><Link arrow={false} to="https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt">{t.openaiDataControls}</Link></li>
+          <li><Link arrow={false} to="https://support.claude.com/en/articles/8230524-delete-or-rename-a-conversation">{t.claudeDeletion}</Link></li>
           <li><Link arrow={false} to="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">{t.githubPagesData}</Link></li>
           {config.statisticsUrl && <li><Link arrow={false} to="https://www.goatcounter.com/help/privacy">{t.goatCounterPrivacy}</Link></li>}
         </ul>
@@ -551,6 +555,8 @@ function Terms({ t, lang, config }) {
         <ul>
           <li><Link arrow={false} to="privacy">{t.privacyTitle}</Link></li>
           <li><Link arrow={false} to="https://openai.com/policies/terms-of-use/">{t.openaiTerms}</Link></li>
+          <li><Link arrow={false} to="https://www.anthropic.com/legal/consumer-terms">{t.anthropicTerms}</Link></li>
+          <li><Link arrow={false} to="https://www.cloudflare.com/terms/">{t.cloudflareTerms}</Link></li>
         </ul>
       </section>
       <Link to="support">{t.support}</Link>

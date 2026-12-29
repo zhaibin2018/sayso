@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { requirements, requirementGroups, requirementRows } from "../src/requirements.js";
 import { copy } from "../src/copy.js";
+import { installation } from "../src/installation.js";
 
 test("requirements have matching locale fields and the pages use them", () => {
   assert.deepEqual(Object.keys(requirements.en), Object.keys(requirements.zh));
@@ -25,8 +26,8 @@ test("Home, Start and Requirements show the shared localized requirements", () =
       const start = main(read(`public/start/${folder}index.html`));
       const requirementsPage = main(read(`public/requirements/${folder}index.html`));
       const buy = main(read(`public/buy/${folder}index.html`));
-      const { account, keyboardNote, feeParagraphs } = requirements[lang];
-      for (const page of [start, requirementsPage, buy]) assert.equal(page.split(escape(account)).length, 2, account);
+      const { plans, account, keyboardNote, feeParagraphs } = requirements[lang];
+      for (const [page, sentence] of [[start, plans], [start, installation[lang].cloudflare], [requirementsPage, account], [buy, account]]) assert.equal(page.split(escape(sentence)).length, 2, sentence);
       for (const sentence of [keyboardNote, feeParagraphs[0]])
         assert.equal(home.split(escape(sentence)).length, 2, sentence);
       const fees = start.match(/class="costs".*?<\/section>/)?.[0];

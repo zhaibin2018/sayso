@@ -115,7 +115,7 @@ You can stop even without an internet connection. An action already sent will fi
 
 Make sure your iPhone is online.
 
-**With Claude**: 【Claude 安装步骤，主会话在写】
+**With Claude**: Setup not finished? On the SaySo home screen, tap “Continue” and finish the steps. Claude can’t find SaySo? Start a new chat and try again. Deleted “sayso” in Cloudflare? In SaySo, go to Settings > Service connection, tap “Disconnect SaySo service”, then install again.
 
 **With ChatGPT**: Make sure you’re signed in to the ChatGPT account where you installed the SaySo service.
 
@@ -156,9 +156,7 @@ Apple handles billing for SaySo Pro. Deleting the SaySo app, disconnecting your 
 
 ## How long are screen images kept, and how do I delete data? {#faq-retention}
 
-With Claude, your SaySo service clears each image when Claude collects it, or after about 12 seconds. Anthropic decides how long images stay in your Claude chats.
-
-With ChatGPT, your private SaySo service normally clears each image when ChatGPT collects it. If that doesn’t happen, or the hosting platform keeps backups, an image can stay longer, with no guaranteed maximum.
+Your private SaySo service normally clears each image when ChatGPT collects it. If that doesn’t happen, or the hosting platform keeps backups, an image can stay longer, with no guaranteed maximum. With Claude, your service is always on Cloudflare. There, it doesn’t save images.
 
 To delete data, tap “End sharing” in SaySo first if you’re still sharing. Then, in SaySo, go to Settings > Manage data and choose what you need:
 
@@ -166,9 +164,9 @@ To delete data, tap “End sharing” in SaySo first if you’re still sharing. 
 - Disconnect SaySo service
 - Remove accessory (plug it in first)
 
-Delete conversations in Claude or ChatGPT. To delete the SaySo service itself: with Claude, delete “sayso” in Cloudflare. With ChatGPT, email us and we’ll tell you how.
+To delete conversations or the private SaySo service itself, follow the steps in the [privacy policy](privacy#section-3).
 
-Not all data can be deleted yet. See the [privacy policy](privacy).
+Not all data can be deleted yet.
 
 ## Contact us {#contact}
 
@@ -209,7 +207,7 @@ Found a security issue? Email us here with the steps to reproduce it. Please giv
 
 先确认手机能上网。
 
-**用 Claude**：【Claude 安装步骤，主会话在写】
+**用 Claude**：还没装完？在 SaySo 首页点“继续”，把剩下的做完。Claude 看不到 SaySo？新开一个对话再试。在 Cloudflare 删过 sayso？在 SaySo 的“设置 → 服务连接”点“断开 SaySo 服务”，再重新装。
 
 **用 ChatGPT**：先确认 ChatGPT 登录的是你装 SaySo 服务的那个账号。
 
@@ -250,9 +248,7 @@ SaySo Pro 由 Apple 收费。删除 SaySo App、断开 SaySo 服务，或删除 
 
 ## 画面会存多久？怎么删数据？ {#faq-retention}
 
-用 Claude 时，Claude 取走图，你的 SaySo 服务就清掉；没取走，最多约 12 秒。Claude 对话里的图留多久，由 Anthropic 决定。
-
-用 ChatGPT 时，正常情况下，ChatGPT 取走图后，你的私人 SaySo 服务就会清掉这张图。如果没清掉，或者平台留有备份，图可能留得更久，没有保证的上限。
+正常情况下，ChatGPT 取走图后，你的私人 SaySo 服务就会清掉这张图。如果没清掉，或者平台留有备份，图可能留得更久，没有保证的上限。用 Claude 时，服务一定在 Cloudflare 上。服务在 Cloudflare 上的，不保存画面。
 
 要删数据：还在共享，就先在 SaySo 点“结束共享”。再到 SaySo 的“设置 → 数据管理”里选：
 
@@ -260,9 +256,9 @@ SaySo Pro 由 Apple 收费。删除 SaySo App、断开 SaySo 服务，或删除 
 - 断开 SaySo 服务
 - 移除配件（先把配件插上）
 
-对话到 Claude 或 ChatGPT 里删。要删 SaySo 服务本身：用 Claude 的，到 Cloudflare 删掉 sayso；用 ChatGPT 的，写信问我们怎么做。
+要删对话，或私人 SaySo 服务本身，照[隐私政策](privacy#section-3)里的步骤做。
 
-现在还删不到全部数据，详见[隐私政策](privacy)。
+现在还删不到全部数据。
 
 ## 联系我们 {#contact}
 
@@ -275,33 +271,33 @@ SaySo Pro 由 Apple 收费。删除 SaySo App、断开 SaySo 服务，或删除 
 
 /** Privacy policy. */
 export const privacyText = {
-  en: `This policy explains what SaySo does with your data. It covers the United States, Canada, Singapore, Malaysia, Australia, New Zealand and Taiwan.
+  en: `This policy explains what SaySo does with your data. It covers the United States, Canada, Singapore, Malaysia, Australia, New Zealand and Taiwan. What it says about ChatGPT also applies to Claude, unless we say otherwise.
 
 ## At a glance {#at-a-glance}
 
 - SaySo lets ChatGPT see your iPhone screen while you share it. No screen images are sent until you agree and start sharing.
-- Images go to a private SaySo service in your own ChatGPT account, hosted by OpenAI, and to ChatGPT.
+- Images go to a private SaySo service in your own ChatGPT account (hosted by OpenAI) or Cloudflare account, then to ChatGPT or Claude (Anthropic). With Claude, the service is always on Cloudflare.
 - Screen images aren’t automatically sent to the SaySo developer, and they don’t pass through servers the developer operates.
-- Your service normally clears each image when ChatGPT collects it. Some images can stay longer, with no guaranteed maximum.
+- Your service normally clears each image when ChatGPT collects it. Some images can stay longer, with no guaranteed maximum. On Cloudflare, your service doesn’t save images.
 - End sharing before you enter or view card numbers, passwords or verification codes. Enter them yourself, and don’t ask ChatGPT to do it.
 
 ## 1. What is collected and where it goes
 
 **Screen images.** SaySo sends one image each time ChatGPT asks to see your screen or tries an action, even if the action isn’t carried out. An image can show anything on your screen, including other apps, notifications and messages from other people. SaySo doesn’t save images to your iPhone’s storage or record your voice.
 
-**What your private service stores.** Images, the text ChatGPT types for you, where it taps, scrolls or drags, your ChatGPT account identifier, a connection record for each iPhone, connection requests and a technical log.
+**What your private service stores.** Images, the text ChatGPT types for you, where it taps, scrolls or drags, your ChatGPT account identifier, a connection record for each iPhone, connection requests and a technical log. On Cloudflare, it saves only connection records and the technical log.
 
 **What your iPhone stores.** Connection keys, your consent and settings, your monthly count of free tapping sessions, the date your SaySo Pro subscription expires, how many times you’ve shared, when you first shared and when SaySo last asked for a rating, and diagnostic records.
 
-**What the technical log and diagnostic records contain.** Times, what SaySo did, results, errors, image sizes and random IDs, but no screen images, typed text or tap positions. The technical log also has your ChatGPT account identifier. The diagnostic records also have pairing and purchase results, the number of characters typed, image orientation, your iPhone model, available memory, and SaySo, iOS and accessory software versions.
+**What the technical log and diagnostic records contain.** Times, what SaySo did, results, errors, image sizes and random IDs, but no screen images, typed text or tap positions. Unless your service is on Cloudflare, the technical log also has your ChatGPT account identifier. The diagnostic records also have pairing and purchase results, the number of characters typed, image orientation, your iPhone model, available memory, and SaySo, iOS and accessory software versions.
 
 **What it’s used for.** SaySo uses this data only to show ChatGPT your screen, do what you ask, stay connected, check your plan and free sessions, decide when to ask for a rating, and find problems.
 
-**Who can see it.** Your service is a ChatGPT Site, so access depends on the Site’s sharing settings and workspace permissions. With a work or school account, administrators may have access to your service. Don’t add editors to your SaySo Site, because they can see its data.
+**Who can see it.** In your ChatGPT account, your service is a ChatGPT Site, so access depends on the Site’s sharing settings and workspace permissions. On Cloudflare, it depends on who can use your Cloudflare account. With a work or school account, administrators may have access to your service. Don’t add editors to your SaySo Site, because they can see its data.
 
 The developer can’t access your service unless you give them access. Our App Store privacy label still lists this data because your service stores it, and you may send us diagnostic records.
 
-**How third parties protect it.** OpenAI, Anthropic, Google and GitHub each publicly commit to protecting your data with security measures. On this point, their protection is the same as or equal to ours. Their own policies cover how long they keep it and how they use it. We and they may process data in other countries.
+**How third parties protect it.** OpenAI, Anthropic, Cloudflare, Google and GitHub each publicly commit to protecting your data with security measures. On this point, their protection is the same as or equal to ours. Their own policies cover how long they keep it and how they use it. We and they may process data in other countries.
 
 **Purchases.** Apple handles payments. SaySo checks your subscription on your iPhone and doesn’t send your transactions or receipts to your service or the developer. Apple’s sales reports to the developer don’t include your name. If you send us diagnostic records, we can see the purchase results in them.
 
@@ -316,6 +312,7 @@ The developer can’t access your service unless you give them access. Our App S
 - **Connection record**: kept until you disconnect that iPhone, or select “Disconnect my other iPhones” the next time you connect. Past connection requests stay until you approve a later one.
 - **Technical log**: limited by number of entries, with no fixed time limit.
 - **Diagnostic records on your iPhone**: up to about 2 MB, with the oldest dropped first. If nothing new is added for 24 hours, app records are deleted the next time SaySo restarts, and sharing records the next time you start sharing.
+- **On Cloudflare**: images, typed text and tap positions are held only briefly in your service’s memory, not saved. The connection record stays until you delete the service, even after you disconnect.
 
 We haven’t confirmed how long the hosting platform keeps logs or backups.
 
@@ -328,13 +325,13 @@ For these, end sharing first:
 
 - **Withdraw consent**: Settings > Screen sharing consent > “Withdraw consent”. This doesn’t delete what has already been sent.
 - **Clear records on your iPhone**: Settings > Manage data > “Clear local diagnostic records”.
-- **Disconnect**: Settings > Service connection > “Disconnect SaySo service”. Your iPhone forgets the connection and asks your service to delete it and any stored image. If the request doesn’t get through, the old connection stays there. To clear it, select “Disconnect my other iPhones” the next time you connect. That disconnects your other iPhones too.
+- **Disconnect**: Settings > Service connection > “Disconnect SaySo service”. Your iPhone forgets the connection and asks your service to delete it and any stored image. If the request doesn’t get through, the old connection stays there. To clear it, select “Disconnect my other iPhones” the next time you connect. That disconnects your other iPhones too. On Cloudflare, your service turns off the old connection instead of deleting it. If the request doesn’t get through, delete the service.
 - **Remove the accessory**: Settings > SaySo accessory > “Remove accessory”.
 
-For these, use ChatGPT:
+Delete these outside SaySo:
 
-- **Conversations and images ChatGPT has received**: use ChatGPT’s data controls.
-- **Your private SaySo service**: open Sites in ChatGPT on the web or desktop and follow the steps to delete it. We can’t delete it for you, but we can help by email.
+- **Conversations and images ChatGPT or Claude has received**: delete them there.
+- **Your private SaySo service**: if it’s in your ChatGPT account, open Sites in ChatGPT on the web or desktop and follow the steps to delete it. If it’s on Cloudflare, delete “sayso” in your Cloudflare account. We can’t delete it for you, but we can help by email.
 
 **What can’t be deleted yet.** SaySo has no button that deletes everything in your private service. The technical log and past connection requests stay after you disconnect, and SaySo can’t delete the hosting platform’s backups. Before you delete the app, use “Disconnect SaySo service” and “Remove accessory” in Settings. Even then, some items in your iPhone’s secure storage, such as your consent and monthly count, may remain.
 
@@ -357,33 +354,33 @@ You can ask to see, correct or delete the support information we hold about you.
 SaySo is not directed to children under 13.
 
 If we change this policy, we’ll update this page and its effective date. We’ll tell you about significant changes, such as a new use of your data, in the app or on this website before they take effect.`,
-  zh: `这份政策说明 SaySo 怎样处理你的数据，适用于美国、加拿大、新加坡、马来西亚、澳大利亚、新西兰和台湾。
+  zh: `这份政策说明 SaySo 怎样处理你的数据，适用于美国、加拿大、新加坡、马来西亚、澳大利亚、新西兰和台湾。除非另外写明，说 ChatGPT 的地方也适用于 Claude。
 
 ## 一眼看懂 {#at-a-glance}
 
 - 共享时，SaySo 让 ChatGPT 看到你的 iPhone 屏幕。你同意并开始共享之前，不会发出任何屏幕画面。
-- 画面发到你自己 ChatGPT 账号里的私人 SaySo 服务（由 OpenAI 托管）和 ChatGPT。
+- 画面先到你自己的 ChatGPT 账号（由 OpenAI 托管）或 Cloudflare 账号里的私人 SaySo 服务，再到 ChatGPT 或 Claude（Anthropic）。用 Claude 时，服务一定在 Cloudflare 上。
 - 画面不会自动发给 SaySo 开发者，也不经过开发者运营的服务器。
-- 正常情况下，ChatGPT 取走画面后，你的服务就会把它清掉。有些画面可能留得更久，没有保证的上限。
+- 正常情况下，ChatGPT 取走画面后，你的服务就会把它清掉。有些画面可能留得更久，没有保证的上限。服务在 Cloudflare 上的，不保存画面。
 - 输入或查看卡号、密码、验证码之前，先结束共享。请自己输入，不要让 ChatGPT 替你输入。
 
 ## 1. 收集什么，发到哪里
 
 **屏幕画面。** ChatGPT 每次要看屏幕，SaySo 发一张图；每次要做动作也发一张，没做成也会发。图里可能有屏幕上的任何内容，包括其他 App、通知和别人发来的消息。SaySo 不把图保存到手机存储里，也不录你的声音。
 
-**私人服务里存什么。** 屏幕画面，ChatGPT 替你打的字，点按、滚动或拖动的位置，你的 ChatGPT 账号标识，每台 iPhone 的连接记录，连接请求和技术日志。
+**私人服务里存什么。** 屏幕画面，ChatGPT 替你打的字，点按、滚动或拖动的位置，你的 ChatGPT 账号标识，每台 iPhone 的连接记录，连接请求和技术日志。服务在 Cloudflare 上的，只存连接记录和技术日志。
 
 **手机上存什么。** 连接密钥、你的同意记录和设置、每月免费“帮你点”的次数、SaySo Pro 的到期时间、共享的次数、第一次共享和上次请你评分的时间，以及诊断记录。
 
-**日志和记录里有什么。** 时间、SaySo 做了什么、结果、出错原因、图片大小和随机编号，没有屏幕画面、打出的文字内容和点按位置。技术日志里还有你的 ChatGPT 账号标识。手机上的诊断记录里还有配对和购买的结果、打了几个字、图片方向、手机型号、剩余内存，以及 SaySo、系统和配件程序的版本。
+**日志和记录里有什么。** 时间、SaySo 做了什么、结果、出错原因、图片大小和随机编号，没有屏幕画面、打出的文字内容和点按位置。服务不在 Cloudflare 上的，技术日志里还有你的 ChatGPT 账号标识。手机上的诊断记录里还有配对和购买的结果、打了几个字、图片方向、手机型号、剩余内存，以及 SaySo、系统和配件程序的版本。
 
 **用来做什么。** SaySo 只用这些数据让 ChatGPT 看到屏幕、完成你要它做的事、保持连接、核对方案和免费次数、决定什么时候请你评分，以及查找问题。
 
-**谁能看到。** 你的服务是一个 ChatGPT 站点（Site），谁能进去由站点的共享设置和工作区权限决定。单位或学校的管理员可能有权进入。不要给 SaySo 站点添加编辑者，他们能看到里面的数据。
+**谁能看到。** 在 ChatGPT 账号里，你的服务是一个 ChatGPT 站点（Site），谁能进去由站点的共享设置和工作区权限决定。在 Cloudflare 上，看谁能用你的 Cloudflare 账号。单位或学校的管理员可能有权进入。不要给 SaySo 站点添加编辑者，他们能看到里面的数据。
 
 开发者不能自行进入你的服务。App Store 隐私标签仍列出这些数据，是因为你的服务会保存它们，你也可能把诊断记录发给我们。
 
-**第三方的保护。** OpenAI、Anthropic、Google 和 GitHub 都公开承诺用安全措施保护你的数据。这一点上，它们给你的保护和我们同等。保存多久、怎样使用，按它们各自的政策。我们和它们可能在你所在地以外处理数据。
+**第三方的保护。** OpenAI、Anthropic、Cloudflare、Google 和 GitHub 都公开承诺用安全措施保护你的数据。这一点上，它们给你的保护和我们同等。保存多久、怎样使用，按它们各自的政策。我们和它们可能在你所在地以外处理数据。
 
 **购买。** 付款由苹果处理。SaySo 在你的 iPhone 上核对订阅，不会把交易或收据发给你的 SaySo 服务或开发者。苹果给开发者的销售报告里没有你的姓名。你把诊断记录发给我们时，我们会看到里面的购买结果。
 
@@ -398,6 +395,7 @@ If we change this policy, we’ll update this page and its effective date. We’
 - **连接记录**：保留到你在那台 iPhone 上断开服务，或者以后连接时勾选“断开其他 iPhone”。以前的连接请求会留到你下次确认新的连接。
 - **技术日志**：按条数限制，没有固定的时间上限。
 - **手机上的诊断记录**：最多留约 2 MB，满了先删最早的。24 小时没有新记录时，App 的记录在下次重新启动 SaySo 时删除，共享时的记录在下次开始共享时删除。
+- **服务在 Cloudflare 上的**：画面、打的字和点按位置只在服务的内存里短暂停留，不保存。连接记录在断开后也会留着，删掉服务才会消失。
 
 托管平台的日志和备份保存多久，我们还没有确认。
 
@@ -410,13 +408,13 @@ If we change this policy, we’ll update this page and its effective date. We’
 
 - **撤回同意**：设置 → 屏幕共享同意 →“撤回同意”。已经发出的内容不会因此删除。
 - **清除手机上的记录**：设置 → 数据管理 →“清除本机诊断记录”。
-- **断开服务**：设置 → 服务连接 →“断开 SaySo 服务”。这台 iPhone 会删掉连接信息，并请服务删掉这个连接和还留着的图。如果请求没送到，旧连接会留在服务里。下次连接时勾选“断开其他 iPhone”就能清掉，你的其他 iPhone 也会断开。
+- **断开服务**：设置 → 服务连接 →“断开 SaySo 服务”。这台 iPhone 会删掉连接信息，并请服务删掉这个连接和还留着的图。如果请求没送到，旧连接会留在服务里。下次连接时勾选“断开其他 iPhone”就能清掉，你的其他 iPhone 也会断开。服务在 Cloudflare 上的，旧连接只是停用，不会删掉；如果请求没送到，就把服务删掉。
 - **移除配件**：设置 → SaySo 配件 →“移除配件”。
 
-下面两样，要在 ChatGPT 里删：
+下面两样，要在 SaySo 外面删：
 
-- **ChatGPT 已经收到的对话和图**：用 ChatGPT 的数据管理。
-- **私人 SaySo 服务**：在 ChatGPT 网页版或桌面版打开 Sites，照页面上的步骤删除。我们不能替你删，但可以写邮件教你怎么做。
+- **ChatGPT 或 Claude 已经收到的对话和图**：到它们里面删。
+- **私人 SaySo 服务**：在 ChatGPT 账号里的，用 ChatGPT 网页版或桌面版打开 Sites，照页面上的步骤删除；在 Cloudflare 上的，到你的 Cloudflare 账号里删掉 sayso。我们不能替你删，但可以写邮件教你怎么做。
 
 **目前删不到的。** SaySo 里没有一键删光私人服务的按钮。断开服务后，技术日志和以前的连接请求还会留着。平台的备份，SaySo 删不到。删除 App 前，先断开服务、移除配件。即使这样，iPhone 安全存储里的一些条目仍可能保留，例如你的同意记录和每月次数。
 
@@ -443,7 +441,7 @@ SaySo 不面向 13 岁以下儿童。
 
 /** Terms. */
 export const termsText = {
-  en: `SaySo lets ChatGPT see your shared iPhone screen and, with an accessory, tap for you. Please read these notices before you use it. SaySo is independent and not affiliated with, endorsed by or sponsored by OpenAI, M5Stack or Apple.
+  en: `SaySo lets ChatGPT see your shared iPhone screen and, with an accessory, tap for you. What these terms say about ChatGPT also applies to Claude. Please read these notices before you use it. SaySo is independent and not affiliated with, endorsed by or sponsored by Anthropic, OpenAI, Cloudflare, M5Stack or Apple.
 
 ## 1. About these terms
 
@@ -465,7 +463,7 @@ You’re responsible for how you use SaySo and for what you ask ChatGPT to do on
 
 ## 5. Third-party services
 
-OpenAI, Apple and M5Stack each have their own terms, which apply when you use their products. Your SaySo service runs in your own ChatGPT account, so OpenAI’s rules cover its availability, any costs and how the hosting platform keeps data. If OpenAI changes or stops a feature SaySo relies on, SaySo may stop working. Apple handles SaySo Pro payments, renewals and refunds. OpenAI bills any ChatGPT plan separately.
+OpenAI, Anthropic, Cloudflare, Apple and M5Stack each have their own terms, which apply when you use their products. Anthropic requires Claude users to be at least 18. Your SaySo service runs in your own ChatGPT or Cloudflare account, so OpenAI’s or Cloudflare’s rules cover its availability, any costs and how the hosting platform keeps data. If one of these companies changes or stops a feature SaySo relies on, SaySo may stop working. Apple handles SaySo Pro payments, renewals and refunds. OpenAI and Anthropic bill any ChatGPT or Claude plan separately.
 
 ## 6. The accessory and its software
 
@@ -478,7 +476,7 @@ To the fullest extent the law allows, SaySo is provided “as is” and “as av
 ## 8. Changes
 
 We may update these terms. The effective date at the top shows when they last changed. If we make a significant change, we’ll tell you in the app or on this website at least 30 days before it takes effect. If you don’t agree, you can stop using SaySo and cancel SaySo Pro in your Apple Account settings. If you keep using SaySo after a change takes effect, the updated terms apply.`,
-  zh: `SaySo 让 ChatGPT 看到你共享的 iPhone 屏幕，接上配件后还能帮你点。使用前请先读一读这些提示。SaySo 是独立产品，与 OpenAI、M5Stack、Apple 没有关联，也未获其认可或赞助。
+  zh: `SaySo 让 ChatGPT 看到你共享的 iPhone 屏幕，接上配件后还能帮你点。本条款说 ChatGPT 的地方，也适用于 Claude。使用前请先读一读这些提示。SaySo 是独立产品，与 Anthropic、OpenAI、Cloudflare、M5Stack、Apple 没有关联，也未获其认可或赞助。
 
 ## 1. 关于本条款
 
@@ -500,7 +498,7 @@ ChatGPT 可能看错屏幕、理解错你的意思，也可能点错、输错。
 
 ## 5. 第三方服务
 
-OpenAI、Apple、M5Stack 各有自己的条款，用到它们的产品时按各自的条款执行。你的 SaySo 服务运行在你自己的 ChatGPT 账号里，所以它能不能用、有没有费用，以及托管平台怎样保存数据，按 OpenAI 的规则。OpenAI 如果调整或停用 SaySo 依赖的功能，SaySo 可能就用不了了。SaySo Pro 的付款、续费和退款由苹果处理，ChatGPT 的套餐由 OpenAI 另外收费。
+OpenAI、Anthropic、Cloudflare、Apple、M5Stack 各有自己的条款，用到它们的产品时按各自的条款执行。Anthropic 要求 Claude 用户年满 18 岁。你的 SaySo 服务运行在你自己的 ChatGPT 或 Cloudflare 账号里，所以它能不能用、有没有费用，以及托管平台怎样保存数据，按 OpenAI 或 Cloudflare 的规则。这几家公司如果调整或停用 SaySo 依赖的功能，SaySo 可能就用不了了。SaySo Pro 的付款、续费和退款由苹果处理；ChatGPT 和 Claude 的付费套餐，由 OpenAI 和 Anthropic 分别收费。
 
 ## 6. 配件和配件程序
 

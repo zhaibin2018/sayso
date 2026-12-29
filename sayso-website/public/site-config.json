@@ -39,7 +39,12 @@
     }
   ],
   "videos": {
-    "hero": null,
+    "hero": {
+      "mp4": "media/hero.mp4",
+      "poster": "media/hero.jpg",
+      "noteEn": "Filmed with a custom ChatGPT skill. Without it, you may need to ask more than once.",
+      "noteZh": "拍摄时用了我们自己写的 ChatGPT 技能。没有它，可能要多说几次。"
+    },
     "wallpaper": null,
     "message": null,
     "reviews": null

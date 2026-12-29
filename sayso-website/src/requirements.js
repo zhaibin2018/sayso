@@ -5,8 +5,8 @@ const plans = {
 };
 // The requirements and buying pages add what Claude needs, and the repository README repeats both sentences.
 const accounts = {
-  en: plans.en + " Claude also needs a free Cloudflare account, which you can create during setup.",
-  zh: plans.zh + "用 Claude 还要一个免费的 Cloudflare 账号，安装时可以当场注册。",
+  en: plans.en + " To use Claude, you must be at least 18 and have a free Cloudflare account, which you can create during setup.",
+  zh: plans.zh + "用 Claude 要年满 18 岁，还要一个免费的 Cloudflare 账号，安装时可以当场注册。",
 };
 
 // Where the app can be downloaded. The home, buying and requirements pages use this sentence, and the repository README repeats it.
@@ -36,7 +36,7 @@ export const requirements = {
     ],
     "chatgpt": [
       "Your own Claude or ChatGPT account",
-      "To use Claude, you must be at least 18. Your Cloudflare account hosts the small service Claude uses to see your screen. If you’re on Claude Free and already added a custom connector, remove it first. You can have only one.",
+      "Your Cloudflare account hosts the small service Claude uses to see your screen. If you’re on Claude Free and already added a custom connector, remove it first. You can have only one.",
       "With ChatGPT, a work or school account may need an administrator to enable ChatGPT Sites first."
     ],
     "network": [
@@ -69,7 +69,7 @@ export const requirements = {
     ],
     "chatgpt": [
       "你自己的 Claude 或 ChatGPT 账号",
-      "用 Claude 要年满 18 岁。Cloudflare 账号用来放你自己的小服务，Claude 靠它看到你的屏幕。用 Claude 免费版、以前加过自定义连接器的，先删掉旧的，只能有 1 个。",
+      "Cloudflare 账号用来放你自己的小服务，Claude 靠它看到你的屏幕。用 Claude 免费版、以前加过自定义连接器的，先删掉旧的，只能有 1 个。",
       "用 ChatGPT 的工作或学校账号，可能要管理员先开通 Sites。"
     ],
     "network": [

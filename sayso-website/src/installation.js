@@ -18,7 +18,7 @@ export const installation = {
     title: "Setup guide",
     lead: "iPhone with iOS 26 or later.",
     account: requirements.en.plans,
-    cloudflare: "With Claude, you’ll also need a free Cloudflare account. It hosts your own small service, which Claude uses to see your screen. You can sign up during setup, and there’s no extra app to install.",
+    cloudflare: "With Claude, you must be at least 18, and you’ll need a free Cloudflare account. It hosts your own small service, which Claude uses to see your screen. You can sign up during setup, and there’s no Cloudflare app to install. You don’t need this account with ChatGPT.",
     map: [
       ["Steps 1–3 · Start here", "Let the AI see your screen", "No accessory needed."],
       ["Steps 4–6 · When the accessory arrives", "Let it tap for you", "Want this too? Order the accessory now, since it has to ship."],
@@ -52,7 +52,7 @@ export const installation = {
       ],
       picture: "The 4 taps: “Open link”, “Connect this iPhone”, “Return to SaySo to connect”, then “Open link” again.",
       expected: "SaySo shows “Ready to share”.",
-      claudeRecovery: "With Claude: Didn’t see “Your site is claimed”? Stop here. In SaySo, disconnect in Settings > Service connection, then install again.",
+      claudeRecovery: "With Claude: If SaySo shows “Step 3 of 3” but you never saw “Your site is claimed”, stop. In SaySo, go to Settings > Service connection and tap “Disconnect SaySo service”. Then tap “Claude” on the SaySo home screen and install again.",
       recovery: "With ChatGPT: Still setting up? Go back to ChatGPT and wait for the link. Can’t find it? In SaySo, tap “Continue current request”. A connection request lasts 15 minutes. If yours expires, tap “Start again”.",
     },
     sharing: {
@@ -107,6 +107,7 @@ export const installation = {
     first: {
       title: "Try something small first",
       steps: [
+        "With Claude, if you don’t want it to ask before every tap, open the SaySo connector in Claude and set “Write/delete tools” to “Always allow”. You only do this once. SaySo works either way.",
         "Plug in the accessory and tap “Start sharing” in SaySo, then confirm in the iOS window.",
         "Go back to SaySo. The first time, it asks how you want to allow tapping. “Allow automatically” turns it on for you from then on. With “Ask me each time”, tap “Allow tapping” each time you share.",
         "In SaySo, tap “Open Claude” or “Open ChatGPT”. In ChatGPT, first send the message that’s filled in. Then start Voice in that conversation.",
@@ -129,7 +130,7 @@ export const installation = {
     title: "安装指南",
     lead: "iPhone，iOS 26 或更新。",
     account: requirements.zh.plans,
-    cloudflare: "用 Claude 还要一个免费的 Cloudflare 账号，用来放你自己的小服务，Claude 靠它看到你的屏幕。安装时当场注册就行，不用另外装 App。",
+    cloudflare: "用 Claude 要年满 18 岁，还要一个免费的 Cloudflare 账号，用来放你自己的小服务，Claude 靠它看到你的屏幕。安装时当场注册就行，不用装 Cloudflare 的 App。用 ChatGPT 不需要这个账号。",
     map: [
       ["第 1–3 步 · 先做", "让 AI 看你的屏幕", "不用配件。"],
       ["第 4–6 步 · 配件到了再做", "让它帮你点", "配件寄来要时间，想要就先下单。"],
@@ -163,7 +164,7 @@ export const installation = {
       ],
       picture: "依次点 4 下：“打开链接”“连接这台 iPhone”“回到 SaySo 完成连接”，再点一次“打开链接”。",
       expected: "SaySo 显示“可以开始共享”。",
-      claudeRecovery: "用 Claude：没看到“Your site is claimed”？别继续。在 SaySo 的“设置 → 服务连接”断开，再装一次。",
+      claudeRecovery: "用 Claude：SaySo 已经到了“第 3 步，共 3 步”，你却没看到“Your site is claimed”？别继续。在 SaySo 的“设置 → 服务连接”点“断开 SaySo 服务”，再回 SaySo 首页点“Claude”，重新装。",
       recovery: "用 ChatGPT：ChatGPT 还在装？回那个对话等链接。找不到了，回 SaySo 点“继续当前请求”。连接请求 15 分钟内有效，过期就点“重新开始”。",
     },
     sharing: {
@@ -218,6 +219,7 @@ export const installation = {
     first: {
       title: "先拿一件小事试试",
       steps: [
+        "用 Claude 的，不想它每点一下都先问，就在 Claude 里打开 SaySo 连接器，把“Write/delete tools”设成“Always allow”。只用设一次，不设也能用。",
         "插上配件，在 SaySo 点“开始共享”，再在 iOS 弹出的窗口里确认。",
         "回 SaySo。第一次会问你怎么允许它帮你点：选“自动允许”，以后自动开启；选“每次先问我”，每次共享后再点“允许帮你点”。",
         "在 SaySo 点“打开 Claude”或“打开 ChatGPT”。用 ChatGPT 时，先发送填好的消息。就在这个对话里开启语音。",

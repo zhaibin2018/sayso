@@ -253,7 +253,7 @@ test("both installation languages show the approved text and the versioned packa
     en: [
       "Install or update the SaySo service",
       "Your private SaySo service is hosted by OpenAI in your ChatGPT account. Who can access it depends on the Site’s sharing settings and workspace permissions.",
-      "First-time setup: On your iPhone, open SaySo, tap “Connect ChatGPT”, and send the message SaySo filled in for you. ChatGPT installs it for you.",
+      "First-time setup: On your iPhone, open SaySo, tap “ChatGPT”, then “Connect ChatGPT”, and send the message SaySo filled in for you. ChatGPT installs it for you.",
       "Update: When SaySo says your service has an update, tap it and send the message SaySo filled in for you. When ChatGPT says it’s done, go back to SaySo. You won’t need to reconnect.",
       "Only send the message SaySo filled in for you. Don’t use install links from anywhere else.",
       "Don’t have the app yet? See the setup guide.",
@@ -262,7 +262,7 @@ test("both installation languages show the approved text and the versioned packa
     zh: [
       "安装或更新 SaySo 服务",
       "你的私人 SaySo 服务由 OpenAI 托管在你的 ChatGPT 账号中。可见范围由站点的共享设置和工作区权限决定。",
-      "第一次安装：在 iPhone 上打开 SaySo，点“连接 ChatGPT”，发送已填好的消息。ChatGPT 会替你安装。",
+      "第一次安装：在 iPhone 上打开 SaySo，点“ChatGPT”，再点“连接 ChatGPT”，发送已填好的消息。ChatGPT 会替你安装。",
       "更新：SaySo 提示服务有新版本时，点它，在 ChatGPT 里发送已填好的消息。等 ChatGPT 说更新好了，再回到 SaySo。不用重新连接。",
       "只发送 SaySo 里填好的消息，不要用别处给的安装网址。",
       "还没装 App？看“安装指南”。",
@@ -543,8 +543,8 @@ test("website button references use curly double quotes in both languages", asyn
   for (const file of sources) {
     assert.doesNotMatch(await read(file), /‘[^’]+’/, file);
   }
-  assert.match(installation.en.first.steps[1], /“Allow tapping”/);
-  assert.match(installation.zh.first.steps[1], /“允许帮你点”/);
+  assert.match(installation.en.first.steps[2], /“Allow tapping”/);
+  assert.match(installation.zh.first.steps[2], /“允许帮你点”/);
   assert.match(installation.en.setup.expected, /“All installed!”/);
   assert.match(installation.en.pairing.steps[2], /“Start pairing”/);
 });

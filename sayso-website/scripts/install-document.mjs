@@ -5,7 +5,7 @@ import { proseHTML } from "../public/prose.js";
 const copy = {
   en: {
     title: "Install or update the SaySo service",
-    first: ["First-time setup", ": On your iPhone, open SaySo, tap “Connect ChatGPT”, and send the message SaySo filled in for you. ChatGPT installs it for you."],
+    first: ["First-time setup", ": On your iPhone, open SaySo, tap “ChatGPT”, then “Connect ChatGPT”, and send the message SaySo filled in for you. ChatGPT installs it for you."],
     update: ["Update", ": When SaySo says your service has an update, tap it and send the message SaySo filled in for you. When ChatGPT says it’s done, go back to SaySo. You won’t need to reconnect."],
     safety: "Only send the message SaySo filled in for you. Don’t use install links from anywhere else.",
     noApp: ["Don’t have the app yet? See the ", "setup guide", "."],
@@ -14,7 +14,7 @@ const copy = {
   },
   zh: {
     title: "安装或更新 SaySo 服务",
-    first: ["第一次安装", "：在 iPhone 上打开 SaySo，点“连接 ChatGPT”，发送已填好的消息。ChatGPT 会替你安装。"],
+    first: ["第一次安装", "：在 iPhone 上打开 SaySo，点“ChatGPT”，再点“连接 ChatGPT”，发送已填好的消息。ChatGPT 会替你安装。"],
     update: ["更新", "：SaySo 提示服务有新版本时，点它，在 ChatGPT 里发送已填好的消息。等 ChatGPT 说更新好了，再回到 SaySo。不用重新连接。"],
     safety: "只发送 SaySo 里填好的消息，不要用别处给的安装网址。",
     noApp: ["还没装 App？看“", "安装指南", "”。"],

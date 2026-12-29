@@ -16,7 +16,7 @@ export const homeCopy = {
   en: {
     headline: ["Talk.", "It taps."],
     subtitle: "With **SaySo**, Claude or ChatGPT can tap, type and scroll on your iPhone while you talk.",
-    key: "A free Claude account works, or ChatGPT Plus or Pro. You’ll need a small accessory, sold separately.",
+    key: "A free Claude account works, or ChatGPT Plus or Pro. Tapping takes a small accessory, sold separately.",
     checkReady: "See what you’ll need",
     fine: "It taps only when you allow it. You’ll also need an iPhone 15 or later. ChatGPT Free and Go don’t work right now.",
     youSay: "You say",
@@ -63,7 +63,7 @@ export const homeCopy = {
   zh: {
     headline: ["你说，", "它来点。"],
     subtitle: "有了 **SaySo**，你说话，Claude 或 ChatGPT 就能在你的 iPhone 上点按、打字、滑动。",
-    key: "免费的 Claude 账号就能用，ChatGPT 要 Plus 或 Pro。还要另买一个小配件。",
+    key: "免费的 Claude 账号就能用，ChatGPT 要 Plus 或 Pro。想让它点，要另买一个小配件。",
     checkReady: "看看需要准备什么",
     fine: "你允许了，它才动手。还需要 iPhone 15 及以后机型。ChatGPT Free 和 Go 目前用不了。",
     youSay: "你说",

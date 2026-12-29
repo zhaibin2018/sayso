@@ -14,7 +14,7 @@ SaySo is independent and not affiliated with, endorsed by or sponsored by Anthro
 
 ## What you’ll need
 
-iPhone with iOS 26 or later. SaySo works with free or paid Claude accounts and ChatGPT Plus or Pro, but not with ChatGPT Free or Go right now. Claude also needs a free Cloudflare account, which you can create during setup. SaySo is available on the App Store in the US, Canada, Singapore, Malaysia, Australia, New Zealand and Taiwan.
+iPhone with iOS 26 or later. SaySo works with free or paid Claude accounts and ChatGPT Plus or Pro, but not with ChatGPT Free or Go right now. To use Claude, you must be at least 18 and have a free Cloudflare account, which you can create during setup. SaySo is available on the App Store in the US, Canada, Singapore, Malaysia, Australia, New Zealand and Taiwan.
 
 Tapping needs an iPhone 15 or later and an accessory. See [the full list](https://zhaibin2018.github.io/sayso/requirements/en/).
 
@@ -48,7 +48,7 @@ SaySo 是独立产品，与 Anthropic、OpenAI、Cloudflare、M5Stack、Apple �
 
 ### 需要什么
 
-iPhone，iOS 26 或更新。SaySo 支持 Claude 免费或付费账号，以及 ChatGPT Plus 或 Pro；ChatGPT Free 和 Go 目前用不了。用 Claude 还要一个免费的 Cloudflare 账号，安装时可以当场注册。目前在美国、加拿大、新加坡、马来西亚、澳大利亚、新西兰和台湾的 App Store 能下载。
+iPhone，iOS 26 或更新。SaySo 支持 Claude 免费或付费账号，以及 ChatGPT Plus 或 Pro；ChatGPT Free 和 Go 目前用不了。用 Claude 要年满 18 岁，还要一个免费的 Cloudflare 账号，安装时可以当场注册。目前在美国、加拿大、新加坡、马来西亚、澳大利亚、新西兰和台湾的 App Store 能下载。
 
 帮你点需要 iPhone 15 及以后机型和一个配件，见[完整清单](https://zhaibin2018.github.io/sayso/requirements/)。
 

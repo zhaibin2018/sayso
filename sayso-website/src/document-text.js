@@ -115,12 +115,17 @@ You can stop even without an internet connection. An action already sent will fi
 
 Make sure your iPhone is online.
 
-**With Claude**: Setup not finished? On the SaySo home screen, tap “Continue” and finish the steps. Claude can’t find SaySo? Start a new chat and try again. Deleted “sayso” in Cloudflare? In SaySo, go to Settings > Service connection, tap “Disconnect SaySo service”, then install again.
+**With Claude**: Setup not finished? On the SaySo home screen, tap “Continue” and finish the steps.
+
+- **Claude can’t find SaySo**: Start a new chat and try again. Still can’t? End sharing in SaySo, then go to Settings > Service connection and tap “Add to Claude again”.
+- **You deleted “sayso” in Cloudflare**: End sharing in SaySo, then go to Settings > Service connection and tap “Disconnect SaySo service”. Remove the old SaySo in Claude. Then tap “Claude” on the SaySo home screen and install again.
 
 **With ChatGPT**: Make sure you’re signed in to the ChatGPT account where you installed the SaySo service.
 
 - **First time, not connected yet**: Go back to ChatGPT and wait for the link, which takes about 10 minutes. Open it on this iPhone and follow the steps. If the link has expired, go to Settings > Service connection in SaySo and tap “Start again”.
 - **Connected before**: If you’re still sharing, tap “End sharing” in SaySo first. Then, in SaySo, go to Settings > Service connection. If you see “Disconnect SaySo service”, tap it and confirm. Then tap “Connect ChatGPT” and follow the steps. Do the same if you deleted or turned off your SaySo service in ChatGPT.
+
+**Switching between Claude and ChatGPT**: End sharing in SaySo, then go to Settings > Service connection and tap “Disconnect SaySo service”. On the SaySo home screen, tap the one you want.
 
 With ChatGPT, you need Plus or Pro (Free and Go don’t work right now). A work or school account may need an administrator to enable ChatGPT Sites first.
 
@@ -207,12 +212,17 @@ Found a security issue? Email us here with the steps to reproduce it. Please giv
 
 先确认手机能上网。
 
-**用 Claude**：还没装完？在 SaySo 首页点“继续”，把剩下的做完。Claude 看不到 SaySo？新开一个对话再试。在 Cloudflare 删过 sayso？在 SaySo 的“设置 → 服务连接”点“断开 SaySo 服务”，再重新装。
+**用 Claude**：还没装完？在 SaySo 首页点“继续”，把剩下的做完。
+
+- **Claude 看不到 SaySo**：新开一个对话再试。还不行，先在 SaySo 结束共享，再到“设置 → 服务连接”点“重新加到 Claude”。
+- **在 Cloudflare 删过 sayso**：先在 SaySo 结束共享，再到“设置 → 服务连接”点“断开 SaySo 服务”。把 Claude 里旧的 SaySo 删掉，再回 SaySo 首页点“Claude”，重新装。
 
 **用 ChatGPT**：先确认 ChatGPT 登录的是你装 SaySo 服务的那个账号。
 
 - **第一次，还没连上**：回 ChatGPT 等它发来链接，约 10 分钟，在这台 iPhone 上点开，照提示做。链接过期了，在 SaySo 的“设置 → 服务连接”点“重新开始”。
 - **以前连上过**：还在共享，就先在 SaySo 点“结束共享”。再到 SaySo 的“设置 → 服务连接”：有“断开 SaySo 服务”就点它并确认，再点“连接 ChatGPT”，照提示做。在 ChatGPT 里删掉或停用了 SaySo 服务，也这样做。
+
+**想换成另一个**：先在 SaySo 结束共享，再到“设置 → 服务连接”点“断开 SaySo 服务”。回 SaySo 首页，点你要用的那个。
 
 用 ChatGPT 要 Plus 或 Pro，Free 和 Go 目前用不了。工作或学校账号，可能要请管理员先开通 Sites。
 

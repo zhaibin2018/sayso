@@ -347,7 +347,6 @@ test("the setup guide, help and guide use the reviewed bilingual links and butto
         [support, safety[lang].support], [privacy, safety[lang].privacy], [terms, safety[lang].terms]])
         for (const text of sentences) assert.ok(plain(html).includes(text), text);
       assert.ok(guides.includes(`href="${up}start/${en}"`));
-      assert.ok(plain(guides).includes(requirements[lang].keyboardNote.split(lang === "en" ? "." : "，")[0]));
       assert.ok(plain(licenses).includes(t.licensesTitle + t.licensesIntro));
       assert.match(t.licensesBody, /BIN ZHAI/);
   }
@@ -472,14 +471,14 @@ test("first connections use the approved iPhone flow and preserve recovery", () 
     "Open SaySo and tap “ChatGPT”, then “Connect ChatGPT”.",
     "ChatGPT opens with a message SaySo wrote for you, asking it to set up your private SaySo service, then connect this iPhone. Just tap Send. The first setup takes about 10 minutes.",
     "If ChatGPT asks you to connect Plugin Creator (by OpenAI), tap “Connect”, then tap it again on the next page. It will continue on its own.",
-    "When ChatGPT sends you a link, tap it on this iPhone, then make the 4 taps shown in the pictures. The last window shows a long string of text. That’s normal.",
+    "When ChatGPT sends you a link, tap it on this iPhone. If asked, sign in with the same ChatGPT account. Then make the 4 taps shown in the pictures. The last window shows a long string of text. That’s normal.",
   ]);
   assert.equal(installation.en.connection.recovery, "With ChatGPT: Still setting up? Go back to ChatGPT and wait for the link. Can’t find it? In SaySo, tap “Continue current request”. A connection request lasts 15 minutes. If yours expires, tap “Start again”.");
   assert.deepEqual(installation.zh.connection.steps, [
     "打开 SaySo，点“ChatGPT”，再点“连接 ChatGPT”。",
     "ChatGPT 会打开，SaySo 已经替你填好一条消息，请它装好你的私人 SaySo 服务，再连上这台 iPhone。点发送就行。第一次安装约 10 分钟。",
     "ChatGPT 请你连接 Plugin Creator（By OpenAI）时，点“连接”，下一页再点一次。它会自己接着装。",
-    "ChatGPT 发来链接后，在这台 iPhone 上点它，再照图点 4 下。最后那个窗口会显示一长串字，是正常的。",
+    "ChatGPT 发来链接后，在这台 iPhone 上点它。要登录，就用同一个 ChatGPT 账号。再照图点 4 下。最后那个窗口会显示一长串字，是正常的。",
   ]);
   assert.equal(installation.zh.connection.recovery, "用 ChatGPT：ChatGPT 还在装？回那个对话等链接。找不到了，回 SaySo 点“继续当前请求”。连接请求 15 分钟内有效，过期就点“重新开始”。");
 });

@@ -227,7 +227,6 @@ small {
 .requirement h4 { font-size: 20px; line-height: 1.35; letter-spacing: -0.2px; }
 .requirement p { margin-top: 4px; line-height: 1.55; }
 .requirement .text-link { margin-top: 4px; }
-.requirements-detail .requirements-keyboard { margin-top: 24px; font-size: 15px; }
 
 /* Folded answers, on the home page and the support page. */
 .faq-list { margin-bottom: 56px; }
@@ -460,6 +459,7 @@ small {
 .hero-subtitle { margin-top: 32px; max-width: 21em; font-size: 25px; line-height: 1.42; letter-spacing: -0.014em; color: var(--muted); }
 .hero-subtitle strong { color: var(--ink); }
 .hero-key { margin-top: 14px; font-size: 19px; line-height: 1.45; font-weight: 620; letter-spacing: -0.01em; text-wrap: balance; }
+.hero-key > span { display: block; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 22px; margin-top: 36px; }
 .hero-actions .download-row { flex-basis: 100%; }
 .hero .fine { max-width: 33em; margin-top: 22px; line-height: 1.5; }

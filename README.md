@@ -48,7 +48,7 @@ SaySo 是独立产品，与 Anthropic、OpenAI、Cloudflare、M5Stack、Apple �
 
 ### 需要什么
 
-iPhone，iOS 26 或更新。用 Claude，甚至免费账号也能用；用 ChatGPT 要 Plus 及以上，Free 和 Go 目前用不了。用 Claude 要年满 18 岁，还要一个免费的 Cloudflare 账号，安装时可以当场注册。目前在美国、加拿大、新加坡、马来西亚、澳大利亚、新西兰和台湾的 App Store 能下载。
+iPhone，iOS 26 或更新。Claude 免费账号也能用；ChatGPT 要 Plus 及以上，Free 和 Go 目前用不了。用 Claude 要年满 18 岁，还要一个免费的 Cloudflare 账号，安装时可以当场注册。目前在美国、加拿大、新加坡、马来西亚、澳大利亚、新西兰和台湾的 App Store 能下载。
 
 帮你点需要 iPhone 15 及以后机型和一个配件，见[完整清单](https://saysotalktap.com/requirements/)。
 

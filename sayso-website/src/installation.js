@@ -49,12 +49,12 @@ export const installation = {
         "Open SaySo and tap “ChatGPT”, then “Connect ChatGPT”.",
         "ChatGPT opens with a message SaySo wrote for you, asking it to set up your private SaySo service, then connect this iPhone. Just tap Send. The first setup takes about 10 minutes.",
         "If ChatGPT asks you to connect Plugin Creator (by OpenAI), tap “Connect”, then tap it again on the next page. It will continue on its own.",
-        "When ChatGPT sends you a link, tap it on this iPhone, then make the 4 taps shown in the pictures. The last window shows a long string of text. That’s normal.",
+        "When ChatGPT sends you a link, tap it on this iPhone. If asked, sign in with the same ChatGPT account. Then make the 4 taps shown in the pictures. The last window shows a long string of text. That’s normal.",
       ],
-      chatgptCost: "SaySo doesn’t charge for this service. It uses the monthly allowance in your own ChatGPT account. OpenAI says it plans to start charging for use above the allowance on February 1, 2027.",
+      chatgptCost: "SaySo doesn’t charge for this service. It runs in your own ChatGPT account and uses its monthly hosting allowance. OpenAI says it plans to start charging for use above the allowance on February 1, 2027.",
       picture: "The 4 taps: “Open link”, “Connect this iPhone”, “Return to SaySo to connect”, then “Open link” again.",
       expected: "SaySo shows “Ready to share”.",
-      claudeRecovery: "With Claude: Didn’t see “Your site is claimed” or “Your site is live” on Cloudflare? Don’t add SaySo to Claude yet; the service may not be in your account. In SaySo, go to Settings > Service connection and tap “Disconnect SaySo service”. Then tap “Claude” on the SaySo home screen and install again.",
+      claudeRecovery: "With Claude: Didn’t see “Your site is claimed” or “Your site is live” on Cloudflare? Don’t add SaySo to Claude yet; the service may not be in your account. In SaySo, tap “Close”, then go to Settings > Service connection and tap “Disconnect SaySo service”. Then tap “Claude” on the SaySo home screen and install again.",
       recovery: "With ChatGPT: Still setting up? Go back to ChatGPT and wait for the link. Can’t find it? In SaySo, tap “Continue current request”. A connection request lasts 15 minutes. If yours expires, tap “Start again”.",
     },
     sharing: {
@@ -109,7 +109,7 @@ export const installation = {
     first: {
       title: "Try something small first",
       steps: [
-        "ChatGPT only, once: so it doesn’t have to ask each time, tap the menu at the top left in ChatGPT, then More > Plugins. Tap the gear at the top right, then choose SaySo > Permissions > “Allow all actions”. ChatGPT itself marks this option as elevated risk, because it won’t ask before it acts.",
+        "ChatGPT only, once: in ChatGPT, tap the menu at the top left, then More > Plugins. Tap the gear at the top right, then choose SaySo > Permissions > “Allow all actions”. It then won’t ask before it acts, which ChatGPT itself marks as elevated risk.",
         "Plug in the accessory and tap “Start sharing” in SaySo, then confirm in the iOS window.",
         "Go back to SaySo. The first time, it asks how you want to allow tapping. “Allow automatically” turns it on for you from then on. With “Ask me each time”, tap “Allow tapping” each time you share.",
         "In SaySo, tap “Open Claude” or “Open ChatGPT”. In ChatGPT, first send the message that’s filled in. Then start Voice in that conversation.",
@@ -163,12 +163,12 @@ export const installation = {
         "打开 SaySo，点“ChatGPT”，再点“连接 ChatGPT”。",
         "ChatGPT 会打开，SaySo 已经替你填好一条消息，请它装好你的私人 SaySo 服务，再连上这台 iPhone。点发送就行。第一次安装约 10 分钟。",
         "ChatGPT 请你连接 Plugin Creator（By OpenAI）时，点“连接”，下一页再点一次。它会自己接着装。",
-        "ChatGPT 发来链接后，在这台 iPhone 上点它，再照图点 4 下。最后那个窗口会显示一长串字，是正常的。",
+        "ChatGPT 发来链接后，在这台 iPhone 上点它。要登录，就用同一个 ChatGPT 账号。再照图点 4 下。最后那个窗口会显示一长串字，是正常的。",
       ],
-      chatgptCost: "这个服务，SaySo 不收钱，用的是你自己 ChatGPT 账号每月的额度。用超了，OpenAI 可能收费；官方说，计划从 2027 年 2 月 1 日开始。",
+      chatgptCost: "这个服务，SaySo 不收钱。它放在你自己的 ChatGPT 账号里，用的是账号每月的托管额度。用超了，OpenAI 可能收费；官方说，计划从 2027 年 2 月 1 日开始。",
       picture: "依次点 4 下：“打开链接”“连接这台 iPhone”“回到 SaySo 完成连接”，再点一次“打开链接”。",
       expected: "SaySo 显示“可以开始共享”。",
-      claudeRecovery: "用 Claude：在 Cloudflare 没看到“Your site is claimed”或“Your site is live”？先别加到 Claude，这份服务可能不在你的账号里。在 SaySo 的“设置 → 服务连接”点“断开 SaySo 服务”，再回 SaySo 首页点“Claude”，重新装。",
+      claudeRecovery: "用 Claude：在 Cloudflare 没看到“Your site is claimed”或“Your site is live”？先别加到 Claude，这份服务可能不在你的账号里。在 SaySo 点右上角“关闭”，再到“设置 → 服务连接”点“断开 SaySo 服务”，再回 SaySo 首页点“Claude”，重新装。",
       recovery: "用 ChatGPT：ChatGPT 还在装？回那个对话等链接。找不到了，回 SaySo 点“继续当前请求”。连接请求 15 分钟内有效，过期就点“重新开始”。",
     },
     sharing: {
@@ -223,7 +223,7 @@ export const installation = {
     first: {
       title: "先拿一件小事试试",
       steps: [
-        "只有 ChatGPT 要做，设一次就行：在 ChatGPT 里点左上角的菜单，再点“更多”→“插件”，点右上角的齿轮，选 SaySo →“权限”→“全部允许”，它就不用每次问你。ChatGPT 自己标着这一项风险较高，因为它做事前不会再问。",
+        "只有 ChatGPT 要做，设一次就行：在 ChatGPT 里点左上角的菜单，再点“更多”→“插件”，点右上角的齿轮，选 SaySo →“权限”→“全部允许”。这样它做事前不再问你，ChatGPT 自己标着风险较高。",
         "插上配件，在 SaySo 点“开始共享”，再在 iOS 弹出的窗口里确认。",
         "回 SaySo。第一次会问你怎么允许它帮你点：选“自动允许”，以后自动开启；选“每次先问我”，每次共享后再点“允许帮你点”。",
         "在 SaySo 点“打开 Claude”或“打开 ChatGPT”。用 ChatGPT 时，先发送填好的消息。就在这个对话里开启语音。",

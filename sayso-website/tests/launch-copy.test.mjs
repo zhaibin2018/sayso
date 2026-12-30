@@ -29,7 +29,7 @@ const approved = {
     ended: "服务收到通知后，会删掉这次共享还留着的图。",
     daily: "用 Claude，开实时语音对话：点输入框最右边的声波按钮，不是它左边的麦克风。用 ChatGPT，先发送已经填好的消息，再在同一对话开启语音。",
     retry: "回 SaySo 点“继续当前请求”。连接请求 15 分钟内有效，过期就点“重新开始”。",
-    eligibility: "用 Claude，甚至免费账号也能用；用 ChatGPT 要 Plus 及以上，Free 和 Go 目前用不了。用 Claude 要年满 18 岁，还要一个免费的 Cloudflare 账号，安装时可以当场注册。",
+    eligibility: "Claude 免费账号也能用；ChatGPT 要 Plus 及以上，Free 和 Go 目前用不了。用 Claude 要年满 18 岁，还要一个免费的 Cloudflare 账号，安装时可以当场注册。",
     idle: "默认 15 分钟没用，共享会自动结束",
     old: /只保留最新一张|识别出的文字 15 秒/,
   },
@@ -66,7 +66,7 @@ for (const [lang, expected] of Object.entries(approved)) {
 
 test("home descriptions name the ChatGPT plan and keep iPhone requirements", async () => {
   const expected = {
-    en: "SaySo lets Claude (even free) or ChatGPT Plus and up see and tap your screen in a real-time voice chat. Tapping needs an iPhone 15 or later and an accessory.",
+    en: "SaySo lets Claude or ChatGPT Plus see your screen in a real-time voice chat and tap when you allow it. Tapping needs an iPhone 15 or later and an accessory.",
     zh: "SaySo 让 Claude 或 ChatGPT 在实时语音对话里看屏幕、帮你操作。帮你操作要你允许，还要 iPhone 15 及以后机型和另购的小配件。Claude 甚至免费账号也能用，ChatGPT 要 Plus 及以上。App Store 可下载。",
   };
   for (const [lang, file] of [["en", "../index.html"], ["zh", "../zh/index.html"]]) {
@@ -84,13 +84,5 @@ test("requirements, first setup and flash name the approved C124 accessory in bo
     assert.equal(requirements[lang].accessory[0], name, `requirements ${lang}`);
     assert.ok(installation[lang].needs.includes(name), `start ${lang}`);
     assert.ok(flashCopy[lang].intro.includes(name.replace(/ ?(accessory|配件)$/, "")), `flash ${lang}`);
-  }
-});
-
-test("bilingual typing guidance keeps the ABC keyboard without narrowing the Worker character range", () => {
-  for (const lang of ["en", "zh"]) {
-    const keyboard = documentParts(guidesText[lang]).sections[0].blocks.at(-1).text;
-    assert.match(keyboard, /ABC/);
-    assert.doesNotMatch(keyboard + requirements[lang].keyboardNote, /only type English letters|只能输入英文字母/);
   }
 });

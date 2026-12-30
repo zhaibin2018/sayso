@@ -131,6 +131,5 @@ for (const lang of ["en", "zh"]) {
     buyPage: buyCopy[lang],
     account: requirements[lang].account,
     requirementGroups: requirementGroups(lang),
-    keyboardNote: requirements[lang].keyboardNote,
   });
 }

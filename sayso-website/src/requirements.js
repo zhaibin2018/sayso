@@ -1,7 +1,7 @@
 // Says which Claude and ChatGPT accounts work. The setup guide says only this and explains Cloudflare in its own words.
 const plans = {
   en: "SaySo works with Claude, even with a free account. ChatGPT needs Plus or higher; Free and Go don’t work right now.",
-  zh: "用 Claude，甚至免费账号也能用；用 ChatGPT 要 Plus 及以上，Free 和 Go 目前用不了。",
+  zh: "Claude 免费账号也能用；ChatGPT 要 Plus 及以上，Free 和 Go 目前用不了。",
 };
 // The requirements and buying pages add what Claude needs, and the repository README repeats both sentences.
 const accounts = {
@@ -58,7 +58,6 @@ export const requirements = {
     "plans": plans.en,
     "account": accounts.en,
     "availability": availability.en,
-    "keyboardNote": "SaySo can type in English only.",
     "feeParagraphs": feeParagraphs.en
   },
   "zh": {
@@ -91,7 +90,6 @@ export const requirements = {
     "plans": plans.zh,
     "account": accounts.zh,
     "availability": availability.zh,
-    "keyboardNote": "打字目前只能打英文，不能输入中文。",
     "feeParagraphs": feeParagraphs.zh
   }
 };

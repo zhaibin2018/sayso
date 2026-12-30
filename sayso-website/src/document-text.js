@@ -18,8 +18,6 @@ With the accessory plugged in and tapping allowed in SaySo, you can also say:
 - “Get directions to the library.”
 - “Reply to Sam: running 10 minutes late.”
 
-SaySo can type in English only. First, switch your keyboard to English (ABC) and turn off Auto-Correction in iPhone Settings > General > Keyboard, or iPhone may change what’s typed.
-
 ## Stop anytime
 Interrupt or say “stop” anytime, like on a call. Still tapping? Go back to SaySo and tap “Stop tapping”. The AI can still see your screen.
 
@@ -54,8 +52,6 @@ The AI may not be able to see banking, payment or digital ID apps such as Singpa
 插着配件、在 SaySo 允许了帮你点，还可以说
 - “帮我查去图书馆的路线。”
 - “用英文回 Sam：我会晚到 10 分钟。”
-
-帮你打字目前只能打英文。先把键盘切到英文（ABC），再到“设置 → 通用 → 键盘”关掉“自动改正”。
 
 ## 随时能停
 像打电话一样，随时能打断，说停就停。还在点，就回 SaySo 点“停止帮你点”。AI 仍能看屏幕。
@@ -169,7 +165,7 @@ To delete data, tap “End sharing” in SaySo first if you’re still sharing. 
 - Disconnect SaySo service
 - Remove accessory (plug it in first)
 
-With Claude, the technical log stays in the service in your Cloudflare account after you disconnect. It has no screen images or typed text. To clear it, delete “sayso” in Cloudflare.
+With Claude, the connection record and technical log stay in the service in your Cloudflare account after you disconnect. The log has no screen images or typed text. To clear both, delete “sayso” in Cloudflare.
 
 To delete conversations or the private SaySo service itself, follow the steps in the [privacy policy](privacy#section-3).
 
@@ -268,7 +264,7 @@ SaySo Pro 由 Apple 收费。删除 SaySo App、断开 SaySo 服务，或删除 
 - 断开 SaySo 服务
 - 移除配件（先把配件插上）
 
-用 Claude 的，断开以后，技术日志还留在你 Cloudflare 账号里的那份服务上，里面没有屏幕画面和打出的字。要清掉，就在 Cloudflare 删掉“sayso”。
+用 Claude 的，断开以后，连接记录和技术日志还留在你 Cloudflare 账号里的那份服务上，日志里没有屏幕画面和打出的字。要清掉，就在 Cloudflare 删掉“sayso”。
 
 要删对话，或私人 SaySo 服务本身，照[隐私政策](privacy#section-3)里的步骤做。
 

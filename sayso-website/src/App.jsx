@@ -138,7 +138,7 @@ function Home({ t, lang, config }) {
         <div>
           <h1 id="home-title"><span>{h.headline[0]}</span> <span>{h.headline[1]}</span></h1>
           <p className="hero-subtitle">{prose(h.subtitle)}</p>
-          <p className="hero-key">{prose(h.key)}</p>
+          <p className="hero-key"><span>{prose(h.key[0])}</span>{space}<span>{prose(h.key[1])}</span></p>
           <div className="hero-actions">
             <Download t={t} lang={lang} config={config} />
             <a className="text-link" href="#ready"><span className="link-label">{prose(h.checkReady)}</span><ArrowRight aria-hidden /></a>
@@ -388,7 +388,6 @@ function Requirements({ t, lang }) {
         <RequirementList rows={t.requirementGroups.screen} group="screen" />
         <h2>{prose(t.controlGroup)}</h2>
         <RequirementList rows={t.requirementGroups.tapping} group="tapping" lang={lang} />
-        <p className="requirements-keyboard">{prose(t.keyboardNote)}</p>
       </section>
       <div className="link-row">
         <Link className="button-primary" to="buy">{t.buy}</Link>

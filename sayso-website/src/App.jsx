@@ -66,7 +66,7 @@ function Download({ t, lang, config }) {
   const badge = storeBadge(config, lang);
   return (
     <div className="download-row">
-      <a className={badge ? "store-badge" : "button-primary"} href={config.appStoreUrl} {...external} data-goatcounter-click="app-store">
+      <a className={badge ? "store-badge" : "button-primary"} href={config.appStoreUrl} {...external} data-goatcounter-click="app-store" data-goatcounter-title="App Store">
         {badge ? <img src={asset(badge)} alt={t.download} /> : prose(t.download)}
       </a>
       <div className="qr-slot">

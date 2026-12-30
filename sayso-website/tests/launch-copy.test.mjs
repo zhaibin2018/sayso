@@ -14,9 +14,9 @@ const approved = {
     developer: "Screen images aren’t automatically sent to the SaySo developer, and they don’t pass through servers the developer operates.",
     retention: "an image can stay longer, with no guaranteed maximum.",
     ended: "Once your service is told, it deletes any image it still holds from that share.",
-    daily: "In Claude, just start Voice. In ChatGPT, first send the message that’s already filled in, then start Voice in the same conversation.",
+    daily: "In Claude, start a real-time voice chat: tap the sound-wave button at the far right of the message box, not the mic to its left. In ChatGPT, first send the message that’s already filled in, then start Voice in the same conversation.",
     retry: "In SaySo, tap “Continue current request”. A connection request lasts 15 minutes. If yours expires, tap “Start again”.",
-    eligibility: "SaySo works with free or paid Claude accounts and ChatGPT Plus or Pro, but not with ChatGPT Free or Go right now. To use Claude, you must be at least 18 and have a free Cloudflare account, which you can create during setup.",
+    eligibility: "SaySo works with Claude, even with a free account. ChatGPT needs Plus or higher; Free and Go don’t work right now. To use Claude, you must be at least 18 and have a free Cloudflare account, which you can create during setup.",
     idle: "sharing ends if the AI doesn’t use it for 15 minutes",
     old: /only the latest screen image|recognized text can no longer be read after 15 seconds/i,
   },
@@ -27,9 +27,9 @@ const approved = {
     developer: "画面不会自动发给 SaySo 开发者，也不经过开发者运营的服务器。",
     retention: "图可能留得更久，没有保证的上限。",
     ended: "服务收到通知后，会删掉这次共享还留着的图。",
-    daily: "用 Claude，直接开启语音。用 ChatGPT，先发送已经填好的消息，再在同一对话开启语音。",
+    daily: "用 Claude，开实时语音对话：点输入框最右边的声波按钮，不是它左边的麦克风。用 ChatGPT，先发送已经填好的消息，再在同一对话开启语音。",
     retry: "回 SaySo 点“继续当前请求”。连接请求 15 分钟内有效，过期就点“重新开始”。",
-    eligibility: "SaySo 支持 Claude 免费或付费账号，以及 ChatGPT Plus 或 Pro；ChatGPT Free 和 Go 目前用不了。用 Claude 要年满 18 岁，还要一个免费的 Cloudflare 账号，安装时可以当场注册。",
+    eligibility: "用 Claude，甚至免费账号也能用；用 ChatGPT 要 Plus 及以上，Free 和 Go 目前用不了。用 Claude 要年满 18 岁，还要一个免费的 Cloudflare 账号，安装时可以当场注册。",
     idle: "默认 15 分钟没用，共享会自动结束",
     old: /只保留最新一张|识别出的文字 15 秒/,
   },
@@ -66,8 +66,8 @@ for (const [lang, expected] of Object.entries(approved)) {
 
 test("home descriptions name the ChatGPT plan and keep iPhone requirements", async () => {
   const expected = {
-    en: "SaySo lets Claude (free or paid) or ChatGPT Plus/Pro tap, type and scroll on your iPhone when you allow it. Needs iPhone 15 or later and an accessory.",
-    zh: "有了 SaySo，你允许后，Claude 或 ChatGPT 就能在 iPhone 上帮你点按、打字、滑动。需要 iPhone 15 及以后机型、另购的小配件，账号用 Claude（免费或付费）或 ChatGPT Plus/Pro。App Store 可下载。",
+    en: "SaySo lets Claude (even free) or ChatGPT Plus and up see and tap your screen in a real-time voice chat. Tapping needs an iPhone 15 or later and an accessory.",
+    zh: "SaySo 让 Claude 或 ChatGPT 在实时语音对话里看屏幕、帮你操作。帮你操作要你允许，还要 iPhone 15 及以后机型和另购的小配件。Claude 甚至免费账号也能用，ChatGPT 要 Plus 及以上。App Store 可下载。",
   };
   for (const [lang, file] of [["en", "../index.html"], ["zh", "../zh/index.html"]]) {
     const html = await readFile(new URL(file, import.meta.url), "utf8");

@@ -8,7 +8,7 @@ export const guidesText = {
   en: `## Once you’re connected, do this each time
 1. In SaySo, tap “Start sharing”, then confirm in the iOS window.
 2. Go back to SaySo and tap “Open Claude” or “Open ChatGPT”.
-3. In Claude, just start Voice. In ChatGPT, first send the message that’s already filled in, then start Voice in the same conversation.
+3. In Claude, start a real-time voice chat: tap the sound-wave button at the far right of the message box, not the mic to its left. In ChatGPT, first send the message that’s already filled in, then start Voice in the same conversation.
 4. Open the app you want help with and just talk:
 
 - “Use SaySo to look at my screen. What’s on it?”
@@ -21,11 +21,11 @@ With the accessory plugged in and tapping allowed in SaySo, you can also say:
 SaySo can type in English only. First, switch your keyboard to English (ABC) and turn off Auto-Correction in iPhone Settings > General > Keyboard, or iPhone may change what’s typed.
 
 ## Stop anytime
-To stop tapping: go back to SaySo and tap “Stop tapping”. The AI can still see your screen.
+Interrupt or say “stop” anytime, like on a call. Still tapping? Go back to SaySo and tap “Stop tapping”. The AI can still see your screen.
 
 When you’re done, or to stop sharing your screen: go back to SaySo, tap “End sharing”, then confirm.
 
-An action already sent will finish, but the next one won’t start.
+Actions already sent will finish, but the ones after them won’t start.
 
 ## Make the final tap yourself
 For payments, orders, sending and deleting, SaySo tells the AI to leave the final tap to you. This isn’t guaranteed, so watch while it works.
@@ -45,7 +45,7 @@ The AI may not be able to see banking, payment or digital ID apps such as Singpa
   zh: `## 连好以后，每次这样用
 1. 在 SaySo 点“开始共享”，再在 iOS 弹出的窗口里确认。
 2. 回 SaySo 点“打开 Claude”或“打开 ChatGPT”。
-3. 用 Claude，直接开启语音。用 ChatGPT，先发送已经填好的消息，再在同一对话开启语音。
+3. 用 Claude，开实时语音对话：点输入框最右边的声波按钮，不是它左边的麦克风。用 ChatGPT，先发送已经填好的消息，再在同一对话开启语音。
 4. 打开要帮忙的 App，直接说：
 
 - “用 SaySo 看看我的屏幕，上面有什么？”
@@ -58,11 +58,11 @@ The AI may not be able to see banking, payment or digital ID apps such as Singpa
 帮你打字目前只能打英文。先把键盘切到英文（ABC），再到“设置 → 通用 → 键盘”关掉“自动改正”。
 
 ## 随时能停
-不想让它点了：回 SaySo 点“停止帮你点”。AI 仍能看屏幕。
+像打电话一样，随时能打断，说停就停。还在点，就回 SaySo 点“停止帮你点”。AI 仍能看屏幕。
 
 用完了，或不想让它看了：回 SaySo 点“结束共享”，再确认一次。
 
-已经发出的动作会做完，后面的不再做。
+已经发出去的那几下会做完，后面的不再做。
 
 ## 最后一下，你来点
 遇到付款、下单、发送和删除，SaySo 会要求 AI 把最后一下留给你。不能保证每次都会这样，请看着它操作。
@@ -106,10 +106,10 @@ Plug in the accessory and start sharing in SaySo. Then check “Tapping” on th
 
 ## How do I make it stop? {#faq-stop}
 
-- **To stop tapping**: Go back to SaySo and tap “Stop tapping”. The AI can still see your screen.
+- **To stop tapping**: Say “stop”. Still tapping? Go back to SaySo and tap “Stop tapping”. The AI can still see your screen.
 - **To stop sharing your screen**: Go back to SaySo, tap “End sharing”, then confirm. If the red recording indicator is still on, end sharing in iPhone Control Center.
 
-You can stop even without an internet connection. An action already sent will finish, but the next one won’t start.
+Both buttons work even without an internet connection. Actions already sent will finish, but the ones after them won’t start.
 
 ## Can’t connect to Claude, ChatGPT or your SaySo service? {#faq-connect}
 
@@ -127,7 +127,7 @@ Make sure your iPhone is online.
 
 **Switching between Claude and ChatGPT**: End sharing in SaySo, then go to Settings > Service connection and tap “Disconnect SaySo service”. On the SaySo home screen, tap the one you want.
 
-With ChatGPT, you need Plus or Pro (Free and Go don’t work right now). A work or school account may need an administrator to enable ChatGPT Sites first.
+With ChatGPT, you need Plus or higher (Free and Go don’t work right now). A work or school account may need an administrator to enable ChatGPT Sites first.
 
 ## Accessory won’t connect or pair? {#faq-accessory}
 
@@ -169,6 +169,8 @@ To delete data, tap “End sharing” in SaySo first if you’re still sharing. 
 - Disconnect SaySo service
 - Remove accessory (plug it in first)
 
+With Claude, the technical log stays in the service in your Cloudflare account after you disconnect. It has no screen images or typed text. To clear it, delete “sayso” in Cloudflare.
+
 To delete conversations or the private SaySo service itself, follow the steps in the [privacy policy](privacy#section-3).
 
 Not all data can be deleted yet.
@@ -203,10 +205,10 @@ Found a security issue? Email us here with the steps to reproduce it. Please giv
 
 ## 怎么让它停下？ {#faq-stop}
 
-- **不想让它点了**：回 SaySo 点“停止帮你点”。AI 仍能看屏幕。
+- **不想让它点了**：说“停”。还在点，就回 SaySo 点“停止帮你点”。AI 仍能看屏幕。
 - **不想让它看了**：回 SaySo 点“结束共享”，再确认一次。红色录屏标志还在，就到 iPhone 控制中心结束共享。
 
-没有网络也能停。已经发出的动作会做完，后面的不再做。
+没有网络，这两个按钮也管用。已经发出去的那几下会做完，后面的不再做。
 
 ## 连不上 Claude、ChatGPT 或 SaySo 服务？ {#faq-connect}
 
@@ -224,7 +226,7 @@ Found a security issue? Email us here with the steps to reproduce it. Please giv
 
 **想换成另一个**：先在 SaySo 结束共享，再到“设置 → 服务连接”点“断开 SaySo 服务”。回 SaySo 首页，点你要用的那个。
 
-用 ChatGPT 要 Plus 或 Pro，Free 和 Go 目前用不了。工作或学校账号，可能要请管理员先开通 Sites。
+用 ChatGPT 要 Plus 及以上，Free 和 Go 目前用不了。工作或学校账号，可能要请管理员先开通 Sites。
 
 ## 配件连不上，或配对不成功？ {#faq-accessory}
 
@@ -265,6 +267,8 @@ SaySo Pro 由 Apple 收费。删除 SaySo App、断开 SaySo 服务，或删除 
 - 清除本机诊断记录
 - 断开 SaySo 服务
 - 移除配件（先把配件插上）
+
+用 Claude 的，断开以后，技术日志还留在你 Cloudflare 账号里的那份服务上，里面没有屏幕画面和打出的字。要清掉，就在 Cloudflare 删掉“sayso”。
 
 要删对话，或私人 SaySo 服务本身，照[隐私政策](privacy#section-3)里的步骤做。
 

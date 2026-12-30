@@ -1,6 +1,6 @@
 # SaySo – Talk & Tap
 
-SaySo – Talk & Tap is an iPhone app that lets Claude or ChatGPT see your screen while you talk. With a small USB-C accessory, sold separately, the AI can also tap, type and scroll for you when you allow it.
+SaySo – Talk & Tap is an iPhone app that lets Claude or ChatGPT see your screen during a real-time voice chat. With a small USB-C accessory, sold separately, the AI can also tap, type and scroll for you when you allow it.
 
 SaySo is independent and not affiliated with, endorsed by or sponsored by Anthropic, OpenAI, Cloudflare, M5Stack or Apple. Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries.
 
@@ -14,7 +14,7 @@ SaySo is independent and not affiliated with, endorsed by or sponsored by Anthro
 
 ## What you’ll need
 
-iPhone with iOS 26 or later. SaySo works with free or paid Claude accounts and ChatGPT Plus or Pro, but not with ChatGPT Free or Go right now. To use Claude, you must be at least 18 and have a free Cloudflare account, which you can create during setup. SaySo is available on the App Store in the US, Canada, Singapore, Malaysia, Australia, New Zealand and Taiwan.
+iPhone with iOS 26 or later. SaySo works with Claude, even with a free account. ChatGPT needs Plus or higher; Free and Go don’t work right now. To use Claude, you must be at least 18 and have a free Cloudflare account, which you can create during setup. SaySo is available on the App Store in the US, Canada, Singapore, Malaysia, Australia, New Zealand and Taiwan.
 
 Tapping needs an iPhone 15 or later and an accessory. See [the full list](https://saysotalktap.com/requirements/en/).
 
@@ -36,7 +36,7 @@ Questions or problems? Email [saysoapp.help@gmail.com](mailto:saysoapp.help@gmai
 
 ## 中文
 
-SaySo – Talk & Tap 是一款 iPhone App：你说话时，Claude 或 ChatGPT 能看到你的屏幕。再接上一个另购的 USB-C 小配件，你允许后，AI 还能帮你点按、打字、滑动。
+SaySo – Talk & Tap 是一款 iPhone App，让 Claude 或 ChatGPT 在实时语音对话里看到你的屏幕。再接上一个另购的 USB-C 小配件，你允许后，AI 还能帮你点按、打字、滑动。
 
 SaySo 是独立产品，与 Anthropic、OpenAI、Cloudflare、M5Stack、Apple 没有关联，也未获其认可或赞助。
 
@@ -48,7 +48,7 @@ SaySo 是独立产品，与 Anthropic、OpenAI、Cloudflare、M5Stack、Apple �
 
 ### 需要什么
 
-iPhone，iOS 26 或更新。SaySo 支持 Claude 免费或付费账号，以及 ChatGPT Plus 或 Pro；ChatGPT Free 和 Go 目前用不了。用 Claude 要年满 18 岁，还要一个免费的 Cloudflare 账号，安装时可以当场注册。目前在美国、加拿大、新加坡、马来西亚、澳大利亚、新西兰和台湾的 App Store 能下载。
+iPhone，iOS 26 或更新。用 Claude，甚至免费账号也能用；用 ChatGPT 要 Plus 及以上，Free 和 Go 目前用不了。用 Claude 要年满 18 岁，还要一个免费的 Cloudflare 账号，安装时可以当场注册。目前在美国、加拿大、新加坡、马来西亚、澳大利亚、新西兰和台湾的 App Store 能下载。
 
 帮你点需要 iPhone 15 及以后机型和一个配件，见[完整清单](https://saysotalktap.com/requirements/)。
 

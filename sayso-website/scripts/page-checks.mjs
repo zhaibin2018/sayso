@@ -3,19 +3,19 @@
 
 // Written out on purpose: these addresses are public, so a changed page table must not move them unnoticed.
 // Each lists words a reader without scripts has to find.
-const account = "SaySo works with free or paid Claude accounts and ChatGPT Plus or Pro, but not with ChatGPT Free or Go right now. To use Claude, you must be at least 18 and have a free Cloudflare account, which you can create during setup.";
-const accountZh = "SaySo 支持 Claude 免费或付费账号，以及 ChatGPT Plus 或 Pro；ChatGPT Free 和 Go 目前用不了。用 Claude 要年满 18 岁，还要一个免费的 Cloudflare 账号，安装时可以当场注册。";
-const definition = "SaySo – Talk & Tap is an iPhone app that lets Claude or ChatGPT see your screen while you talk. With a small USB-C accessory, sold separately, the AI can also tap, type and scroll for you when you allow it.";
-const definitionZh = "SaySo – Talk & Tap 是一款 iPhone App：你说话时，Claude 或 ChatGPT 能看到你的屏幕。再接上一个另购的 USB-C 小配件，你允许后，AI 还能帮你点按、打字、滑动。";
+const account = "SaySo works with Claude, even with a free account. ChatGPT needs Plus or higher; Free and Go don’t work right now. To use Claude, you must be at least 18 and have a free Cloudflare account, which you can create during setup.";
+const accountZh = "用 Claude，甚至免费账号也能用；用 ChatGPT 要 Plus 及以上，Free 和 Go 目前用不了。用 Claude 要年满 18 岁，还要一个免费的 Cloudflare 账号，安装时可以当场注册。";
+const definition = "SaySo – Talk & Tap is an iPhone app that lets Claude or ChatGPT see your screen during a real-time voice chat. With a small USB-C accessory, sold separately, the AI can also tap, type and scroll for you when you allow it.";
+const definitionZh = "SaySo – Talk & Tap 是一款 iPhone App，让 Claude 或 ChatGPT 在实时语音对话里看到你的屏幕。再接上一个另购的 USB-C 小配件，你允许后，AI 还能帮你点按、打字、滑动。";
 const disclaimer = "SaySo is independent and not affiliated with, endorsed by or sponsored by Anthropic, OpenAI, Cloudflare, M5Stack or Apple.";
 const disclaimerZh = "SaySo 是独立产品，与 Anthropic、OpenAI、Cloudflare、M5Stack、Apple 没有关联，也未获其认可或赞助。";
 export const publicPages = {
-  "": ["Talk. It taps.", "A free Claude account works, or ChatGPT Plus or Pro. Tapping takes a small accessory, sold separately.", "It taps only when you allow it, on an iPhone 15 or later.", "ChatGPT Free and Go don’t work right now.", "This isn’t guaranteed, so watch while it works.",
+  "": ["Talk. It taps.", "Interrupt or say “stop” anytime, like on a call. Tapping needs an accessory, sold separately.", "It taps only when you allow it, on an iPhone 15 or later.", "Even a free Claude account works. ChatGPT needs Plus or higher, not Free or Go.", "This isn’t guaranteed, so watch while it works.",
     "No jailbreak needed.", definition],
-  "zh/": ["你说， 它来点。", "免费的 Claude 账号也能用，ChatGPT 要 Plus 或 Pro。想让它点，要另买一个小配件。", "你允许了，它才动手；让它点要 iPhone 15 及以后机型。", "ChatGPT Free 和 Go 目前用不了。", "不能保证每次都会这样，请看着它操作。",
+  "zh/": ["和它聊， 它来点。", "像打电话，随时能打断，说停就停。帮你操作要另买配件。", "你允许了，它才动手；让它点要 iPhone 15 及以后机型。", "Claude 甚至免费账号也能用；ChatGPT 要 Plus 及以上，Free 和 Go 目前用不了。", "不能保证每次都会这样，请看着它操作。",
     "不用越狱。", definitionZh],
-  "start/en/": ["Setup guide", "SaySo works with free or paid Claude accounts and ChatGPT Plus or Pro, but not with ChatGPT Free or Go right now.", "With Claude, you must be at least 18, and you’ll need a free Cloudflare account. It hosts your own small service, which Claude uses to see your screen. You can sign up during setup, and there’s no Cloudflare app to install. You don’t need this account with ChatGPT.", "then “ChatGPT”, then “Connect ChatGPT”.", "For payments, orders, sending and deleting, make the final tap yourself."],
-  "start/": ["安装指南", "SaySo 支持 Claude 免费或付费账号，以及 ChatGPT Plus 或 Pro；ChatGPT Free 和 Go 目前用不了。", "用 Claude 要年满 18 岁，还要一个免费的 Cloudflare 账号，用来放你自己的小服务，Claude 靠它看到你的屏幕。安装时当场注册就行，不用装 Cloudflare 的 App。用 ChatGPT 不需要这个账号。", "再点“ChatGPT”，然后点“连接 ChatGPT”。", "付款、下单、发送和删除，最后一下请你自己点。"],
+  "start/en/": ["Setup guide", "SaySo works with Claude, even with a free account. ChatGPT needs Plus or higher; Free and Go don’t work right now.", "With Claude, you must be at least 18, and you’ll need a free Cloudflare account. You can sign up during setup. You don’t need this account with ChatGPT.", "tap “ChatGPT”, then “Connect ChatGPT”.", "For payments, orders, sending and deleting, make the final tap yourself."],
+  "start/": ["安装指南", "用 Claude，甚至免费账号也能用；用 ChatGPT 要 Plus 及以上，Free 和 Go 目前用不了。", "用 Claude 要年满 18 岁，还要一个免费的 Cloudflare 账号，安装时当场注册就行。用 ChatGPT 不需要这个账号。", "点“ChatGPT”，再点“连接 ChatGPT”。", "付款、下单、发送和删除，最后一下请你自己点。"],
   "requirements/en/": [account, "A computer, only to set up the accessory"],
   "requirements/": [accountZh, "一台电脑，只在装配件程序时用"],
   "buy/en/": ["C124", "DigiKey", account],

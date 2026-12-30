@@ -292,6 +292,7 @@ function Start({ t, lang, config }) {
           <StepList steps={connection.claudeSteps} />
           <h4>{prose(connection.chatgpt)}</h4>
           <StepList steps={connection.steps} />
+          <p className="fine">{prose(connection.chatgptCost)}</p>
           <p className="step-result">{prose(connection.expected)}</p>
           {help([connection.claudeRecovery, connection.recovery], "connect")}
         </Step>

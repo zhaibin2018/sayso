@@ -139,7 +139,8 @@ New accessory? Set it up on a computer first. See [Set up the accessory](flash).
 If you’re still sharing, tap “End sharing” in SaySo first.
 
 - **New iPhone**: If you have an accessory, plug it into your old iPhone first. In SaySo on that iPhone, go to Settings > SaySo accessory and tap “Remove accessory”. Don’t have the old iPhone? Reinstall the accessory software on a computer. Then install SaySo on your new iPhone, connect Claude or ChatGPT, and pair the accessory.
-- **New accessory or accessory update**: Set up the accessory on a computer, then plug it into your iPhone. In SaySo, go to Settings > SaySo accessory, tap “Check connection”, then “Pair again”.
+- **New accessory**: Set it up on a computer, then plug it into your iPhone. In SaySo, go to Settings > SaySo accessory, tap “Check connection”, then “Pair again”.
+- **Accessory update**: Plug in the accessory. In SaySo, go to Settings > SaySo accessory, tap “Update accessory” and follow the steps. No computer needed, and you won’t need to pair again.
 
 For the computer steps, see [Set up the accessory](flash).
 
@@ -238,7 +239,8 @@ Found a security issue? Email us here with the steps to reproduce it. Please giv
 还在共享，就先在 SaySo 点“结束共享”。
 
 - **换手机**：有配件的，先插到旧手机上，在旧手机 SaySo 的“设置 → SaySo 配件”点“移除配件”。旧手机不在了，就在电脑上给配件重装程序。再在新手机上装 SaySo，连接 Claude 或 ChatGPT，配对配件。
-- **换配件或更新配件**：先在电脑上给配件装好程序，再插到 iPhone 上。在 SaySo 的“设置 → SaySo 配件”点“检查连接”，再点“重新配对”。
+- **换配件**：先在电脑上给配件装好程序，再插到 iPhone 上。在 SaySo 的“设置 → SaySo 配件”点“检查连接”，再点“重新配对”。
+- **更新配件**：插上配件，在 SaySo 的“设置 → SaySo 配件”点“更新配件”，照提示做。不用电脑，也不用重新配对。
 
 装配件程序的做法，见[准备配件](flash)。
 

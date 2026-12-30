@@ -44,7 +44,7 @@ export const installation = {
         "Claude opens the SaySo page. The orange note at the top is on every connector you add yourself, because Anthropic hasn’t verified them. Next to “Read-only tools”, tap “Needs approval”, then the last option, “Always allow”.",
         "Tap the “‹” in the circle at the top left to return to the SaySo page. Next to “Write/delete tools”, tap “Needs approval”, then “Always allow” too. Then tap the small “◀ SaySo” at the very top left.",
       ],
-      claimPicture: "On Cloudflare: “Sign up” or sign in, “Claim”, “Verify and claim”, then you’ll see “Your site is claimed”.",
+      claimPicture: "On Cloudflare: sign up or sign in, tap “Claim”, enter the code from your email, then look for “Your site is claimed”.",
       allowPicture: "In Claude: set “Read-only tools” to “Always allow”, tap the “‹” in the circle, then set “Write/delete tools” the same way.",
       chatgpt: "With ChatGPT",
       steps: [
@@ -160,7 +160,7 @@ export const installation = {
         "Claude 会打开写着 SaySo 的一页。顶上的橙色提示，自己加的连接器都有，因为 Anthropic 没验证过它们。点“Read-only tools”右边的“Needs approval”，选最后一项“Always allow”。",
         "点左上角圆圈里的“‹”，回到 SaySo 那一页。再点“Write/delete tools”右边的“Needs approval”，也选“Always allow”。然后点最左上角的小字“◀ SaySo”回来。",
       ],
-      claimPicture: "在 Cloudflare 依次：注册或登录、点“Claim”、点“Verify and claim”、看到“Your site is claimed”。",
+      claimPicture: "在 Cloudflare 依次：注册或登录、点“Claim”、填邮箱里的验证码、看到“Your site is claimed”。",
       allowPicture: "在 Claude 里：把“Read-only tools”设成“Always allow”，点圆圈里的“‹”，再把“Write/delete tools”也这样设好。",
       chatgpt: "用 ChatGPT",
       steps: [

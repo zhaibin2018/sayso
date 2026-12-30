@@ -538,7 +538,7 @@ for (const lang of ["en", "zh"]) {
       assert.ok(taps.includes(label) && taps.includes(lang === "en" ? `Tap ${i + 1}` : `第 ${i + 1} 下`), label);
     // Claude: each picture is in its place without scripts, with its caption in sight and the words of its four screens.
     const screens = {
-      claim: ["Sign in", "Sign up", "Claim", "sayso", "Verify and claim", "Setting up your account", "Your site is claimed."],
+      claim: ["Sign up", "Sign in", "Claim", "sayso", "Verify and claim", "Setting up your account", "Your site is claimed."],
       allow: ["Read-only", "Needs approval ›", "Blocked", "Always ask", "Needs approval", "Always allow", "SaySo", "Write/delete", "Needs approval ›", "→ Always allow"],
     };
     const shots = [...steps[1].matchAll(/<figure class="shots">([\s\S]*?)<\/figure>/g)].map(([, figure]) => figure);
@@ -546,7 +546,9 @@ for (const lang of ["en", "zh"]) {
     for (const [i, [picture, texts]] of Object.entries(screens).entries()) {
       assert.ok(shots[i].includes(stillPicture(picture, lang, lang === "en" ? "../../" : "../")), `${lang} ${picture} picture`);
       const drawn = [...shots[i].matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map(([, text]) => text);
-      for (let n = 1; n < 5; n++) assert.ok(drawn.includes(lang === "en" ? `Tap ${n}` : `第 ${n} 下`), `${picture} ${n}`);
+      const counts = [1, 2, 3, 4].map((n) => lang === "en" ? `Tap ${n}` : `第 ${n} 下`);
+      if (picture === "claim") counts[3] = lang === "en" ? "You’ll see this" : "看到这句";
+      assert.deepEqual(drawn.filter((text) => /^(?:Tap \d|第 \d 下|You’ll see this|看到这句)$/.test(text)), counts, `${lang} ${picture} counts`);
       assertInOrder(drawn.join("\n"), texts, `${lang} ${picture}`);
       assert.ok(plain(shots[i].split("<figcaption>")[1]).includes(s.connection[`${picture}Picture`]), `${lang} ${picture} caption`);
     }

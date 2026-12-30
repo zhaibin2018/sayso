@@ -82,13 +82,14 @@ Object.assign(scenes, {
   claim: {
     from: {}, play: [],
     svg: (id) => panels(id, [
-      `${sheet}${strip(44, 40, 70, 0.5, 5)}${strip(30, 53, 98)}${outline(20, 66, 118, 18, 6)}${strip(28, 73, 44)}${outline(16, 94, 58, 27, 13.5)}${label("Sign in", 45, 111.5, 11, 'text-anchor="middle" fill="var(--muted)"')}${blueButton("Sign up", 80, 94, 62)}`,
+      `${sheet}${ring(80, 33, 62, 24)}${label("Sign up", 111, 49, 11.5, bold)}${outline(16, 65, 126, 15, 5)}${outline(16, 85, 126, 15, 5)}<rect x="16" y="106" width="126" height="18" rx="6" fill="var(--ink)" opacity=".08"/>${label("Sign in", 79, 118.5, 10, 'text-anchor="middle" fill="var(--muted)"')}`,
       `${sheet}<rect x="16" y="33" width="126" height="13" rx="6.5" fill="var(--ink)" opacity=".1"/><g fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-linecap="round"><circle cx="26" cy="39.500" r="3.800"/><path d="M26 37.500v2l1.400 .900"/></g>${strip(35, 38, 62, 0.3, 3)}
         ${outline(16, 51, 126, 52, 9)}${strip(24, 58, 60, 0.5, 5)}${strip(24, 67, 104, 0.22, 3)}${blueButton("Claim", 24, 75, 56, 23)}${outline(16, 108, 126, 40, 9)}${label("sayso", 24, 122, 10)}`,
       `${sheet}${strip(44, 40, 70, 0.5, 5)}${outline(18, 54, 122, 26, 8)}<path d="M28 61v12" stroke="var(--muted)" stroke-width="1.5" stroke-linecap="round"/>${blueButton("Verify and claim", 18, 90, 122)}`,
       `${sheet}${label("Setting up your account", 79, 53, 11, 'text-anchor="middle" font-weight="600" fill="var(--muted)"')}${ring(17, 64, 124, 24)}${label("Your site is claimed.", 79, 79.7, 10.5, bold)}${strip(24, 98, 110)}${strip(39, 107, 80)}`,
     ]),
-    draw(v, node, id, lang) { count(node, lang); },
+    // The fourth screen is the result: there is nothing to tap.
+    draw(v, node, id, lang) { count(node, lang); node.count4.textContent = lang === "zh" ? "看到这句" : "You’ll see this"; },
   },
 
   // Step 2 with Claude, on its permissions page: the same choice for both groups of tools.

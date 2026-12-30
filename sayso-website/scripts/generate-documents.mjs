@@ -10,7 +10,7 @@ import { renderInstallDocument } from "./install-document.mjs";
 import { pagePictures } from "./still-picture.mjs";
 import { siteBase } from "./assemble-pages.mjs";
 import { flashCopy } from "../public/flash/flash-copy.js";
-import { normalizeConfig } from "../src/config.mjs";
+import { normalizeConfig, visitScript } from "../src/config.mjs";
 import { definition } from "../src/home-copy.js";
 import { pageHref, pagePrefix, pages, siteUrl } from "../src/pages.js";
 import { proseHTML } from "../public/prose.js";
@@ -46,6 +46,7 @@ function headTags(id, lang, config) {
     }),
     ...meta("name", { "twitter:card": "summary_large_image" }),
     themeScript,
+    visitScript(config, pagePrefix(id, lang)),
   ].join("\n");
 }
 

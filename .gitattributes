@@ -1,4 +1,5 @@
 sayso-website/public/flash/vendor/*.js -text
+sayso-website/public/count.js -text
 
 /CONTRIBUTING.md text eol=lf
 /LICENSE.md text eol=lf

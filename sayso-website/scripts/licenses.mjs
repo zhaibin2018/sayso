@@ -20,7 +20,7 @@ for (const name of packages) {
   if (!license) throw new Error(`No license file found: ${name}`);
   text += `\n\n===== ${name} ${meta.version} (${meta.license}) =====\n\n${await readFile(new URL(license, root), "utf8")}`;
 }
-// Fixed notices for the bundled installer library and the compiled accessory software.
+// Fixed notices for the visit counter, the bundled installer library and the compiled accessory software.
 text += await readFile(
   new URL("../public/flash/TOOL_NOTICES.txt", import.meta.url),
   "utf8",

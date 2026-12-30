@@ -87,6 +87,10 @@ export function normalizeConfig(raw = {}) {
     videos,
   };
 }
+/** Counts visits and the clicks on elements with data-goatcounter-click. Nothing until there is an address to count at. */
+export const visitScript = (config, prefix) => config.statisticsUrl
+  ? `<script defer data-goatcounter="${config.statisticsUrl}" src="${prefix}count.js"></script>`
+  : "";
 export function releaseGaps(raw) {
   const c = normalizeConfig(raw),
     gaps = [];

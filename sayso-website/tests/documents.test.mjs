@@ -12,7 +12,7 @@ import { copy, documentsEffectiveDate, privacyEffectiveDate } from "../src/copy.
 import { documentParts, guidesText, privacyText, supportText, termsText } from "../src/document-text.js";
 import { installation, openAccessoryPage, serviceDefinition, stepLabel } from "../src/installation.js";
 import { requirements } from "../src/requirements.js";
-import { normalizeConfig } from "../src/config.mjs";
+import { normalizeConfig, visitScript } from "../src/config.mjs";
 import { pagePictures, stillPicture } from "../scripts/still-picture.mjs";
 import { pagePrefix, siteUrl } from "../src/pages.js";
 import { pageProblems, publicPages } from "../scripts/page-checks.mjs";
@@ -179,7 +179,19 @@ test("the privacy policy mentions visit counting only when an address for it is 
       assert.doesNotMatch(plain(on + off), /\{visits\}/);
     }
   });
-  assert.equal(normalizeConfig(JSON.parse(await read("public/site-config.json"))).statisticsUrl, null);
+  assert.equal(normalizeConfig(JSON.parse(await read("public/site-config.json"))).statisticsUrl, "https://sayso.goatcounter.com/count");
+});
+
+test("every page people open counts visits once, and none does without an address", async () => {
+  const { renderInstallDocument } = await import("../scripts/install-document.mjs");
+  const config = normalizeConfig(JSON.parse(await read("public/site-config.json")));
+  for (const address of [...Object.keys(publicPages), "install/"]) {
+    const script = visitScript(config, "../".repeat(address.split("/").length - 1) || "./");
+    assert.equal((await read(pageFile(address))).split(script).length, 2, address);
+  }
+  assert.doesNotMatch(await read("public/404.html"), /goatcounter/);
+  assert.equal(visitScript(normalizeConfig({}), "./"), "");
+  assert.doesNotMatch(renderInstallDocument("1.2.3", normalizeConfig({})), /goatcounter/);
 });
 
 test("page headers open the other language's page and remember the choice", async () => {

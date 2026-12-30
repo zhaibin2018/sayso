@@ -7,6 +7,7 @@
   "installerPath": "./flash/",
   "repositoryUrl": "https://github.com/zhaibin2018/sayso",
   "supportEmail": "saysoapp.help@gmail.com",
+  "statisticsUrl": "https://sayso.goatcounter.com/count",
   "publisherName": "BIN ZHAI",
   "privacyApproved": true,
   "quotaVerified": false,

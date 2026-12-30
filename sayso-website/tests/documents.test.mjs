@@ -12,7 +12,7 @@ import { copy, documentsEffectiveDate, privacyEffectiveDate } from "../src/copy.
 import { documentParts, guidesText, privacyText, supportText, termsText } from "../src/document-text.js";
 import { installation, openAccessoryPage, serviceDefinition, stepLabel } from "../src/installation.js";
 import { requirements } from "../src/requirements.js";
-import { normalizeConfig } from "../src/config.mjs";
+import { normalizeConfig, visitScript } from "../src/config.mjs";
 import { pagePictures, stillPicture } from "../scripts/still-picture.mjs";
 import { pagePrefix, siteUrl } from "../src/pages.js";
 import { pageProblems, publicPages } from "../scripts/page-checks.mjs";
@@ -77,7 +77,7 @@ test("one line holds the site address everywhere it is generated", async () => {
   const files = (await readdir(new URL("../src/", import.meta.url))).map((file) => "src/" + file).concat(
     (await readdir(new URL("../scripts/", import.meta.url))).filter((file) => file.endsWith(".mjs") && !file.endsWith(".test.mjs")).map((file) => "scripts/" + file));
   const uses = [];
-  for (const file of files) if ((await read(file)).includes("zhaibin2018.github.io")) uses.push(file);
+  for (const file of files) if (/saysotalktap\.com|zhaibin2018\.github\.io/.test(await read(file))) uses.push(file);
   assert.deepEqual(uses, ["src/pages.js"]);
 });
 
@@ -179,7 +179,19 @@ test("the privacy policy mentions visit counting only when an address for it is 
       assert.doesNotMatch(plain(on + off), /\{visits\}/);
     }
   });
-  assert.equal(normalizeConfig(JSON.parse(await read("public/site-config.json"))).statisticsUrl, null);
+  assert.equal(normalizeConfig(JSON.parse(await read("public/site-config.json"))).statisticsUrl, "https://sayso.goatcounter.com/count");
+});
+
+test("every page people open counts visits once, and none does without an address", async () => {
+  const { renderInstallDocument } = await import("../scripts/install-document.mjs");
+  const config = normalizeConfig(JSON.parse(await read("public/site-config.json")));
+  for (const address of [...Object.keys(publicPages), "install/"]) {
+    const script = visitScript(config, "../".repeat(address.split("/").length - 1) || "./");
+    assert.equal((await read(pageFile(address))).split(script).length, 2, address);
+  }
+  assert.doesNotMatch(await read("public/404.html"), /goatcounter/);
+  assert.equal(visitScript(normalizeConfig({}), "./"), "");
+  assert.doesNotMatch(renderInstallDocument("1.2.3", normalizeConfig({})), /goatcounter/);
 });
 
 test("page headers open the other language's page and remember the choice", async () => {
@@ -257,7 +269,7 @@ test("both installation languages show the approved text and the versioned packa
       "Update: When SaySo says your service has an update, tap it and send the message SaySo filled in for you. When ChatGPT says it’s done, go back to SaySo. You won’t need to reconnect.",
       "Only send the message SaySo filled in for you. Don’t use install links from anywhere else.",
       "Don’t have the app yet? See the setup guide.",
-      "For ChatGPT: Download https://zhaibin2018.github.io/sayso/install/sayso-1.2.3.zip, unzip it, and open INSTALL.md inside. To connect or install, follow only “Install SaySo”. To install only the skills, follow only “Install the skills”. To update, follow only “Update SaySo” and never create a new Site.",
+      "For ChatGPT: Download https://saysotalktap.com/install/sayso-1.2.3.zip, unzip it, and open INSTALL.md inside. To connect or install, follow only “Install SaySo”. To install only the skills, follow only “Install the skills”. To update, follow only “Update SaySo” and never create a new Site.",
     ],
     zh: [
       "安装或更新 SaySo 服务",
@@ -266,13 +278,13 @@ test("both installation languages show the approved text and the versioned packa
       "更新：SaySo 提示服务有新版本时，点它，在 ChatGPT 里发送已填好的消息。等 ChatGPT 说更新好了，再回到 SaySo。不用重新连接。",
       "只发送 SaySo 里填好的消息，不要用别处给的安装网址。",
       "还没装 App？看“安装指南”。",
-      "给 ChatGPT：下载 https://zhaibin2018.github.io/sayso/install/sayso-1.2.3.zip ，解压，打开里面的 INSTALL.md。用户要连接或安装，只照“Install SaySo”做；用户只要装技能，只照“Install the skills”做；用户要更新，只照“Update SaySo”做，不要新建站。",
+      "给 ChatGPT：下载 https://saysotalktap.com/install/sayso-1.2.3.zip ，解压，打开里面的 INSTALL.md。用户要连接或安装，只照“Install SaySo”做；用户只要装技能，只照“Install the skills”做；用户要更新，只照“Update SaySo”做，不要新建站。",
     ],
   };
   for (const [lang, expected] of Object.entries(approved)) {
     const section = html.match(new RegExp(`<section id="${lang}"[^>]*>(.*?)<footer>`, "s"))[1];
     assert.deepEqual([...section.matchAll(/<(h1|p)>(.*?)<\/\1>/gs)].map(([, , text]) => plain(text)), expected);
-    assert.ok(section.includes('<a href="./sayso-1.2.3.zip">https://zhaibin2018.github.io/sayso/install/sayso-1.2.3.zip</a>'));
+    assert.ok(section.includes('<a href="./sayso-1.2.3.zip">https://saysotalktap.com/install/sayso-1.2.3.zip</a>'));
     assert.ok(section.includes(`<a href="../start/${lang === "en" ? "en/" : ""}">`));
   }
   assert.doesNotMatch(html, /<details|<button|SHA-256/);
@@ -386,9 +398,9 @@ test("the buying page checks phone, account and typing first, then the model, th
 test("each home page tells search engines what SaySo is, with its store link and no rating it does not have", async () => {
   const { appStoreUrl } = JSON.parse(await read("public/site-config.json"));
   for (const [lang, file, address] of [["en", "index.html", ""], ["zh", "zh/index.html", "zh/"]]) {
-    const found = [...(await read(file)).matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)];
-    assert.equal(found.length, 1);
-    const app = JSON.parse(found[0][1]);
+    const found = [...(await read(file)).matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(([, data]) => JSON.parse(data));
+    assert.equal(found.length, lang === "en" ? 2 : 1);
+    const app = found[0];
     assert.equal(app["@type"], "MobileApplication");
     assert.equal(app.url, siteUrl + address);
     assert.ok(plain(await read(file)).includes(app.description), "the same words are on the page");
@@ -396,6 +408,8 @@ test("each home page tells search engines what SaySo is, with its store link and
     assert.equal(app.installUrl, "https://apps.apple.com/app/id6838294498");
     assert.equal(app.installUrl, appStoreUrl);
     assert.ok(!("aggregateRating" in app) && !("review" in app));
+    if (lang === "en") assert.deepEqual(found[1], { "@context": "https://schema.org", "@type": "WebSite",
+      name: "SaySo – Talk & Tap", alternateName: ["SaySo", "saysotalktap.com"], url: "https://saysotalktap.com/" });
   }
 });
 

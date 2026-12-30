@@ -1,3 +1,5 @@
+import siteConfig from "../public/site-config.json" with { type: "json" };
+import { normalizeConfig, visitScript } from "../src/config.mjs";
 import { installationUrl, serviceDefinition } from "../src/installation.js";
 import { pageHref } from "../src/pages.js";
 import { proseHTML } from "../public/prose.js";
@@ -23,7 +25,7 @@ const copy = {
   },
 };
 
-export function renderInstallDocument(version) {
+export function renderInstallDocument(version, config = normalizeConfig(siteConfig)) {
   const file = `sayso-${version}.zip`;
   const section = (lang) => {
     const c = copy[lang];
@@ -38,5 +40,5 @@ export function renderInstallDocument(version) {
     const chatgpt = `<p><strong>${label}</strong>${before}<a href="./${file}">${installationUrl}/${file}</a>${after}</p>`;
     return `<section id="${lang}" data-locale="${lang}" lang="${zh ? "zh-CN" : "en"}"><h1>${proseHTML(c.title)}</h1><p>${proseHTML(serviceDefinition[lang])}</p>${step(c.first)}${step(c.update)}<p>${proseHTML(c.safety)}</p>${noApp}${chatgpt}<footer>${nav}</footer></section>`;
   };
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Install or update the SaySo service</title><link rel="icon" sizes="32x32" href="../assets/sayso-32.png"><link rel="stylesheet" href="../site-chrome.css"><link rel="stylesheet" href="./install.css"><script type="module" src="./install.js"></script></head><body><header><a href="../">SaySo</a><nav><a href="#en" data-install-language="en" lang="en">English</a><a href="#zh" data-install-language="zh" lang="zh-CN">中文</a></nav></header><main>${section("en")}${section("zh")}</main></body></html>\n`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Install or update the SaySo service</title><link rel="icon" sizes="32x32" href="../assets/sayso-32.png"><link rel="stylesheet" href="../site-chrome.css"><link rel="stylesheet" href="./install.css"><script type="module" src="./install.js"></script>${visitScript(config, "../")}</head><body><header><a href="../">SaySo</a><nav><a href="#en" data-install-language="en" lang="en">English</a><a href="#zh" data-install-language="zh" lang="zh-CN">中文</a></nav></header><main>${section("en")}${section("zh")}</main></body></html>\n`;
 }

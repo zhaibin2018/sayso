@@ -8,7 +8,7 @@ import { requirements, requirementGroups } from "./requirements.js";
 // Filled in on publication day. The release check refuses the placeholder.
 export const documentsEffectiveDate = { en: "December 26, 2026", zh: "2026 年 12 月 26 日" };
 // Privacy policy has its own effective date: the day the website is published. Fill in at publication.
-export const privacyEffectiveDate = { en: "December 26, 2026", zh: "2026 年 12 月 26 日" };
+export const privacyEffectiveDate = { en: "December 30, 2026", zh: "2026 年 12 月 30 日" };
 
 export const copy = {
   "en": {

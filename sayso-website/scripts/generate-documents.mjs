@@ -10,7 +10,7 @@ import { renderInstallDocument } from "./install-document.mjs";
 import { pagePictures } from "./still-picture.mjs";
 import { siteBase } from "./assemble-pages.mjs";
 import { flashCopy } from "../public/flash/flash-copy.js";
-import { normalizeConfig } from "../src/config.mjs";
+import { normalizeConfig, visitScript } from "../src/config.mjs";
 import { definition } from "../src/home-copy.js";
 import { pageHref, pagePrefix, pages, siteUrl } from "../src/pages.js";
 import { proseHTML } from "../public/prose.js";
@@ -46,6 +46,7 @@ function headTags(id, lang, config) {
     }),
     ...meta("name", { "twitter:card": "summary_large_image" }),
     themeScript,
+    visitScript(config, pagePrefix(id, lang)),
   ].join("\n");
 }
 
@@ -62,6 +63,15 @@ const structuredData = (lang, config) => `<script type="application/ld+json">${J
   ...(config.appStoreUrl && { installUrl: config.appStoreUrl }),
   sameAs: ["https://www.youtube.com/@saysotalktap"],
 }).replaceAll("<", "\\u003c")}</script>`;
+
+/** The site name Google shows in results. Google reads it only from the home page at the domain root. */
+const siteName = `<script type="application/ld+json">${JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "SaySo – Talk & Tap",
+  alternateName: ["SaySo", new URL(siteUrl).host],
+  url: siteUrl,
+})}</script>`;
 
 // This renderer only loads SSR modules. Avoid the browser config's client warmup
 // and watcher: writing the generated pages must not start a new dependency scan
@@ -106,7 +116,7 @@ try {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-${home && lang === "en" ? `<script src="${prefix}entry.js"></script>\n` : ""}${headTags(id, lang, config)}${home ? "\n" + structuredData(lang, config) : ""}
+${home && lang === "en" ? `<script src="${prefix}entry.js"></script>\n` : ""}${headTags(id, lang, config)}${home ? "\n" + structuredData(lang, config) : ""}${home && lang === "en" ? "\n" + siteName : ""}
 <link rel="icon" sizes="32x32" href="${prefix}assets/sayso-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="${prefix}assets/sayso-180.png">
 <link rel="stylesheet" href="${prefix}site-chrome.css">

@@ -67,7 +67,7 @@ async function fixture(t) {
     await put("support/" + suffix + "index.html", `<main>${links("mailto:" + email)}</main>`);
     await put("privacy/" + suffix + "index.html", `<main>Publisher ${links("mailto:" + email)}</main>`);
   }
-  const readme = `[Download](${store})\n[Install](https://zhaibin2018.github.io/sayso/install)`;
+  const readme = `[Download](${store})\n[Install](https://saysotalktap.com/install)`;
   const check = (overrides = {}) => formalReleaseGaps(root, config, {
     source: structuredClone(config), readme,
     visit: async inspect => inspect("home/en", `<html lang="en"><main id="main-content">${links(store)}</main></html>`),

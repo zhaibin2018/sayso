@@ -6,21 +6,21 @@ SaySo is independent and not affiliated with, endorsed by or sponsored by Anthro
 
 [<img src="sayso-website/public/assets/app-store-badge/en-us.svg" alt="Download on the App Store" width="144">](https://apps.apple.com/app/id6838294498)
 
-[Website](https://zhaibin2018.github.io/sayso/) · [中文](#中文)
+[Website](https://saysotalktap.com/) · [中文](#中文)
 
-- [Setup guide](https://zhaibin2018.github.io/sayso/start/en/): install the app, connect Claude or ChatGPT, pair the accessory
-- [Set up the accessory](https://zhaibin2018.github.io/sayso/flash/): install the accessory software from a computer
-- [User guide](https://zhaibin2018.github.io/sayso/guides/en/) · [Troubleshooting](https://zhaibin2018.github.io/sayso/support/en/) · [Privacy](https://zhaibin2018.github.io/sayso/privacy/en/) · [Terms](https://zhaibin2018.github.io/sayso/terms/en/)
+- [Setup guide](https://saysotalktap.com/start/en/): install the app, connect Claude or ChatGPT, pair the accessory
+- [Set up the accessory](https://saysotalktap.com/flash/): install the accessory software from a computer
+- [User guide](https://saysotalktap.com/guides/en/) · [Troubleshooting](https://saysotalktap.com/support/en/) · [Privacy](https://saysotalktap.com/privacy/en/) · [Terms](https://saysotalktap.com/terms/en/)
 
 ## What you’ll need
 
 iPhone with iOS 26 or later. SaySo works with free or paid Claude accounts and ChatGPT Plus or Pro, but not with ChatGPT Free or Go right now. To use Claude, you must be at least 18 and have a free Cloudflare account, which you can create during setup. SaySo is available on the App Store in the US, Canada, Singapore, Malaysia, Australia, New Zealand and Taiwan.
 
-Tapping needs an iPhone 15 or later and an accessory. See [the full list](https://zhaibin2018.github.io/sayso/requirements/en/).
+Tapping needs an iPhone 15 or later and an accessory. See [the full list](https://saysotalktap.com/requirements/en/).
 
 ## What’s in this repository
 
-The main folder is `sayso-website/`. It has the source code for the website and the accessory setup page, the compiled accessory software, and the install package for the SaySo service and skill that ChatGPT sets up in your account. The package is in `sayso-website/public/install/`. To install SaySo, start with the [setup guide](https://zhaibin2018.github.io/sayso/start/en/). ChatGPT uses the [installation page](https://zhaibin2018.github.io/sayso/install).
+The main folder is `sayso-website/`. It has the source code for the website and the accessory setup page, the compiled accessory software, and the install package for the SaySo service and skill that ChatGPT sets up in your account. The package is in `sayso-website/public/install/`. To install SaySo, start with the [setup guide](https://saysotalktap.com/start/en/). ChatGPT uses the [installation page](https://saysotalktap.com/install).
 
 The source code of the iPhone app and the accessory software is not public.
 
@@ -40,21 +40,21 @@ SaySo – Talk & Tap 是一款 iPhone App：你说话时，Claude 或 ChatGPT �
 
 SaySo 是独立产品，与 Anthropic、OpenAI、Cloudflare、M5Stack、Apple 没有关联，也未获其认可或赞助。
 
-**[在 App Store 下载](https://apps.apple.com/app/id6838294498)** · [官网](https://zhaibin2018.github.io/sayso/zh/)
+**[在 App Store 下载](https://apps.apple.com/app/id6838294498)** · [官网](https://saysotalktap.com/zh/)
 
-- [安装指南](https://zhaibin2018.github.io/sayso/start/)：装 App、连 Claude 或 ChatGPT、配对配件
-- [准备配件](https://zhaibin2018.github.io/sayso/flash/zh.html)：用电脑给配件装好配件程序
-- [使用指南](https://zhaibin2018.github.io/sayso/guides/) · [遇到问题](https://zhaibin2018.github.io/sayso/support/) · [隐私](https://zhaibin2018.github.io/sayso/privacy/) · [条款](https://zhaibin2018.github.io/sayso/terms/)
+- [安装指南](https://saysotalktap.com/start/)：装 App、连 Claude 或 ChatGPT、配对配件
+- [准备配件](https://saysotalktap.com/flash/zh.html)：用电脑给配件装好配件程序
+- [使用指南](https://saysotalktap.com/guides/) · [遇到问题](https://saysotalktap.com/support/) · [隐私](https://saysotalktap.com/privacy/) · [条款](https://saysotalktap.com/terms/)
 
 ### 需要什么
 
 iPhone，iOS 26 或更新。SaySo 支持 Claude 免费或付费账号，以及 ChatGPT Plus 或 Pro；ChatGPT Free 和 Go 目前用不了。用 Claude 要年满 18 岁，还要一个免费的 Cloudflare 账号，安装时可以当场注册。目前在美国、加拿大、新加坡、马来西亚、澳大利亚、新西兰和台湾的 App Store 能下载。
 
-帮你点需要 iPhone 15 及以后机型和一个配件，见[完整清单](https://zhaibin2018.github.io/sayso/requirements/)。
+帮你点需要 iPhone 15 及以后机型和一个配件，见[完整清单](https://saysotalktap.com/requirements/)。
 
 ### 仓库里有什么
 
-主要是 `sayso-website/` 这个文件夹：里面有官网和准备配件页的源代码、编好的配件程序，还有 ChatGPT 装到你账号里的 SaySo 服务和技能的安装包。安装包在 `sayso-website/public/install/`。要安装，请从[安装指南](https://zhaibin2018.github.io/sayso/start/)开始；[安装页](https://zhaibin2018.github.io/sayso/install)是给 ChatGPT 用的。
+主要是 `sayso-website/` 这个文件夹：里面有官网和准备配件页的源代码、编好的配件程序，还有 ChatGPT 装到你账号里的 SaySo 服务和技能的安装包。安装包在 `sayso-website/public/install/`。要安装，请从[安装指南](https://saysotalktap.com/start/)开始；[安装页](https://saysotalktap.com/install)是给 ChatGPT 用的。
 
 iPhone App 和配件程序的源代码不公开。
 

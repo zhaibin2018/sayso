@@ -1,6 +1,6 @@
 # SaySo website
 
-The source of the [SaySo website](https://zhaibin2018.github.io/sayso/), including the [accessory setup page](https://zhaibin2018.github.io/sayso/flash/). For SaySo itself, see the [project overview](../README.md).
+The source of the [SaySo website](https://saysotalktap.com/), including the [accessory setup page](https://saysotalktap.com/flash/). For SaySo itself, see the [project overview](../README.md).
 
 ## Build and preview
 

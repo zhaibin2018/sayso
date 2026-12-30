@@ -2,7 +2,7 @@
 import { flashCopy } from "../public/flash/flash-copy.js";
 
 // Changing the domain means changing this line.
-export const siteUrl = "https://zhaibin2018.github.io/sayso/";
+export const siteUrl = "https://saysotalktap.com/";
 
 const page = (id, zh, en) => ({
   zh: { path: `${id}/`, title: `${zh[0]}｜SaySo – Talk & Tap`, description: zh[1] },

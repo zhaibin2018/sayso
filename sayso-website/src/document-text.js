@@ -313,7 +313,7 @@ The developer can’t access your service unless you give them access. Our App S
 
 **This website and updates.** This website remembers only your language and your light or dark setting, in your browser. The SaySo app also reads a small version file from this website, without sending your screen, your account or any identifier. GitHub hosts this website and logs your IP address when you visit it or when the app reads that file.
 
-{visits} **Website visits.** We use GoatCounter to see how people find and use this website. It records the page and time, where you came from (including source tags in links), your country or region, browser, system and screen width. It doesn’t use cookies or store anything in your browser. It keeps your IP address and browser information in memory for up to 8 hours to recognize repeat visits, and doesn’t save your IP address. Data is stored in Finland and Germany.
+{visits} **Website visits.** We use GoatCounter to see how people find and use this website. It records the page and time, whether you select the App Store or accessory installation button, where you came from (including source tags in links), your country or region, browser, system and screen width. It doesn’t use cookies or store anything in your browser. It keeps your IP address and browser information in memory for up to 8 hours to recognize repeat visits, and doesn’t save your IP address. Data is stored in Finland and Germany.
 
 ## 2. How long it is kept
 
@@ -396,7 +396,7 @@ If we change this policy, we’ll update this page and its effective date. We’
 
 **本网站和更新提醒。** 本网站只在你的浏览器里记住语言和深浅色设置。SaySo 还会从本网站读一个很小的版本文件，不会带上你的画面、账号或任何标识。不管是你打开本网站，还是 SaySo 读这个文件，托管本网站的 GitHub 都会记下你的 IP 地址。
 
-{visits} **网站访问统计。** 我们用 GoatCounter 了解大家怎么找到和使用本网站。它会记下看了哪一页、什么时候、从哪里来（包括链接里的来源标记）、国家或地区、浏览器、系统和屏幕宽度。它不用 cookie，也不在你的浏览器里存东西。你的 IP 地址和浏览器信息最多在内存里放 8 小时，用来认出重复访问，GoatCounter 不会存你的 IP 地址。数据放在芬兰和德国的服务器上。
+{visits} **网站访问统计。** 我们用 GoatCounter 了解大家怎么找到和使用本网站。它会记下看了哪一页、什么时候、有没有点 App Store 或配件安装按钮、从哪里来（包括链接里的来源标记）、国家或地区、浏览器、系统和屏幕宽度。它不用 cookie，也不在你的浏览器里存东西。你的 IP 地址和浏览器信息最多在内存里放 8 小时，用来认出重复访问，GoatCounter 不会存你的 IP 地址。数据放在芬兰和德国的服务器上。
 
 ## 2. 保存多久
 

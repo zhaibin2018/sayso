@@ -365,8 +365,12 @@ small {
 .step-words > :is(.download-row, .button-primary) { margin-top: 20px; }
 .step-words > .text-link:not(.button-primary) { display: flex; width: fit-content; margin-top: 12px; }
 .step .film { display: block; width: 100%; aspect-ratio: 6 / 5; padding: 0; border: 0; font: inherit; color: inherit; }
-/* The four taps belong to the second list, at the bottom of the step. */
+/* Step 2 has a picture for each part of its words. The four taps belong to the last list, at the bottom of the step. */
+.has-taps { row-gap: 32px; }
+.has-taps > .step-words { align-self: start; }
 .has-taps .film { align-self: end; }
+.shots { margin: 0; }
+.shots figcaption { margin-top: 12px; font-size: 15px; line-height: 1.6; color: var(--muted); text-wrap: pretty; }
 .step .film svg { display: block; width: 100%; height: auto; }
 .step .film > i { position: absolute; inset: 16px 16px auto auto; width: 32px; height: 32px; padding: 8px; border-radius: 50%; background: var(--surface); color: var(--muted); opacity: 0.85; }
 .film:disabled > i { display: none; }
@@ -375,6 +379,7 @@ small {
 .step-list li { position: relative; padding-inline-start: 28px; counter-increment: step; text-wrap: pretty; color: var(--ink); }
 .step-list li::before { content: counter(step) "."; position: absolute; left: 0; }
 .step-list li + li { margin-top: 14px; }
+.step-list[start="4"] { counter-reset: step 3; }
 .step details { margin-top: 12px; }
 .step details p { padding-bottom: 12px; color: var(--muted); }
 #assistive-touch { scroll-margin-top: 24px; }
@@ -402,6 +407,7 @@ small {
   .step .film { order: -1; max-width: 520px; margin: 20px auto 8px; }
   /* The four taps are shown under the step that asks for them. */
   .has-taps .film { order: 1; margin-bottom: 0; }
+  .shots { width: 100%; max-width: 520px; margin: 0 auto 12px; }
   .has-taps :is(.step-result, details) { order: 2; }
   .then { grid-template-columns: minmax(0, 1fr); gap: 56px; }
 }

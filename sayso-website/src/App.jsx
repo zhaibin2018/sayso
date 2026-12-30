@@ -237,9 +237,15 @@ const requirementIcons = {
 };
 const replayIcon = <i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M13 8a5 5 0 1 1-1.6-3.7M13 2v3h-3" /></svg></i>;
 const StepTitle = ({ number, lang, children }) => <h3><span className="step-number">{prose(stepLabel[lang](number))}</span><span>{children}</span></h3>;
-const StepList = ({ steps }) => <ol className="step-list">{steps.map(step => <li key={step}>{prose(step)}</li>)}</ol>;
-/** One step: words on one side, its finished picture on the other. start-art.js plays the picture again when `replay` is given. */
-function Step({ number, lang, title, picture, words, replay, className = "", children, ...item }) {
+const StepList = ({ steps, start }) => <ol className="step-list" start={start}>{steps.map(step => <li key={step}>{prose(step)}</li>)}</ol>;
+/** A finished picture with its caption in sight. The caption also speaks for the picture, so the picture itself stays silent. */
+function Shots({ picture, words }) {
+  const { picture: drawn } = useSite();
+  return <figure className="shots"><div className="film" aria-hidden="true" {...drawing(drawn(picture))} /><figcaption>{prose(words)}</figcaption></figure>;
+}
+/** One step: words on one side, its finished picture on the other. start-art.js plays the picture again when `replay` is given.
+    `more` holds further words and pictures of the same step, between its first words and its own picture. */
+function Step({ number, lang, title, picture, words, replay, more, className = "", children, ...item }) {
   const { picture: drawn } = useSite();
   return (
     <li className={`step ${className}`.trim()} {...item}>
@@ -247,6 +253,7 @@ function Step({ number, lang, title, picture, words, replay, className = "", chi
         <StepTitle number={number} lang={lang}>{prose(title)}</StepTitle>
         {children}
       </div>
+      {more}
       {replay
         ? <button type="button" className="film" data-film={picture} data-alt={words + replay} aria-label={words} disabled><span {...drawing(drawn(picture))} />{replayIcon}</button>
         : <div className="film" role="img" aria-label={words} {...drawing(drawn(picture))} />}
@@ -287,14 +294,22 @@ function Start({ t, lang, config }) {
           <Download t={t} lang={lang} config={config} />
           <p className="step-result">{prose(install.expected)}</p>
         </Step>
-        <Step number={2} lang={lang} className="has-taps" title={connection.title} picture="taps" words={connection.picture}>
+        <Step number={2} lang={lang} className="has-taps" title={connection.title} picture="taps" words={connection.picture} more={<>
+          <Shots picture="claim" words={connection.claimPicture} />
+          <div className="step-words">
+            <StepList steps={connection.claudeSteps.slice(3)} start={4} />
+          </div>
+          <Shots picture="allow" words={connection.allowPicture} />
+          <div className="step-words">
+            <h4>{prose(connection.chatgpt)}</h4>
+            <StepList steps={connection.steps} />
+            <p className="fine">{prose(connection.chatgptCost)}</p>
+            <p className="step-result">{prose(connection.expected)}</p>
+            {help([connection.claudeRecovery, connection.recovery], "connect")}
+          </div>
+        </>}>
           <h4>{prose(connection.claude)}</h4>
-          <StepList steps={connection.claudeSteps} />
-          <h4>{prose(connection.chatgpt)}</h4>
-          <StepList steps={connection.steps} />
-          <p className="fine">{prose(connection.chatgptCost)}</p>
-          <p className="step-result">{prose(connection.expected)}</p>
-          {help([connection.claudeRecovery, connection.recovery], "connect")}
+          <StepList steps={connection.claudeSteps.slice(0, 3)} />
         </Step>
         <Step number={3} lang={lang} title={sharing.title} picture="share" words={sharing.picture} replay={replay}>
           <StepList steps={sharing.steps} />

@@ -29,6 +29,6 @@ const accessoryPicture = `<svg viewBox="-96 -62 158 124" aria-hidden="true"><pat
 /** The finished pictures of one page, by name. */
 export function pagePictures(page, lang, prefix) {
   if (page === "buy") return { accessory: accessoryPicture };
-  if (page === "start") return Object.fromEntries(["app", "taps", "share", "setup", "pair", "assist"]
+  if (page === "start") return Object.fromEntries(["app", "claim", "allow", "taps", "share", "setup", "pair", "assist"]
     .map((name) => [name, stillPicture(name, lang, prefix)]));
 }

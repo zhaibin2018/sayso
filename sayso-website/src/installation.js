@@ -39,11 +39,13 @@ export const installation = {
       claudeSteps: [
         "Open SaySo and tap “Claude”.",
         "Tap “Agree and install” and wait about half a minute. SaySo installs a small service that passes your screen to Claude. It runs on Cloudflare, a cloud company, not on your iPhone.",
-        "Tap “Claim on Cloudflare” to move the service into your own account. In your browser, sign in or tap “Sign up” for a free account. Tap the blue “Claim” button at the top right, enter the code from your email, then tap “Verify and claim”. When you see “Your site is claimed” or “Your site is live”, switch back to SaySo. Finish within 60 minutes. If time runs out, just install again.",
+        "Tap “Claim on Cloudflare” to move the service into your own account. In your browser, sign in or tap “Sign up” for a free account. Tap the blue “Claim” button, enter the code from your email, then tap “Verify and claim”. When you see “Your site is claimed” or “Your site is live”, switch back to SaySo. Finish within 60 minutes. If time runs out, just install again.",
         "In SaySo, tap “Open Claude”, then “Continue” and “Confirm and add”. If you’re on Claude Free and already added a custom connector, remove it first. You can have only one.",
         "Claude opens the SaySo page. The orange note at the top is on every connector you add yourself, because Anthropic hasn’t verified them. Next to “Read-only tools”, tap “Needs approval”, then the last option, “Always allow”.",
         "Tap the “‹” in the circle at the top left to return to the SaySo page. Next to “Write/delete tools”, tap “Needs approval”, then “Always allow” too. Then tap the small “◀ SaySo” at the very top left.",
       ],
+      claimPicture: "On Cloudflare: “Sign up” or sign in, “Claim”, “Verify and claim”, then you’ll see “Your site is claimed”.",
+      allowPicture: "In Claude: set “Read-only tools” to “Always allow”, tap the “‹” in the circle, then set “Write/delete tools” the same way.",
       chatgpt: "With ChatGPT",
       steps: [
         "Open SaySo and tap “ChatGPT”, then “Connect ChatGPT”.",
@@ -109,7 +111,7 @@ export const installation = {
     first: {
       title: "Try something small first",
       steps: [
-        "ChatGPT only, once: in ChatGPT, tap the menu at the top left, then More > Plugins. Tap the gear at the top right, then choose SaySo > Permissions > “Allow all actions”. It then won’t ask before it acts, which ChatGPT itself marks as elevated risk.",
+        "ChatGPT only, once (for Claude, you already did this in step 2): in ChatGPT, tap the menu at the top left, then More > Plugins. Tap the gear at the top right, then choose SaySo > Permissions > “Allow all actions”. It then won’t ask before it acts, which ChatGPT itself marks as elevated risk.",
         "Plug in the accessory and tap “Start sharing” in SaySo, then confirm in the iOS window.",
         "Go back to SaySo. The first time, it asks how you want to allow tapping. “Allow automatically” turns it on for you from then on. With “Ask me each time”, tap “Allow tapping” each time you share.",
         "In SaySo, tap “Open Claude” or “Open ChatGPT”. In ChatGPT, first send the message that’s filled in. Then start Voice in that conversation.",
@@ -153,11 +155,13 @@ export const installation = {
       claudeSteps: [
         "打开 SaySo，点“Claude”。",
         "点“同意并安装”，等约半分钟。SaySo 会替你装一个传画面的小服务，Claude 靠它看到你的屏幕。它装在 Cloudflare（一家云服务公司）上，不在手机里。",
-        "点“去 Cloudflare 认领”，把服务收进你自己的账号。在浏览器里登录，没有账号就点“Sign up”免费注册。点右上角蓝色的“Claim”，填邮箱里的验证码，再点“Verify and claim”。看到“Your site is claimed”或“Your site is live”，就切回 SaySo。要在 60 分钟内做完，过了再装一次就行。",
+        "点“去 Cloudflare 认领”，把服务收进你自己的账号。在浏览器里登录，没有账号就点“Sign up”免费注册。点蓝色的“Claim”，填邮箱里的验证码，再点“Verify and claim”。看到“Your site is claimed”或“Your site is live”，就切回 SaySo。要在 60 分钟内做完，过了再装一次就行。",
         "在 SaySo 点“打开 Claude”，再依次点“Continue”和“Confirm and add”。用 Claude 免费版、以前加过自定义连接器的，先删掉旧的，只能有 1 个。",
         "Claude 会打开写着 SaySo 的一页。顶上的橙色提示，自己加的连接器都有，因为 Anthropic 没验证过它们。点“Read-only tools”右边的“Needs approval”，选最后一项“Always allow”。",
         "点左上角圆圈里的“‹”，回到 SaySo 那一页。再点“Write/delete tools”右边的“Needs approval”，也选“Always allow”。然后点最左上角的小字“◀ SaySo”回来。",
       ],
+      claimPicture: "在 Cloudflare 依次：注册或登录、点“Claim”、点“Verify and claim”、看到“Your site is claimed”。",
+      allowPicture: "在 Claude 里：把“Read-only tools”设成“Always allow”，点圆圈里的“‹”，再把“Write/delete tools”也这样设好。",
       chatgpt: "用 ChatGPT",
       steps: [
         "打开 SaySo，点“ChatGPT”，再点“连接 ChatGPT”。",
@@ -223,7 +227,7 @@ export const installation = {
     first: {
       title: "先拿一件小事试试",
       steps: [
-        "只有 ChatGPT 要做，设一次就行：在 ChatGPT 里点左上角的菜单，再点“更多”→“插件”，点右上角的齿轮，选 SaySo →“权限”→“全部允许”。这样它做事前不再问你，ChatGPT 自己标着风险较高。",
+        "只有 ChatGPT 要做，设一次就行（Claude 的在第 2 步已经设好了）：在 ChatGPT 里点左上角的菜单，再点“更多”→“插件”，点右上角的齿轮，选 SaySo →“权限”→“全部允许”。这样它做事前不再问你，ChatGPT 自己标着风险较高。",
         "插上配件，在 SaySo 点“开始共享”，再在 iOS 弹出的窗口里确认。",
         "回 SaySo。第一次会问你怎么允许它帮你点：选“自动允许”，以后自动开启；选“每次先问我”，每次共享后再点“允许帮你点”。",
         "在 SaySo 点“打开 Claude”或“打开 ChatGPT”。用 ChatGPT 时，先发送填好的消息。就在这个对话里开启语音。",

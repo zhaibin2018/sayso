@@ -27,11 +27,11 @@ const entries = gitPaths("ls-files", "--stage", "-z").map((entry) => {
 });
 
 const firmwareRoot = "sayso-website/public/flash/firmware/";
-const firmwareVersion = "1.2.0";
+const firmwareVersion = "1.3.0";
 const firmwareFile = `sayso-c124-${firmwareVersion}.bin`;
 const firmwareFiles = new Set(["manifest.json", "release.json", firmwareFile].map(name => firmwareRoot + name));
-const firmwareHash = "a9ec28adcc60eeead30dec010beb47159fd77a3723f9ad1b5133c1f33a8232ee";
-const appHash = "106994e054429e985051e49552190bc45e46628dfe72cdfd8279c7a95de06ff8";
+const firmwareHash = "4c856b72cad7b34c1ebfdd8dc54d1d99b282319105c4178b931aa50fe2751dc1";
+const appHash = "9f7a9934e83a13523d0b1a1841e2a9301c49a4e18730caae1390082d495abb4a";
 const bytes = readFileSync(firmwareRoot + firmwareFile);
 const release = JSON.parse(readFileSync(firmwareRoot + "release.json", "utf8"));
 const manifest = JSON.parse(readFileSync(firmwareRoot + "manifest.json", "utf8"));

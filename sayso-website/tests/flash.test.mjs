@@ -17,8 +17,8 @@ import {
 } from "../public/flash/flash-policy.js";
 
 const folder = new URL("../public/flash/firmware/", import.meta.url);
-const firmwareVersion = "1.2.0";
-const appHash = "106994e054429e985051e49552190bc45e46628dfe72cdfd8279c7a95de06ff8";
+const firmwareVersion = "1.3.0";
+const appHash = "9f7a9934e83a13523d0b1a1841e2a9301c49a4e18730caae1390082d495abb4a";
 test("preparation warning waits one minute and clears during writing or completion", () => {
   assert.equal(preparationIsSlow("preparing", 1000, 60999), false);
   assert.equal(preparationIsSlow("preparing", 1000, 61000), true);

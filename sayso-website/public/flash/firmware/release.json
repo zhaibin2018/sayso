@@ -2,14 +2,14 @@
   "schema": 1,
   "channel": "release",
   "releaseReady": true,
-  "version": "1.2.0",
-  "runtimeVersion": "1.2.0",
-  "sourceCommit": "32880a7a9bfbe2a09925fbf8bc300db031823b5f",
+  "version": "1.3.0",
+  "runtimeVersion": "1.3.0",
+  "sourceCommit": "05deb836e080b6474ac4a4a793225e9a85917b06",
   "profile": "c124-production",
   "chipFamily": "ESP32-S3",
-  "file": "sayso-c124-1.2.0.bin",
+  "file": "sayso-c124-1.3.0.bin",
   "bytes": 790528,
-  "sha256": "a9ec28adcc60eeead30dec010beb47159fd77a3723f9ad1b5133c1f33a8232ee",
+  "sha256": "4c856b72cad7b34c1ebfdd8dc54d1d99b282319105c4178b931aa50fe2751dc1",
   "flashOffset": 0,
   "features": [
     "button_pairing",
@@ -18,8 +18,8 @@
     "cancel_current_operation"
   ],
   "missingFeatures": [],
-  "hardwareValidated": true,
-  "publicationApproved": true,
+  "hardwareValidated": false,
+  "publicationApproved": false,
   "usb": {
     "vid": "0x303a",
     "pid": "0x4004",
@@ -62,22 +62,23 @@
       ]
     ],
     "hid_input_bits": {
-      "1": 64,
       "3": 48,
+      "1": 64,
+      "8": 16,
       "4": 8,
       "5": 16,
       "6": 16
     },
-    "hid_report_sha256": "8561a8466384e3756590773f23e10d22f430da9284cee4cf8ab6c07a408b7d49",
+    "hid_report_sha256": "c4a120f303402c7dec93e9592409004c3d7f879fa92826f5d19ba479d705c5d2",
     "device_sha256": "8374bbe978c6ca6dab91a3bc9b19bccd9c709643dfbdf427fa0176e869244922",
-    "configuration_sha256": "cd16433dbaeb2de8d77729d427ee35e00f582239a09320043451cd2d4a148b19"
+    "configuration_sha256": "ccada360ab9fbe45842e704a6d6094d99ea36568c53a524c7142590e0da0027a"
   },
   "parts": [
     {
       "file": "bootloader/bootloader.bin",
       "offset": 0,
       "bytes": 21184,
-      "sha256": "136d75f924032a2aea34063290a4ebe060bb50ae59f7d14d68aea5c842259a86"
+      "sha256": "835647806a1b8cfb3a2a166d7e93c0380ed8d5eefb8d353a2ce929995686a447"
     },
     {
       "file": "partition_table/partition-table.bin",
@@ -95,7 +96,7 @@
       "file": "sayso_firmware.bin",
       "offset": 131072,
       "bytes": 659456,
-      "sha256": "106994e054429e985051e49552190bc45e46628dfe72cdfd8279c7a95de06ff8"
+      "sha256": "9f7a9934e83a13523d0b1a1841e2a9301c49a4e18730caae1390082d495abb4a"
     }
   ],
   "partitions": [
@@ -132,5 +133,5 @@
   "appPartitionFreeBytes": 2486272,
   "identityIncluded": false,
   "nvsErasedPadding": true,
-  "note": "Signed production image."
+  "note": "Locally built candidate. Not published, installed or flashed. Hardware acceptance pending."
 }

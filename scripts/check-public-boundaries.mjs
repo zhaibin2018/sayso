@@ -54,6 +54,9 @@ const denied=[/https:\/\/sayso\.[a-z0-9]+\.chatgpt\.site/i,/plugin_asdk_app_site
 const internalName = /_IMPL[_]|REVIEW|CODEX[_]PROMPT|BACKLOG|DECISIONS|DRAFT|STATUS_/;
 const internalText = /Claude 评审|Codex|BACKLOG|DECISIONS/;
 const findings=[];
+for (const key of ["hardwareValidated", "publicationApproved"]) {
+  if (release[key] !== true) findings.push(firmwareRoot + "release.json: " + key + " is not true");
+}
 for (const {name} of entries) {
   if (!firmwareFiles.has(name) && /(^|\/)(ios|firmware|node_modules|\.wrangler|\.env)(\/|$)|\.(swift|cpp|ino|bin|pem|p12|pfx)$/.test(name)) {
     findings.push(name + ": forbidden source path");

@@ -126,7 +126,7 @@ export const installation = {
     moreTitle: "More",
     permissions: {
       title: "Claude or ChatGPT keeps asking for permission?",
-      body: "In Claude, open the SaySo connector and set both “Read-only tools” and “Write/delete tools” to “Always allow”. In ChatGPT, tap the menu at the top left, then More > Plugins. Tap the gear at the top right, then choose SaySo > Permissions > “Allow all actions”.",
+      body: "In Claude, open the SaySo connector and set both “Read-only tools” and “Write/delete tools” to “Always allow”. If Claude still asks now and then, go back to Claude and tap “Allow once”. In ChatGPT, tap the menu at the top left, then More > Plugins. Tap the gear at the top right, then choose SaySo > Permissions > “Allow all actions”.",
       injection: "Text on websites, in messages or in notifications can try to trick the AI into tapping or typing something you didn’t ask for. Watch your screen while tapping is allowed. Before you open a banking, payment or shopping app you don’t want the AI to use, tap “Stop tapping” in SaySo. If you don’t want the AI to see it either, tap “End sharing”.",
     },
   },
@@ -242,7 +242,7 @@ export const installation = {
     moreTitle: "更多",
     permissions: {
       title: "Claude 或 ChatGPT 总弹窗问你？",
-      body: "在 Claude 打开 SaySo 连接器，把“Read-only tools”和“Write/delete tools”都设成“Always allow”。在 ChatGPT 里点左上角的菜单，再点“更多”→“插件”，点右上角的齿轮，选 SaySo →“权限”→“全部允许”。",
+      body: "在 Claude 打开 SaySo 连接器，把“Read-only tools”和“Write/delete tools”都设成“Always allow”。偶尔还弹，就回 Claude 点“Allow once”。在 ChatGPT 里点左上角的菜单，再点“更多”→“插件”，点右上角的齿轮，选 SaySo →“权限”→“全部允许”。",
       injection: "网页、消息、通知里的文字可能故意误导 AI，让它去点或输入你没让它做的事。允许帮你点期间请看着屏幕。打开不想让 AI 操作的银行、付款或购物 App 前，先在 SaySo 点“停止帮你点”；如果也不想让它看到，就点“结束共享”。",
     },
   },

@@ -18,8 +18,8 @@
     "cancel_current_operation"
   ],
   "missingFeatures": [],
-  "hardwareValidated": false,
-  "publicationApproved": false,
+  "hardwareValidated": true,
+  "publicationApproved": true,
   "usb": {
     "vid": "0x303a",
     "pid": "0x4004",
@@ -133,5 +133,5 @@
   "appPartitionFreeBytes": 2486272,
   "identityIncluded": false,
   "nvsErasedPadding": true,
-  "note": "Locally built candidate. Not published, installed or flashed. Hardware acceptance pending."
+  "note": "Signed production image."
 }

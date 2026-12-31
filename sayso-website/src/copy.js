@@ -6,9 +6,9 @@ import { requirements, requirementGroups } from "./requirements.js";
 // The words of the guide, support, privacy and terms pages are in document-text.js, the setup guide in installation.js.
 
 // Filled in on publication day. The release check refuses the placeholder.
-export const documentsEffectiveDate = { en: "December 26, 2026", zh: "2026 年 12 月 26 日" };
+export const documentsEffectiveDate = { en: "January 1, 2027", zh: "2027 年 1 月 1 日" };
 // Privacy policy has its own effective date: the day the website is published. Fill in at publication.
-export const privacyEffectiveDate = { en: "December 30, 2026", zh: "2026 年 12 月 30 日" };
+export const privacyEffectiveDate = { en: "January 1, 2027", zh: "2027 年 1 月 1 日" };
 
 export const copy = {
   "en": {

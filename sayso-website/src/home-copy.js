@@ -54,7 +54,7 @@ export const homeCopy = {
     questions: [
       ["What is SaySo – Talk & Tap, and who makes it?", `SaySo is an independent tool made by an individual developer, not an Anthropic or OpenAI product. ${definition.en}`, "support", "Contact us", "contact"],
       ["Doesn’t ChatGPT already have screen sharing?", "Yes, on eligible plans. With the SaySo accessory and your permission, ChatGPT can also tap, type and scroll for you."],
-      ["How can the AI tap on my iPhone?", "Plug the SaySo accessory into your iPhone’s USB-C port. It works like a mouse and keyboard, and with AssistiveTouch turned on, your iPhone accepts its taps, typing and scrolling. No jailbreak needed."],
+      ["How can the AI tap on my iPhone?", "Plug the SaySo accessory into your iPhone’s USB-C port. It works like a mouse and keyboard, and with AssistiveTouch turned on, your iPhone accepts its taps, typing and scrolling. No jailbreak needed. Typing supports many languages, including English, Chinese, Japanese, Korean, Malay and Tamil, plus emoji."],
       ["Where do my screen images go?", "Images go to a private SaySo service in your own ChatGPT account (hosted by OpenAI) or Cloudflare account, then to ChatGPT or Claude (Anthropic). With Claude, the service is always on Cloudflare. Images aren’t automatically sent to the SaySo developer, and they don’t pass through servers the developer operates.", "privacy", "Privacy policy"],
       ["What can’t SaySo do?", "The AI may not be able to see banking, payment or digital ID apps, company-managed apps or protected videos."],
       ["How are free sessions counted?", requirements.en.feeParagraphs[0]],
@@ -101,7 +101,7 @@ export const homeCopy = {
     questions: [
       ["SaySo – Talk & Tap 是什么，谁做的？", `SaySo 是个人开发者独立开发的工具，不是 Anthropic 或 OpenAI 的产品。${definition.zh}`, "support", "联系我们", "contact"],
       ["ChatGPT 不是本来就能共享屏幕吗？", "部分方案可以。接上 SaySo 配件，你允许后，ChatGPT 还能帮你点、打字和滑动。"],
-      ["AI 怎么能点到我的 iPhone？", "把 SaySo 配件插到 iPhone 的 USB-C 接口，它就像一套鼠标和键盘。打开“辅助触控”后，iPhone 会接受它的点按、打字和滑动，不用越狱。"],
+      ["AI 怎么能点到我的 iPhone？", "把 SaySo 配件插到 iPhone 的 USB-C 接口，它就像一套鼠标和键盘。打开“辅助触控”后，iPhone 会接受它的点按、打字和滑动，不用越狱。打字支持多国语言，包括英文、中文、日文、韩文、马来文、泰米尔文等，还能打表情。"],
       ["画面会发到哪里？", "画面先到你自己的 ChatGPT 账号（由 OpenAI 托管）或 Cloudflare 账号里的私人 SaySo 服务，再到 ChatGPT 或 Claude（Anthropic）。用 Claude 时，服务一定在 Cloudflare 上。画面不会自动发给 SaySo 开发者，也不经过开发者运营的服务器。", "privacy", "隐私政策"],
       ["有哪些限制？", "银行、支付、身份认证类 App，公司管理的 App 和受保护的视频，画面可能看不到。"],
       ["免费次数怎么算？", requirements.zh.feeParagraphs[0]],

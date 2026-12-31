@@ -537,9 +537,10 @@ for (const lang of ["en", "zh"]) {
     for (const [i, label] of (lang === "en" ? ["Open link", "Connect this iPhone", "Return to SaySo to connect", "Open link"] : ["打开链接", "连接这台 iPhone", "回到 SaySo 完成连接", "打开链接"]).entries())
       assert.ok(taps.includes(label) && taps.includes(lang === "en" ? `Tap ${i + 1}` : `第 ${i + 1} 下`), label);
     // Claude: each picture is in its place without scripts, with its caption in sight and the words of its four screens.
+    const ask = lang === "en" ? "or “Ask ›”" : "或“Ask ›”";
     const screens = {
       claim: ["Sign up", "Sign in", "Claim", "sayso", "Verify and claim", "Setting up your account", "Your site is claimed."],
-      allow: ["Read-only", "Needs approval ›", "Blocked", "Always ask", "Needs approval", "Always allow", "SaySo", "Write/delete", "Needs approval ›", "→ Always allow"],
+      allow: ["Read-only", "Needs approval ›", ask, "Blocked", "Always ask", "Needs approval", "Always allow", "SaySo", "Write/delete", "Needs approval ›", ask, "→ Always allow"],
     };
     const shots = [...steps[1].matchAll(/<figure class="shots">([\s\S]*?)<\/figure>/g)].map(([, figure]) => figure);
     assert.equal(shots.length, 2);

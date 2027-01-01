@@ -138,7 +138,7 @@ function Home({ t, lang, config }) {
         <div>
           <h1 id="home-title"><span>{h.headline[0]}</span> <span>{h.headline[1]}</span></h1>
           <p className="hero-subtitle">{prose(h.subtitle)}</p>
-          <p className="hero-key"><span>{prose(h.key[0])}</span>{space}<span>{prose(h.key[1])}</span></p>
+          <p className="hero-key">{h.key.map((line, i) => <Fragment key={line}>{i > 0 && space}<span>{prose(line)}</span></Fragment>)}</p>
           <div className="hero-actions">
             <Download t={t} lang={lang} config={config} />
             <a className="text-link" href="#ready"><span className="link-label">{prose(h.checkReady)}</span><ArrowRight aria-hidden /></a>

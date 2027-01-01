@@ -10,9 +10,9 @@ const definitionZh = "SaySo – Talk & Tap 是一款 iPhone App，让 Claude 或
 const disclaimer = "SaySo is independent and not affiliated with, endorsed by or sponsored by Anthropic, OpenAI, Cloudflare, M5Stack or Apple.";
 const disclaimerZh = "SaySo 是独立产品，与 Anthropic、OpenAI、Cloudflare、M5Stack、Apple 没有关联，也未获其认可或赞助。";
 export const publicPages = {
-  "": ["Talk. It taps.", "Interrupt or say “stop” anytime, like on a call. Tapping needs an accessory, sold separately.", "Tapping needs an iPhone 15 or later, and your permission.", "Even a free Claude account works. ChatGPT needs Plus or higher, not Free or Go.", "This isn’t guaranteed, so watch while it works.",
+  "": ["Just say so. It taps for you.", "Interrupt anytime.", "With SaySo, seeing your screen is free, no accessory needed. Works with a free Claude account. ChatGPT needs Plus or higher. Tapping needs a small USB-C accessory, about US$8–15 plus shipping.", "Tapping needs an iPhone 15 or later, and your permission.", "This isn’t guaranteed, so watch while it works.",
     "No jailbreak needed.", definition],
-  "zh/": ["你说， 它来点。", "像打电话，随时能打断，说停就停。帮你操作要另买配件。", "帮你点才要 iPhone 15 及以后机型。你允许了，它才点。", "Claude 甚至免费账号也能用；ChatGPT 要 Plus 及以上，Free 和 Go 目前用不了。", "不能保证每次都会这样，请看着它操作。",
+  "zh/": ["你说一声， 它帮你点。", "随时能打断，说停就停。", "SaySo 免费看屏幕，不用配件。Claude 免费账号就能用，ChatGPT 要 Plus 及以上。帮你操作要另买一个 USB-C 小配件，通常 8–15 美元，运费另算。", "帮你操作要 iPhone 15 及以后机型。你允许了，它才动手。", "不能保证每次都会这样，请看着它操作。",
     "不用越狱。", definitionZh],
   "start/en/": ["Setup guide", "SaySo works with Claude, even with a free account. ChatGPT needs Plus or higher; Free and Go don’t work right now.", "With Claude, you must be at least 18, and you’ll need a free Cloudflare account. You can sign up during setup. You don’t need this account with ChatGPT.", "tap “ChatGPT”, then “Connect ChatGPT”.", "For payments, orders, sending and deleting, make the final tap yourself."],
   "start/": ["安装指南", "Claude 免费账号也能用；ChatGPT 要 Plus 及以上，Free 和 Go 目前用不了。", "用 Claude 要年满 18 岁，还要一个免费的 Cloudflare 账号，安装时当场注册就行。用 ChatGPT 不需要这个账号。", "点“ChatGPT”，再点“连接 ChatGPT”。", "付款、下单、发送和删除，最后一下请你自己点。"],

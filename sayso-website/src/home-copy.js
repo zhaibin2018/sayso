@@ -14,11 +14,15 @@ export const finalTapNote = {
 
 export const homeCopy = {
   en: {
-    headline: ["Talk.", "It taps."],
-    subtitle: "**SaySo** lets Claude or ChatGPT see and tap your screen during a real-time voice chat.",
-    key: ["Interrupt or say “stop” anytime, like on a call.", "Tapping needs an accessory, sold separately."],
+    headline: ["Just say so.", "It taps for you."],
+    subtitle: "**SaySo** lets Claude or ChatGPT see and tap your iPhone screen during a real-time voice chat. Interrupt anytime.",
+    key: [
+      "With SaySo, seeing your screen is free, no accessory needed.",
+      "Works with a free Claude account. ChatGPT needs Plus or higher.",
+      "Tapping needs a small USB-C accessory, about US$8–15 plus shipping.",
+    ],
     checkReady: "See what you’ll need",
-    fine: "Even a free Claude account works. ChatGPT needs Plus or higher, not Free or Go. Tapping needs an iPhone 15 or later, and your permission.",
+    fine: "Tapping needs an iPhone 15 or later, and your permission.",
     youSay: "You say",
     heroQuote: "“Make the text bigger.”",
     scenesTitle: "Hand off the little stuff.",
@@ -61,11 +65,15 @@ export const homeCopy = {
     ],
   },
   zh: {
-    headline: ["你说，", "它来点。"],
-    subtitle: "**SaySo** 让 Claude 或 ChatGPT 在实时语音对话里看屏幕、帮你操作。",
-    key: ["像打电话，随时能打断，说停就停。", "帮你操作要另买配件。"],
+    headline: ["你说一声，", "它帮你点。"],
+    subtitle: "**SaySo** 让 Claude 或 ChatGPT 在实时语音对话里看到你的 iPhone 屏幕，帮你操作。随时能打断，说停就停。",
+    key: [
+      "SaySo 免费看屏幕，不用配件。",
+      "Claude 免费账号就能用，ChatGPT 要 Plus 及以上。",
+      "帮你操作要另买一个 USB-C 小配件，通常 8–15 美元，运费另算。",
+    ],
     checkReady: "看看需要准备什么",
-    fine: "Claude 甚至免费账号也能用；ChatGPT 要 Plus 及以上，Free 和 Go 目前用不了。帮你点才要 iPhone 15 及以后机型。你允许了，它才点。",
+    fine: "帮你操作要 iPhone 15 及以后机型。你允许了，它才动手。",
     youSay: "你说",
     heroQuote: "“把字调大一点。”",
     scenesTitle: "琐碎的事，交给它。",

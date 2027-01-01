@@ -42,7 +42,7 @@ function headTags(id, lang, config) {
     ...meta("property", {
       "og:type": "website", "og:url": siteUrl + address, "og:title": title, "og:description": description,
       "og:image": image, "og:image:width": "1200", "og:image:height": "630",
-      "og:image:alt": "SaySo – Talk & Tap: Talk. It taps.",
+      "og:image:alt": "SaySo – Talk & Tap: Just say so. It taps for you.",
     }),
     ...meta("name", { "twitter:card": "summary_large_image" }),
     themeScript,

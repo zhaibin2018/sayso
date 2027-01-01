@@ -13,7 +13,7 @@ const punctuationStart = /^[，、；：。！？…·”’）)】》」』→�
 const chineseTerms = /马来西亚|“\p{Script=Han}{1,9}”|（[^（）！？。；，]{1,24}）|第\s*\d+(?:[、，]\d+)*\s*[步骤节项]|\d+(?:[–—-]\d+)?\s*(?:分钟|秒钟|小时|秒|天|年|月|日|次|张)(?:以上|到。”)?|iPhone\s+上(?=。)|隐私政策|这家店|或每年|现在就能开始|官方品牌店|干什么|包装|额度|机型|重试|截图|滑动|自带|第三方|清空|内置|示意图|端口号|一键|截屏|权限|开放|小配件|通常需要|安装工具|服务器|删除数据|连接链接|连接|装上|接上|配对码|配对|账号|诊断|设置|串口|数据线|复位键|小键|大键|本页|帮你点|开始共享|看屏幕|辅助触控|执行触控手势/u;
 const englishExample = /“What does this switch do\?”/u;
 const latinBindings = new RegExp(`(${englishSettingsPath.source}|${englishExample.source}|${latinTerms.source})`, "gu");
-const mixedTerms = /实时语音对话|Plus 及以上|“辅助触控”后，|“发现 SaySo 配件”(?:后，?)?|“准备配件”页[，。]?|(?:App|SaySo) [里前][，。；]?|设置首页，说(?=：)|SaySo →“权限”|地区 · DigiKey|SaySo 配件|App 切换器|USB(?:[-‑]C)? [口线]/u;
+const mixedTerms = /在?实时语音对话|你允许了，它才动手。|通常 \d+–\d+ 美元|Plus 及以上|“辅助触控”后，|“发现 SaySo 配件”(?:后，?)?|“准备配件”页[，。]?|(?:App|SaySo) [里前][，。；]?|设置首页，说(?=：)|SaySo →“权限”|地区 · DigiKey|SaySo 配件|App 切换器|USB(?:[-‑]C)? [口线]/u;
 const chineseBindings = new RegExp(`(${settingsPath.source}|${example.source}|${mixedTerms.source}|${latinTerms.source}|${chineseTerms.source}|${closingPair.source})`, "gu");
 
 function compactPair(text) {

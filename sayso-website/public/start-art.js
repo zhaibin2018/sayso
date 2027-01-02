@@ -67,8 +67,6 @@ const bold = 'text-anchor="middle" font-weight="650" fill="var(--ink)"';
 const blueButton = (text, x, y, width, height = 27) => `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="${height / 2}" fill="${BLUE}"/>${label(text, x + width / 2, y + height / 2 + 4, 11.5, 'text-anchor="middle" font-weight="600" fill="#fff"')}`;
 const ring = (x, y, width, height) => `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="${height / 2}" fill="${BLUE}" fill-opacity=".14" stroke="${BLUE}" stroke-width="2"/>`;
 const outline = (x, y, width, height, radius) => `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="${radius}" fill="none" stroke="var(--line)"/>`;
-// One row of Claude's permissions page: the name on the left, what to tap on the right. The button can also say “Ask”.
-const permission = (name, n) => `${strip(8, 34, 52, 0.4, 5)}<path d="M8 48h142M8 101h142" stroke="var(--line)" opacity=".7"/>${label(name, 8, 65, 9)}${label("tools", 8, 77, 9)}${ring(67, 56, 86, 24)}${label("Needs approval ›", 110, 71.5, 9.5, bold)}<text data-n="ask${n}" x="110" y="93" font-size="9" text-anchor="middle" fill="var(--muted)"></text>`;
 
 Object.assign(scenes, {
   // Step 1 is a still picture: installing an app needs no lesson.
@@ -92,16 +90,16 @@ Object.assign(scenes, {
     draw(v, node, id, lang) { count(node, lang); node.count4.textContent = lang === "zh" ? "看到这句" : "You’ll see this"; },
   },
 
-  // Step 2 with Claude, on its permissions page: the same choice for both groups of tools.
+  // Step 2 with Claude, back on its Plugins page: Connectors, SaySo, then one choice for all tools.
   allow: {
     from: {}, play: [],
     svg: (id) => panels(id, [
-      `${permission("Read-only", 1)}${strip(8, 110, 46)}${strip(102, 110, 48)}${strip(8, 120, 60)}`,
-      `${sheet}${["Blocked", "Always ask", "Needs approval"].map((name, i) => label(name, 24, 44 + i * 18, 10.5)).join("")}${ring(15, 90, 128, 26)}${label("Always allow", 24, 107, 11.5, 'font-weight="650" fill="var(--ink)"')}`,
-      `${sheet}<path d="M18 40l6 -3.500v7z" fill="var(--muted)"/>${label("SaySo", 27, 43, 9)}${ring(17, 53, 30, 30)}<path d="M34.500 62l-6 6 6 6" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>${strip(62, 65.500, 50, 0.4, 5)}${strip(20, 98, 116)}${strip(20, 109, 92)}`,
-      `${permission("Write/delete", 4)}${label("→ Always allow", 110, 116, 9.5, 'text-anchor="middle" fill="var(--muted)"')}`,
+      `${label("All", 22, 52, 10, 'text-anchor="middle" fill="var(--muted)"')}${ring(40, 36, 74, 24)}${label("Connectors", 77, 51.7, 10.5, bold)}${label("Skills", 134, 52, 10, 'text-anchor="middle" fill="var(--muted)"')}${strip(12, 78, 84)}${strip(12, 94, 110)}${strip(12, 110, 66)}`,
+      `${strip(12, 36, 56, 0.4, 5)}${ring(8, 52, 142, 28)}${label("SaySo", 22, 70, 11.5, 'font-weight="650" fill="var(--ink)"')}${label("›", 134, 70.5, 14, bold)}${strip(22, 95, 70)}${strip(22, 111, 52)}`,
+      `${strip(12, 36, 92, 0.4, 5)}${label("All tools", 12, 68.7, 11)}${ring(96, 52, 54, 26)}${label("Ask ›", 123, 68.7, 11, bold)}${strip(12, 91, 60)}${strip(114, 91, 30)}${strip(12, 103, 74)}${strip(114, 103, 30)}${strip(12, 115, 50)}${strip(114, 115, 30)}`,
+      `${sheet}${label("Blocked", 27, 50, 10.5)}${label("Needs approval", 27, 73, 10.5)}${ring(15, 87, 128, 28)}${label("Always allow", 27, 105, 11.5, 'font-weight="650" fill="var(--ink)"')}`,
     ]),
-    draw(v, node, id, lang) { count(node, lang); node.ask1.textContent = node.ask4.textContent = lang === "zh" ? "或“Ask ›”" : "or “Ask ›”"; },
+    draw(v, node, id, lang) { count(node, lang); },
   },
 
   // Step 2 with ChatGPT is a still picture too: the four buttons to tap, one after another.
